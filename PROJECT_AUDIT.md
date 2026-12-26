@@ -443,3 +443,24 @@ Effort honesty: on a competent UE team, Phase 1 = days, Phase 2 = 2–4 weeks, P
 **Known deltas vs. author claims:** author reports node suites all passing on 2026-12-22; those suites are not in the repo and were not re-run; author reports the C++ "compiles cleanly against UE 5.9" — plausible, unverified here; author's screenshots are of the JS preview only, never of UE.
 
 **Live preview (this session):** `http://localhost:8080/preview/index.html` is being served by a background `python3 -m http.server` (repo root as docroot, so `../Import/Geo/…` resolves). It will render the default **downtown full-city** scene on any DX12/Vulkan-less browser with WebGL — no plugins — but it has not been rendered in this sandbox, and `?geo=metro` / `?geo=wide` will not load (datasets not present).
+
+---
+
+## Appendix B — 2026-12-26 gameplay/graphics pass (this session, part 2)
+
+Goal: cars sit on the ground/road, never inside walls; driving feels like driving; preview at production feel without UE.
+
+**Fixes (preview/index.html only; UE untouched):**
+1. `sampleElev()` now samples the *actual terrain triangles* (cell split `tx+ty<=1` / else), not bilinear — the renderer tears each cell the same way. Ends vehicles intersecting the ground on folded cells (verified numerically: DEM nodes reproduce exactly, diagonal continuity holds).
+2. `placeVehicleMesh()` off-road fallback no longer adds the phantom `ROAD_Y` lift (vehicles hovered ~0.5 m off-road).
+3. Parked cars skip any spawn slot whose center is inside a building footprint polygon (`isParkSpotClear`, 1.35 m clearance) — ends "parked in the wall".
+4. Driving model: replaced the constant turn-rate formula with a **lateral grip limit** (`aLat/v`, capped, handbrake lowers the limit) — understeer at speed instead of twitch; throttle/brake now smoothstepped (6.5/8 Hz); coast drag 0.02→0.034; grass/dirt scrub drag off-road (roads fast, shoulders scrub).
+5. Body language: body-roll from lateral load (≤4.9°) and accel/brake pitch (≤3.2°) layered over terrain slope, smoothed.
+6. Camera: chase FOV widens with speed (up to ~+17°, both chase modes); **crash shake** (decaying positional jolt) on heavy impacts; FOV hysteresis from previous pass retained.
+7. Audio: synthesized **engine hum + skid** (sawtooth/square + noise→bandpass, no assets), gain follows speed, gated by `muted`; starts on first user gesture (autoplay-safe).
+8. Impact feedback: wall/parked/traffic scrub above 5 m/s → spark burst + budgeted camera shake + throttled thud SFX.
+9. Steering parity for stolen/current vehicles (`driveEntity` uses the same grip model; `_latA` tracked for FOV/skid/lean).
+
+**Verified here:** inline game script (475,997 chars) passes `node --check`; 8080 static server serves the updated page + 2K assets (HTTP 200); triangle math re-implemented in node and checked on a synthetic grid (exact at nodes, continuous on the shared diagonal).
+**Not verified here (impossible in this sandbox):** actual frame times, visual on a display, audio quality, collision feel. Signs of strain (e.g., lean sign mirroring, aLat tuning) are marked in-code as constants to tune after a real 5-minute drive.
+**Unchanged:** input bindings, Chaos-style substepping, collision SAT vs buildings/parked/traffic, story/police/wanted/save systems (already present and untouched), UE project.
