@@ -116,7 +116,7 @@ Origin lon −104.99980, lat 39.74725 (`Import/Geo/meta.json`). UE mapping: `X=E
 | Runtime module | `RealDenver` (Default loading phase) | Deps: Core, CoreUObject, Engine, InputCore, EnhancedInput, PhysicsCore, Chaos, ChaosVehicles, ChaosVehiclesCore, AIModule, NavigationSystem, GameplayTasks, Json, AnimGraphRuntime, UMG, Slate, SlateCore, DeveloperSettings, RHI |
 | Editor module | `RealDenverEditor` (PostEngineInit, Editor-only) | Deps: UnrealEd, Slate(+Core), EditorStyle, EditorSubsystem, Projects, PythonScriptPlugin, EditorScriptingUtilities, AssetTools, ContentBrowser, LevelEditor, Json(Utilities), **RealDenver** |
 | Plugins enabled | ChaosVehiclesPlugin, EnhancedInput, PCG, GeometryScripting, PythonScriptPlugin (Editor), EditorScriptingUtilities (Editor), ModelingToolsEditorMode (Editor) | **All stock 5.x plugins**; no third-party engine plugins; no source-built plugins |
-| Renderer config | Lumen GI + reflections, Virtual Shadow Maps, TSR upscaling, volumetric fog, 2 GB streaming pool (`Config/DefaultEngine.ini`) | Requires **DX12 or Vulkan (SM6)**; DX11 cannot run Lumen/VSM. File takes effect on editor restart (as noted in the file itself) |
+| Renderer config | Lumen GI + reflections, Virtual Shadow Maps, TSR upscaling, volumetric fog, 4 GB streaming pool, LOD bias 0.8, contact shadows (extended 2026-12-26 in the graphics pass; `Config/DefaultEngine.ini`) | Requires **DX12 or Vulkan (SM6)**; DX11 cannot run Lumen/VSM. File takes effect on editor restart (as noted in the file itself) |
 | Input system | Enhanced Input (code binds by soft path) | **No InputMappingContext/IA assets exist yet** — see §5 |
 | Assets format | None yet (zero `.uasset`) | Import pipeline is editor-Python (`unreal` module) invoked manually |
 
@@ -262,7 +262,7 @@ Ordered by blocking effect on "load the project and preview the full city" in UE
 | # | Risk | Notes |
 | --- | --- | --- |
 | R1 | **Lumen + VSM + TSR require DX12/Vulkan (SM6)** — on DX11 the project will error or fall back; on weak GPUs it will be unusable | Author already ships `ERDQualityPreset::Low` path via `URDSettingsSubsystem`; use it |
-| R2 | `r.Streaming.PoolSize=2048` (2 GB) may exceed iGPU texture budgets | Documented in ini; raise on 8 GB+ VRAM |
+| R2 | `r.Streaming.PoolSize=4096` (raised from 2048 in the graphics pass) may exceed iGPU texture budgets | ini documents the 2048 fallback; Low preset remains for weak GPUs |
 | R3 | `DefaultEngine.ini` renderer block applies **on editor restart only** | As the file itself warns |
 | R4 | uint16 DEM endianness assumed LE; `nx*ny*2 = 7,260,000` ✓ but `raw_div` is 100 while metro GeoMetro uses 50 — check per-file `terrain_*.json` (`terrain_2m.json` says `raw/100` ✓) | verified for downtown + default tile |
 | R5 | Runtime `JSON.parse` of 4.5 MB on game thread at boot | hitch once; bake to binary asset later |

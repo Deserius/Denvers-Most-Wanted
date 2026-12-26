@@ -6,6 +6,7 @@
 > - The Unreal C++ has **not** been compiled, cooked, or run on this machine (UE 5.9 not installed). Author docs claim UE 5.9 compile success; treat as unverified.
 > - Binaries were committed **without Git LFS** (git-lfs could not be installed in the import sandbox). Migration steps in `PROJECT_AUDIT.md` §7.6.
 > - Metro/Wide Geo datasets, `Content/Maps/*.umap`, Enhanced Input assets, and all `.uasset` content are still missing — the project opens to an empty world until Milestone M1 (see `PROJECT_AUDIT.md` §9–10).
+> - **Graphics pass (2026-12-26):** browser preview High preset now 2048 px shadows + 1.75× pixel ratio; Ultra streams CC0 2K ground detail (`preview/tex/2k/`); adaptive resolution now steps pixel ratio back *up* at ≥58 FPS with 42 FPS step-down hysteresis; UE `DefaultEngine.ini` adds 4 GB texture pool, `r.StaticMeshLODDistanceScale=0.8`, `r.Shadow.ContactShadows=1` (declarative — not editor-verified here). Controls, simulation and input paths untouched.
 
 An open-world driving/exploration game set in **real Denver, Colorado**, built
 from actual survey data: lidar terrain (2 m DEM), 9,386 building footprints with

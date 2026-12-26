@@ -507,7 +507,7 @@ if (typeof THREE === 'undefined') { setStatus('Failed to load three.min.js'); re
 /* ================= Renderer / scene ================= */
 var renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true });
+  renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true, alpha:false, stencil:false, depth:true }); /* preserveDrawingBuffer kept for screenshot/photo mode; RealDenver screenshot button needs it */
 } catch(e) { setStatus('WebGL is not available in this browser.'); return; }
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -690,13 +690,15 @@ function buildTextures(){
   // painted look. If a JPG is unreachable the procedural texture stays.
   function upgradeTex(tex, url, overlay, veil){
     if(!tex || !url) return;
+    var _sz = (url.indexOf('/2k/') >= 0) ? 2048 : 1024;
     new THREE.TextureLoader().load(url, function(img){
       try{
-        var cv=document.createElement('canvas'); cv.width=cv.height=1024;
+        var cv=document.createElement('canvas'); cv.width=cv.height=_sz;
         var ctx=cv.getContext('2d');
-        ctx.drawImage(img,0,0,1024,1024);
-        if(veil){ ctx.fillStyle=veil; ctx.fillRect(0,0,1024,1024); }
-        if(overlay) overlay(ctx,1024,1024);
+        ctx.imageSmoothingQuality='high';
+        ctx.drawImage(img,0,0,_sz,_sz);
+        if(veil){ ctx.fillStyle=veil; ctx.fillRect(0,0,_sz,_sz); }
+        if(overlay) overlay(ctx,_sz,_sz);
         tex.image=cv; tex.needsUpdate=true;
       }catch(e){ /* keep procedural texture */ }
     }, undefined, function(){ /* keep procedural texture */ });
@@ -724,10 +726,14 @@ function buildTextures(){
     ctx.fillStyle='rgba(70,70,68,0.55)';
     ctx.fillRect(0,0,w,2*s); ctx.fillRect(0,h-2*s,w,2*s);
   }
-  upgradeTex(TEX.asphaltLocal,    'tex/asphalt_worn_1k.jpg', localOverlay,    'rgba(18,19,21,0.16)');
-  upgradeTex(TEX.asphaltArterial,'tex/asphalt_hero_1k.jpg', arterialOverlay, 'rgba(18,19,21,0.16)');
-  upgradeTex(TEX.asphaltHighway, 'tex/asphalt_hero_1k.jpg', highwayOverlay,  'rgba(18,19,21,0.20)');
-  upgradeTex(TEX.concrete,       'tex/concrete_1k.jpg',     concreteOverlay, null);
+  // Ultra preset ships the CC0 2K diffuse maps (Poly Haven/brushed concrete);
+  // High/Balanced keep the 1K sets to stay light. window._savedQuality is set
+  // before initData() runs, so this matches the preset the game will start in.
+  var _ultraTex = (typeof window._savedQuality==='undefined' || window._savedQuality==='Ultra');
+  upgradeTex(TEX.asphaltLocal,    _ultraTex?'tex/2k/asphalt_01_diffuse_2k.jpg':'tex/asphalt_worn_1k.jpg', localOverlay,    'rgba(18,19,21,0.16)');
+  upgradeTex(TEX.asphaltArterial, _ultraTex?'tex/2k/asphalt_01_diffuse_2k.jpg':'tex/asphalt_hero_1k.jpg', arterialOverlay, 'rgba(18,19,21,0.16)');
+  upgradeTex(TEX.asphaltHighway,  _ultraTex?'tex/2k/asphalt_01_diffuse_2k.jpg':'tex/asphalt_hero_1k.jpg', highwayOverlay,  'rgba(18,19,21,0.20)');
+  upgradeTex(TEX.concrete,        _ultraTex?'tex/2k/brushed_concrete_diffuse_2k.jpg':'tex/concrete_1k.jpg', concreteOverlay, null);
   // CC0 normal maps (Poly Haven, DirectX) for road/sidewalk surface detail.
   [['asphaltLocalN','tex/asphalt_worn_n512.jpg'],['asphaltArterialN','tex/asphalt_hero_n512.jpg'],
    ['asphaltHighwayN','tex/asphalt_hero_n512.jpg'],['concreteN','tex/concrete_n512.jpg']].forEach(function(en){
@@ -4172,7 +4178,7 @@ function setQuality(q){
   var dpr=window.devicePixelRatio||1;
   var shadowSize=0;
   if(q==='Ultra'){ renderer.setPixelRatio(Math.min(dpr,2)); shadowSize=4096; qualityAllowedTraffic=true; }
-  else if(q==='High'){ renderer.setPixelRatio(Math.min(dpr,1.5)); shadowSize=1024; qualityAllowedTraffic=true; }
+  else if(q==='High'){ renderer.setPixelRatio(Math.min(dpr,1.75)); shadowSize=2048; qualityAllowedTraffic=true; }
   else { renderer.setPixelRatio(1); shadowSize=0; qualityAllowedTraffic=false; }
   renderer.setSize(window.innerWidth,window.innerHeight);
   if(shadowSize>0){
@@ -4192,8 +4198,8 @@ function setQuality(q){
   lastShadowExtent=-1;
   saveSettings();
   var note=document.getElementById('qualityNote');
-  note.textContent=q==='Ultra'?'Ultra: full real-time shadows, up to 2× pixel ratio, moving traffic + streetlights.':
-    q==='High'?'High: 1024px shadows, 1.5× pixel ratio, traffic + streetlights.':
+  note.textContent=q==='Ultra'?'Ultra: full real-time 4K shadows, up to 2× pixel ratio, 2K ground detail, moving traffic + streetlights.':
+    q==='High'?'High: 2048px shadows, 1.75× pixel ratio, traffic + streetlights.':
     'Balanced: shadows off, 1× pixel ratio, traffic hidden. Best on weak/integrated GPUs.';
 }
 document.querySelectorAll('[data-quality]').forEach(function(b){
@@ -9429,6 +9435,18 @@ function animate(){
         sun.castShadow=false;
         document.getElementById('qualityNote').textContent='Auto-adjusted for your GPU: shadows turned off to keep it smooth. Pick a quality preset above to change this.';
         perfCooldown=8;
+      }
+    } else if(fps>=58&&perfCooldown<=0&&currentQuality!=='Balanced'){
+      // Hysteresis: FPS comfortably high for a full 4 s window -> step pixel ratio back up.
+      var _dpr=window.devicePixelRatio||1;
+      var _maxPr=Math.min(_dpr, currentQuality==='Ultra'?2:1.75);
+      var _pr=renderer.getPixelRatio();
+      if(_pr<_maxPr-0.01){
+        var _up=Math.min(_maxPr,_pr+0.25);
+        renderer.setPixelRatio(_up);
+        renderer.setSize(window.innerWidth,window.innerHeight);
+        document.getElementById('qualityNote').textContent='Auto-adjusted for your GPU: pixel ratio restored to '+_up.toFixed(2)+'× for full detail.';
+        perfCooldown=10;
       }
     }
   }
