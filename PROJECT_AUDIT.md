@@ -516,3 +516,21 @@ Goal: cars sit on the ground/road, never inside walls; driving feels like drivin
 - HUD: `vehLabel` now shows live condition (`Sedan · 82% · OK / DAMAGED / DYING / TOTALED`).
 
 **Verified:** inline game script passes `node --check`; page serves HTTP 200 (907,989 B). **Not verified here:** how brutal 54 mph feels vs. your expectation, wreck balance, smoke rate — tune `_imp*4.2`, `>24`, `carEngineMul` if it's too forgiving/harsh. No browser/GPU in this sandbox.
+
+---
+
+## Appendix F — 2026-12-26 pass 6: steering +40 %, stunt combo economy, neon signage, brake glow
+
+**Steering (again):** grip 15.6→**22** m/s² hero / 14.4→**20** m/s² driven, yaw cap 3.2→**4.0** rad/s, turn-in 7→**9.5** Hz (self-centre stays 13 Hz), handbrake grip 7.6→**9**. Cars now rotate decisively even in the wet-feel desktop build.
+
+**More fun — stunt combo system:**
+- **CLOSE CALL** — skim a traffic car within 3.35 m at 19+ m/s: +$20 × combo.
+- **DRIFT** — handbrake + committed lock + 13+ m/s, banked 0.9 s after the slide ends: 1.6 × drift points × combo.
+- **Combo chain** — every stunt chains (resets after 4.5 s); multiplier = 1 + chain/3, capped at x5. New gold `#stuntBox` popup ("💵 DRIFT +$128  x3") with a rising chime. Hidden in photo mode. Cash lands straight in `player.cash` (HUD counter picks it up).
+
+**Graphics/assets, more detailed:**
+- **Neon signage:** up to ~30 glowing signs ("DENVER", "LIQUOR", "TACOS 24HR", …) placed on the longest wall of tall downtown/LoDo/Capitol/RiNo buildings, additive-blended canvas textures, per-sign buzz flicker with occasional dropouts. Built by `guard('neon signs')` right after buildings — a sign failure can't kill the city load.
+- **Brake glow:** two additive red sprites at the hero car's tail fade in/out with actual brake input (they read from the chase cams).
+- Glow texture `TEX.glowRed`, stunt UI element `#stuntBox`.
+
+**Verified:** inline script (490,315 chars) passes `node --check`; page serves HTTP 200 (914,394 B). **Not verified here (no browser/GPU):** neon sign legibility/placement at real frame rates, stunt payout balance, steering feel. Tune `stuntReward` bases, ` perp>3.35` window, `speed>19` threshold.
