@@ -534,3 +534,16 @@ Goal: cars sit on the ground/road, never inside walls; driving feels like drivin
 - Glow texture `TEX.glowRed`, stunt UI element `#stuntBox`.
 
 **Verified:** inline script (490,315 chars) passes `node --check`; page serves HTTP 200 (914,394 B). **Not verified here (no browser/GPU):** neon sign legibility/placement at real frame rates, stunt payout balance, steering feel. Tune `stuntReward` bases, ` perp>3.35` window, `speed>19` threshold.
+
+---
+
+## Appendix G — 2026-12-26 pass 7: exact cross streets (top-left) + GTA-style radar/objective arrow
+
+**Top-left — exact cross streets, always on:** `#streetName` is now a two-line sign — tiny amber `YOU ARE ON` caption over the live cross street, e.g. **`Blake St × 15th St`**. Resolver (`streetNameAt`): if within 44 m of a named OSM intersection node (`intersections[]`, precomputed from segment endpoints) it prints the two widest named streets meeting there — that's the literal crossroads. Otherwise it scans the 3×3 road-hash neighbourhood, takes the nearest named segment as primary and the nearest segment running ≥ 34° off its axis within 60 m as the cross street. Falls back to a single street name, then to "Open ground — off the street grid". OSM names are HTML-escaped; element now hides in photo mode; allows wrapping instead of ellipsis-clipping.
+
+**Bottom-left — GTA-style radar, actually useful now:**
+- Radar **default zoom 1 → 7** (≈ 630 m span) so street-level navigation reads instantly; **heading-up rotation on by default** (🧭 HEADING), toggleable to NORTH. ⌂ RESET still returns to the whole-city view; scrolling still zooms; Tab still toggles full map; teleport-by-click unchanged.
+- **Radar follows the player** whenever zoomed in (mapViewRect: cache bypassed under follow, `_mvCache` no longer serves stale frames); whole-city view still centres the city at zoom 1.
+- Objective chevron (`#navWidget`) now tracks in priority order: **★ story/mission destination → $ nearest cash or medkit pickup ≤ 500 m → ◆ nearest shop ≤ 650 m**, with the tag shown ahead of the distance readout ("★ 320m"). Gold arrow rotates off camera heading; radar story pin remains edge-clamped with an amber direction arrow when off-screen.
+
+**Verified:** inline script (492,582 chars) passes `node --check`; page serves HTTP 200 (916,869 B). **Not verified here (no browser/GPU):** radar rotation feel, cross-street accuracy at segment-grid edges (intersection snap radius 44 m, perpendicular test 0.6 rad), 44×44 nearest-intersection scan cost per 0.3 s tick (intersections ≈ a few thousand — should be trivial).

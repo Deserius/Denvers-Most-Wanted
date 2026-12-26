@@ -173,9 +173,11 @@
   #navCenter { position:absolute; left:50%; top:50%; width:7px; height:7px; margin:-3.5px 0 0 -3.5px; border-radius:50%; background:#fff; box-shadow:0 0 5px #000; }
   #navDist { margin-top:5px; color:#ffd88a; font-weight:800; font-size:13px; text-shadow:0 2px 8px #000; min-height:16px; }
   /* ---- street sign (top-left) + 6th wanted star ---- */
-  #streetName { position:fixed; top:14px; left:16px; z-index:11; color:#fff; background:rgba(10,16,30,.74); border:1px solid rgba(255,255,255,.22); border-left:4px solid #ffb03a; border-radius:8px; padding:7px 12px; font-size:14px; font-weight:800; letter-spacing:.02em; pointer-events:none; text-shadow:0 1px 4px #000; max-width:72vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #streetName { position:fixed; top:14px; left:16px; z-index:11; color:#fff; background:rgba(10,16,30,.78); border:1px solid rgba(255,255,255,.22); border-left:4px solid #ffb03a; border-radius:10px; padding:7px 14px 8px; font-size:16px; font-weight:800; letter-spacing:.02em; line-height:1.25; pointer-events:none; text-shadow:0 1px 4px #000; max-width:78vw; box-shadow:0 8px 24px rgba(0,0,0,.45); }
+  #streetName .streetCap { display:block; font-size:9px; letter-spacing:.26em; color:#ffd88a; font-weight:800; margin-bottom:1px; }
   #stars span:nth-child(6).on { color:#ff5347; text-shadow:0 0 9px rgba(255,70,60,.9),0 2px 4px #000; }
   @media (max-width:640px){ #streetName{ font-size:12px; top:8px; left:10px; padding:5px 9px; } }
+  body.photo #streetName { display:none !important; }
   /* ---- Patch Z: stat bars, settings gear, panel close buttons ---- */
   #statBars{ right:16px; bottom:16px; left:auto; top:auto; width:248px; padding:10px 12px; z-index:11; }
   .sbRow{ display:flex; align-items:center; gap:8px; margin:5px 0; }
@@ -403,8 +405,8 @@
 <div id="mapPanel" class="panel"><button class="panelClose" data-close="mapPanel" title="Close map">✕</button>
   <h3>FULL CITY MAP · 4.4 × 3.3 KM</h3>
   <canvas id="minimap" width="440" height="440"></canvas>
-  <div id="mapBtns"><button id="mapZoomOut" title="Zoom map out (scroll)">−</button><button id="mapZoomIn" title="Zoom map in (scroll)">+</button><button id="mapZoomReset" class="wide" title="Reset map view">⌂ RESET</button><button id="mapRotateBtn" class="wide" title="Rotate map: north-up / heading-up">🧭 NORTH</button><button id="mapFullBtn" class="wide" title="Full-screen map (Tab)">⛶ FULL MAP</button></div>
-  <div class="fine">Drag to pan · Scroll / pinch or +/− to zoom · Click to teleport · Double-click resets · Tab/Esc toggles full map<br>● YOU &nbsp;★ STORY &nbsp;<span style="color:#5dff7a">$</span> CASH DROP &nbsp;<span style="color:#ff7a6a">+</span> HEALTH &nbsp;<span style="color:#f5b942">◆</span> SHOP &nbsp;🚔 POLICE</div>
+  <div id="mapBtns"><button id="mapZoomOut" title="Zoom map out (scroll)">−</button><button id="mapZoomIn" title="Zoom map in (scroll)">+</button><button id="mapZoomReset" class="wide" title="Reset map view">⌂ RESET</button><button id="mapRotateBtn" class="wide" title="Rotate map: north-up / heading-up">🧭 HEADING</button><button id="mapFullBtn" class="wide" title="Full-screen map (Tab)">⛶ FULL MAP</button></div>
+  <div class="fine">Drag to pan · Scroll / pinch or +/− to zoom · Click to teleport · Tab/Esc full map · radar follows you · ⌂ RESET = whole city<br>● YOU &nbsp;★ STORY &nbsp;<span style="color:#5dff7a">$</span> CASH DROP &nbsp;<span style="color:#ff7a6a">+</span> HEALTH &nbsp;<span style="color:#f5b942">◆</span> SHOP &nbsp;🚔 POLICE</div>
 </div>
 
 <div id="navWidget">
@@ -4509,8 +4511,8 @@ function updateShadow(){
 var mapCanvas=document.getElementById('minimap');
 var mapCtx=mapCanvas.getContext('2d');
 var mapBase=null, minimapScale=1;
-var mapZoom=1, mapCenterE=null, mapCenterN=null, _mvCache=null;
-var mapFull=false, mapHeading=false, mapPreparedBuildings=null;
+var mapZoom=7, mapCenterE=null, mapCenterN=null, _mvCache=null;
+var mapFull=false, mapHeading=true, mapPreparedBuildings=null;
 function mapInvalidateView(){ _mvCache=null; }
 function mapViewRect(){
   if(typeof mapHeading!=='undefined'&&mapHeading){
@@ -4518,11 +4520,14 @@ function mapViewRect(){
     var _cEh=focusE2(), _cNh=focusN2();
     return {e0:_cEh-_spH/2,e1:_cEh+_spH/2,n0:_cNh-_spH/2,n1:_cNh+_spH/2};
   }
-  if(_mvCache) return _mvCache;
+  var _follow=(mapCenterE==null&&mapZoom>1);
+  if(_mvCache&&!_follow) return _mvCache;
   var spanE0=(grid.eMax-grid.eMin)/mapZoom, spanN0=(grid.nMax-grid.nMin)/mapZoom;
   var spanE=Math.max(spanE0,spanN0), spanN=spanE; // square metres: canvas is square, keep north==east scale
-  var cE=mapCenterE==null?(grid.eMin+grid.eMax)/2:mapCenterE;
-  var cN=mapCenterN==null?(grid.nMin+grid.nMax)/2:mapCenterN;
+  var _plE=(typeof focusE2==='function')?focusE2():(grid.eMin+grid.eMax)/2;
+  var _plN=(typeof focusN2==='function')?focusN2():(grid.nMin+grid.nMax)/2;
+  var cE=mapCenterE==null?(mapZoom>1?_plE:(grid.eMin+grid.eMax)/2):mapCenterE;
+  var cN=mapCenterN==null?(mapZoom>1?_plN:(grid.nMin+grid.nMax)/2):mapCenterN;
   cE=spanE>=(grid.eMax-grid.eMin)?(grid.eMin+grid.eMax)/2:Math.max(grid.eMin+spanE/2,Math.min(grid.eMax-spanE/2,cE));
   cN=spanN>=(grid.nMax-grid.nMin)?(grid.nMin+grid.nMax)/2:Math.max(grid.nMin+spanN/2,Math.min(grid.nMax-spanN/2,cN));
   _mvCache={e0:cE-spanE/2,e1:cE+spanE/2,n0:cN-spanN/2,n1:cN+spanN/2};
@@ -4972,9 +4977,13 @@ window.addEventListener('keydown',function(e){
 var statsEl=document.getElementById('stats');
 var needle=document.getElementById('compassNeedle');
 var statTimer=0, nearestRoadText='';
-function streetNameAt(e,n){
+function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+/* Exact cross street: the named intersection you are standing on if close
+   enough, otherwise the nearest named segment plus the nearest one running
+   roughly across it — i.e. "Blake St × 15th St". */
+function streetCrossAt(e,n){
   var cx=Math.floor(e/ROAD_CELL), cy=Math.floor(n/ROAD_CELL);
-  var bestD=1e18,best=null;
+  var near=[];
   for(var ix=cx-1;ix<=cx+1;ix++) for(var iy=cy-1;iy<=cy+1;iy++){
     var arr=roadHash.get(ix+','+iy); if(!arr) continue;
     for(var i=0;i<arr.length;i++){
@@ -4982,15 +4991,37 @@ function streetNameAt(e,n){
       var dx=sg.e2-sg.e1, dy=sg.n2-sg.n1;
       var t=Math.max(0,Math.min(1,((e-sg.e1)*dx+(n-sg.n1)*dy)/(sg.len*sg.len)));
       var px=sg.e1+dx*t, pn=sg.n1+dy*t;
-      var d=(px-e)*(px-e)+(pn-n)*(pn-n);
-      if(d<bestD){ bestD=d; best=sg; }
+      var dd=Math.hypot(px-e,pn-n);
+      if(dd<60) near.push({name:sg.name||sg.func||'Street', d:dd, ang:Math.atan2(dy,dx)});
     }
   }
-  if(best&&bestD<48*48){
-    var nm=best.name||best.func||'Unnamed street';
-    return '🛣 '+nm+' • '+Math.round(best.speed||25)+' mph';
+  if(!near.length) return null;
+  near.sort(function(a,b){ return a.d-b.d; });
+  var primary=near[0], cross=null;
+  for(var j=0;j<near.length;j++){
+    var c2=near[j]; if(c2.name===primary.name) continue;
+    var da=Math.abs(c2.ang-primary.ang)%Math.PI; if(da>Math.PI/2) da=Math.PI-da;
+    if(da>=0.6){ cross=c2; break; }
   }
-  return null;
+  return {primary:primary.name, cross:cross?cross.name:null};
+}
+function streetNameAt(e,n){
+  if(typeof intersections!=='undefined'&&intersections.length){
+    var best=null,bd=44*44;
+    for(var i=0;i<intersections.length;i++){
+      var nd=intersections[i];
+      var d=(nd.e-e)*(nd.e-e)+(nd.n-n)*(nd.n-n);
+      if(d<bd){ bd=d; best=nd; }
+    }
+    if(best&&best.streets){
+      var named=best.streets.filter(function(s2){ return s2.name; });
+      if(named.length>=2) return named[0].name+' × '+named[1].name;
+      if(named.length===1) return named[0].name;
+    }
+  }
+  var r=streetCrossAt(e,n);
+  if(!r) return null;
+  return r.cross?(r.primary+' × '+r.cross):r.primary;
 }
 function nearestRoadInfo(e,n){
   var cx=Math.floor(e/ROAD_CELL), cy=Math.floor(n/ROAD_CELL);
@@ -5041,7 +5072,7 @@ function updateReadout(dt){
   var focus={e:focusE2(),n:focusN2()};
   var elev=inTile(focus.e,focus.n)?sampleElev(focus.e,focus.n):0;
   nearestRoadText=nearestRoadInfo(focus.e,focus.n);
-  if(streetEl){ var _st=streetNameAt(focus.e,focus.n)||'🛣 Off-road • open ground'; if(_st!==lastStreetTxt){ lastStreetTxt=_st; streetEl.textContent=_st; } }
+  if(streetEl){ var _st=streetNameAt(focus.e,focus.n); var _html=_st?('<span class="streetCap">YOU ARE ON</span>'+escHtml(_st)):'<span class="streetCap">LOCATION</span>Open ground — off the street grid'; if(_html!==lastStreetTxt){ lastStreetTxt=_html; streetEl.innerHTML=_html; } }
   statsEl.innerHTML=
     '<b>'+counts.buildings.toLocaleString()+'</b> buildings • <b>'+counts.roads.toLocaleString()+'</b> road segs • <b>'+counts.trees.toLocaleString()+'</b> trees • <b>'+counts.lamps.toLocaleString()+'</b> lamps • <b>'+counts.parked.toLocaleString()+'</b> parked<br>'+
     '<b>'+counts.traffic+'</b> traffic cars • <b>'+counts.npcs+'</b> pedestrians • <b>'+counts.signals+'</b> signals • <b>'+counts.stops+'</b> stop signs<br>'+
@@ -7133,11 +7164,21 @@ function updateLockMarker(){
   lm.style.display='block';
   lm.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-50%)';
 }
+function nearestMapTarget(list,e,n,maxD,acc){
+  var bd=maxD*maxD,best=null;
+  for(var i=0;i<list.length;i++){ var o=list[i]; if(!o||o.taken) continue; var te=acc?acc(o):o; if(!te) continue; var d=(te.e-e)*(te.e-e)+(te.n-n)*(te.n-n); if(d<bd){ bd=d; best={e:te.e,n:te.n}; } }
+  return best;
+}
 function navBearings(){
-  var t=(typeof storyMapTarget==='function')?storyMapTarget():null;
+  var t=(typeof storyMapTarget==='function')?storyMapTarget():null, tag='★';
+  if(!t){
+    t=nearestMapTarget(typeof pickups!=='undefined'?pickups:[],focusE2(),focusN2(),500,function(p){ return {e:p.e,n:p.n}; });
+    if(t) tag='$';
+    else { t=nearestMapTarget(typeof shops!=='undefined'?shops:[],focusE2(),focusN2(),650,function(s2){ return {e:(s2.doorE!=null?s2.doorE:s2.e),n:(s2.doorN!=null?s2.doorN:s2.n)}; }); if(t) tag='◆'; }
+  }
   camera.getWorldDirection(_v3c);
   var headingBearing=Math.atan2(_v3c.x,-_v3c.z)*180/Math.PI;
-  var out={dialDeg:-headingBearing,arrowDeg:0,dist:0,has:!!t};
+  var out={dialDeg:-headingBearing,arrowDeg:0,dist:0,has:!!t,tag:tag};
   if(t){
     var dx=t.e-focusE2(), dn=t.n-focusN2();
     out.arrowDeg=Math.atan2(dx,dn)*180/Math.PI-headingBearing;
@@ -7152,7 +7193,7 @@ function updateNavWidget(){
   if(nb.has){
     navEls.arrow.style.display='block';
     navEls.arrow.style.transform='translate(-50%,-62%) rotate('+nb.arrowDeg.toFixed(1)+'deg)';
-    navEls.dist.textContent=Math.round(nb.dist)+'m';
+    navEls.dist.textContent=(nb.tag||'★')+' '+Math.round(nb.dist)+'m';
   } else {
     navEls.arrow.style.display='none';
     navEls.dist.textContent='';
