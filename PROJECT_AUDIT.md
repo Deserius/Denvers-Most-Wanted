@@ -574,3 +574,46 @@ The 2026-12-26 directive (AAA graphics/gameplay/performance overhaul) was execut
 - Remaining known weak spots: `placeVehicleMesh` deck pitch/roll heuristic on steep grades; `roadHash` single-cell neighborhood; `frustumCulled=false` on city-spanning merged meshes (required — bounding sphere covers whole city; culling them gains nothing); LFS migration unconfirmed.
 
 **Verification (this pass):** inline script (494,094 chars) passes `node --check`; page serves HTTP 200 (918,769 B). No browser/GPU here — vignette/wind/Low preset unverified visually and audibly.
+
+---
+
+## Appendix I — 2026-12-26 pass 9: vehicle physics overhaul (sideslip drift model)
+
+**Honest status up front:** this sandbox has no browser/GPU, so nothing here is driven — only statically verified (`node --check`, HTTP 200). Per the directive's own rule, completion requires in-preview testing; that is the user's step, checklist at the bottom. What follows is a real velocity-vs-heading model, not a visual fake.
+
+**Steering (progressive + speed-sensitive):**
+- Turn-in now scales with input size: `9.5 Hz` at full lock, `7 Hz` for small corrections (self-centre stays 13 Hz).
+- **Progressive falloff at pace** multiplies effective lock: `0.34 + 0.66/(1+(v/38)^1.6)` — 1.0× at crawl, ≈0.79× at 54 mph, ≈0.66× at 90 mph, ≈0.57× at 128 mph. High speed no longer snaps; low speed is as tight as pass 6/8 made it.
+- Front wheels still rotate visually (unchanged), yaw-rate cap 4.0 rad/s kept.
+
+**Braking (actually slows the car, ABS-style):**
+- Full-brake decel pulses at ~6.7 Hz between 27 and 34 m/s² above 18 mph with pedal >85 % — arcade ABS: no lock, steering stays live, stop remains progressive.
+- Engine braking when coasting (1.35 m/s², 4:30-1 split front reverse), handbrake unchanged, reverse unchanged. The car now comes to a genuine complete stop.
+
+**Engine / gearing / launch:**
+- Power curve punchier in mid-range: `1 − (v/vTop)^1.35 × 0.85` instead of linear.
+- **Launch control:** slamming throttle from standstill spins the rear tires for ~1.1 s (0.74× power + rear smoke), resets above 12 m/s.
+- **Burnouts:** throttle + handbrake under 9 m/s = 0.8× power + continuous rear smoke (pairs with the slip-gated skid audio).
+
+**Tires / drift model (the core change):**
+- New state `carState.latVel` — velocity component along the car's right axis; heading and velocity are no longer glued together. Position integrates `F·v + R·latVel`.
+- Dry asphalt lateral ceiling 15.5 m/s²; lateral slide bleeds at `grip×(0.8+0.5·min(1,v/28))` (12–20 m/s² — ordinary driving never slides; oversteer is handbrake-only).
+- **Handbrake = rear axle loses ~70 % of lateral grip** (0.30× ceiling, 0.30× bleed) → the car rotates (yaw boost 1.35 kept) while slide persists ~1.5–2 s → releases grip smoothly, self-recovers.
+- Outward slide builds **only when cornering demand exceeds the tire ceiling** (`excess×0.62`, cap 9 m/s per second) and only above 6 m/s; `latVel` hard-clamped at ±24 m/s. No sideways teleportation, ever — instability feedback is impossible by construction (every term is a bounded pull toward grip).
+- **Surfaces:** off-road 0.62× grip, rain 0.72×, storm 0.6× (applies to longitudinal reuse of the same probe — one `roadDistInfo` call per frame, reused for the scrub line).
+- Impacts scrub `latVel ×0.4/0.45`; jacked/police/driven vehicles (`driveEntity`) got the same model, plus their grip scales with the same surface factor.
+- Chase camera **biases toward the velocity vector during a slide** (`slip×0.55`, clamp ±0.62 rad) — you can see where the car is actually going mid-drift; skid audio gates on `|latVel|>4.2`.
+
+**Verified:** inline script (499,236 chars) passes `node --check`; page serves HTTP 200 (923,911 B). **NOT verified:** feel, balance, snappiness, whether drift angle is fun — everything below needs your hands on the preview build (`http://localhost:8080/preview/index.html`):
+
+- TEST A straight-line @ 60 mph: should track straight with zero sawing
+- TEST B brake from 60→0: progressive, pulsating, complete stop, no pull
+- TEST C moderate cornering: crisp turn-in, visible body roll/dive
+- TEST D handbrake + full lock mid-corner: rear should step out within ~1 s
+- TEST E throttle + countersteer mid-drift: angle should hold and grow/shrink smoothly
+- TEST F release handbrake, straighten: grip should recover in 1–2 s, no spin
+- TEST G straight @ 110+ mph: steering should feel calmer than 60 mph, not twitchier
+- TEST H reverse: symmetric braking/stop behavior
+- TEST I consistency: handling identical at 30/60/144 FPS (physics is substepped)
+
+**Tuning knobs (if it slides too much/little):** `_latGripBase 15.5`, handbrake `0.30`, `_bleed` coefficient `0.8+0.5·min(1,v/28)`, outward build cap `min(excess*0.62, 9)`, clamp `±24`, cam slip bias `0.55` (camera), speed falloff `0.34+0.66/(1+(v/38)^1.6)` (steering).

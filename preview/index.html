@@ -3975,21 +3975,36 @@ function updateCar(dt){
   var accel=carState.dead?0:IN.accel;
   if(carState.carHp==null) carState.carHp=100;
   if(carState._steerSm==null) carState._steerSm=0;
+  if(carState.latVel==null){ carState.latVel=0; carState.slip=0; carState._launchT=0; carState._launched=false; carState._burnoutT=0; }
   if(carState._accelSm==null){ carState._accelSm=0; carState._brakeSm=0; carState._lean=0; carState._dive=0; carState._shake=0; }
   var _steerTgt=carState.dead?0:-IN.steer;
-  carState._steerSm+=(_steerTgt-carState._steerSm)*Math.min(1,dt*(Math.abs(_steerTgt)<Math.abs(carState._steerSm)?13:9.5)); /* pass 6: livelier turn-in vs self-centre */
+  var _tHz=7+Math.min(1,Math.abs(_steerTgt))*2.5; /* progressive: bigger inputs respond quicker, small corrections stay calm */
+  carState._steerSm+=(_steerTgt-carState._steerSm)*Math.min(1,dt*(Math.abs(_steerTgt)<Math.abs(carState._steerSm)?13:_tHz)); /* stronger self-centre than turn-in */
   var steer=carState._steerSm;
   var handbrake=IN.handbrake&&!carState.dead;
   var _engMul=carEngineMul(carState.carHp);
   var _aT=accel>0?accel:0, _bT=accel<0?-accel:0;
   carState._accelSm+=(_aT-carState._accelSm)*Math.min(1,dt*6.5);
   carState._brakeSm+=(_bT-carState._brakeSm)*Math.min(1,dt*8);
-  if(carState._accelSm>0.02) carState.speed+=17*_engMul*dt*Math.min(1,carState._accelSm)*Math.max(0.15,1-Math.max(0,carState.speed)/57);
-  else if(carState._brakeSm>0.02){ carState.speed-=(carState.speed>0.5?34:10)*dt*Math.min(1,carState._brakeSm); }
+  /* launch control: slamming the throttle from standstill spins the tires for ~1.1 s */
+  var _accelMul=1;
+  if(accel>0.9 && Math.abs(carState.speed)<6 && !carState._launched){ carState._launched=true; carState._launchT=1.1; }
+  if(carState.speed>12) carState._launched=false;
+  if(carState._launchT>0){ carState._launchT-=dt; _accelMul=0.74; if(Math.random()<dt*26){ if(typeof spawnSmokePuff==='function') spawnSmokePuff(carState.geoE-Math.sin(carState.yaw)*2.2, carState.geoN+Math.cos(carState.yaw)*2.2); } }
+  /* burnout: throttle + handbrake at crawl = rear tire smoke */
+  if(handbrake && accel>0.5 && Math.abs(carState.speed)<9){ _accelMul=0.8; carState._burnoutT=(carState._burnoutT||0)+dt; if(carState._burnoutT>0.09){ carState._burnoutT=0; if(typeof spawnSmokePuff==='function') spawnSmokePuff(carState.geoE-Math.sin(carState.yaw)*2.2, carState.geoN+Math.cos(carState.yaw)*2.2); } } else carState._burnoutT=0;
+  if(carState._accelSm>0.02) carState.speed+=17*_engMul*_accelMul*dt*Math.min(1,carState._accelSm)*Math.max(0.15,1-Math.pow(Math.max(0,carState.speed)/57,1.35)*0.85);
+  else if(carState._brakeSm>0.02){ var _spPre=Math.abs(carState.speed); var _absMul=(_spPre>8&&carState._brakeSm>0.85)?(0.8+0.2*Math.sin(performance.now()*0.042)):1; /* arcade ABS: pedal pulsates, steering stays live */
+    carState.speed-=(carState.speed>0.5?34:10)*_absMul*dt*Math.min(1,carState._brakeSm); }
   carState.speed-=carState.speed*(handbrake?1.6:0.034)*dt;
   if(carState.dead) carState.speed-=carState.speed*1.5*dt; /* dead engine drags to a stop */
+  if(accel===0 && Math.abs(carState.speed)>0.5){ carState.speed-=Math.sign(carState.speed)*Math.min(Math.abs(carState.speed),1.35*dt*(carState.speed>0?1:0.55)); } /* engine braking */
   if(handbrake) carState.speed*=Math.max(0,1-2.2*dt);
   carState.speed=Math.max(-13,Math.min(57,carState.speed));
+  var _rdGrip=(typeof roadDistInfo==='function')?roadDistInfo(Math.max(grid.eMin+20,Math.min(grid.eMax-20,carState.pos.x)),Math.max(grid.nMin+20,Math.min(grid.nMax-20,-carState.pos.z))):null;
+  var _surfGrip=1;
+  if(_rdGrip&&_rdGrip.d>_rdGrip.halfW+1.4) _surfGrip=0.62;                                  /* gravel / dirt / grass */
+  if(typeof aiWeather!=='undefined'&&aiWeather>0) _surfGrip=Math.min(_surfGrip,aiWeather===1?0.72:0.6); /* wet / storm */
   if(typeof aiCarFx==='function') aiCarFx(dt,steer,handbrake,accel);
   if(Math.abs(carState.speed)<0.05&&accel===0) carState.speed=0;
   var braking=accel<0||handbrake;
@@ -3997,18 +4012,33 @@ function updateCar(dt){
   for(var _bg=0;_bg<brakeGlows.length;_bg++){ var _gt=braking?0.9:0; brakeGlows[_bg].material.opacity+=(_gt-brakeGlows[_bg].material.opacity)*0.4; }
   var _spAbs=Math.abs(carState.speed);
   var _aLat=handbrake?9:22;                    /* pass 6: +40% grip again — the car rotates on command */
+  var _steerEff=steer*(0.34+0.66/(1+Math.pow(_spAbs/38,1.6))); /* progressive: full lock 1.0x at crawl -> ~0.66x at 90mph, ~0.57x at 128mph */
   var turnRate=_aLat/Math.max(4.0,_spAbs);
   turnRate=Math.min(turnRate,4.0)*Math.min(1,(_spAbs+0.8)/4.5)*(carState.speed<0?-1:1);
-  carState.yaw+=steer*turnRate*dt*(handbrake?1.35:1);
-  carState._latA=_spAbs*Math.abs(steer*turnRate);
+  carState.yaw+=_steerEff*turnRate*dt*(handbrake?1.35:1);
+  carState._latA=_spAbs*Math.abs(_steerEff*turnRate);
+  /* ---- controlled lateral physics: velocity may differ from heading (real drift model) ---- */
+  var _latGripBase=15.5*_surfGrip;                                 /* tyre cornering force ceiling m/s^2 */
+  var _handMul=handbrake?0.30:1;                                   /* handbrake rips the rear loose: ~70% lateral grip gone */
+  var _lv=carState.latVel;
+  var _bleed=_latGripBase*_handMul*(0.8+0.5*Math.min(1,_spAbs/28)); /* dry road sheds slide fast; handbrake clings to it */
+  var _lsgn=_lv>0?1:(_lv<0?-1:0);
+  _lv-=_lsgn*Math.min(Math.abs(_lv),_bleed*dt);
+  var _yawRateS=_steerEff*turnRate;                                /* signed yaw rate (+ = left turn) */
+  var _demand=_spAbs*Math.abs(_yawRateS);                          /* centripetal force demanded */
+  var _excess=_demand-_latGripBase*_handMul;                       /* beyond the tyre's ceiling? slide outwards */
+  if(_excess>0&&_spAbs>6){ _lv+=Math.sign(_yawRateS||_lsgn||1)*Math.min(_excess*0.62,9)*dt; }
+  carState.latVel=Math.max(-24,Math.min(24,_lv));                  /* hard clamp: never a sideways explosion */
+  carState.slip=Math.atan2(carState.latVel,_spAbs+2);              /* signed slip angle, used by camera/HUD/AI */
+  /* right vector in (x,z); moving diagonally when drifting */
+  var _rX=-Math.cos(carState.yaw), _rZ=Math.sin(carState.yaw);
   var fwdX=Math.sin(carState.yaw), fwdZ=Math.cos(carState.yaw);
-  carState.pos.x+=fwdX*carState.speed*dt;
-  carState.pos.z+=fwdZ*carState.speed*dt;
+  carState.pos.x+=fwdX*carState.speed*dt + _rX*carState.latVel*dt;
+  carState.pos.z+=fwdZ*carState.speed*dt + _rZ*carState.latVel*dt;
   var e=Math.max(grid.eMin+20,Math.min(grid.eMax-20,carState.pos.x));
   var n=Math.max(grid.nMin+20,Math.min(grid.nMax-20,-carState.pos.z));
   /* grass/dirt scrub: roads are fast, shoulders are not */
-  var _rd=(typeof roadDistInfo==='function')?roadDistInfo(e,n):null;
-  if(_rd&&_rd.d>_rd.halfW+1.4&&Math.abs(carState.speed)>2){ carState.speed-=carState.speed*0.6*dt; }
+  if(_rdGrip&&_rdGrip.d>_rdGrip.halfW+1.4&&Math.abs(carState.speed)>2){ carState.speed-=carState.speed*0.6*dt; }
   // Collision via spatial hash: buildings use their true footprint polygon,
   // parked and traffic cars use rotated-rectangle (SAT) tests — no magic boxes.
   var elev=sampleElev(e,n);
@@ -4062,6 +4092,7 @@ function updateCar(dt){
       }
     }
   }
+  if(Math.abs(carState.speed)<(_preCollideSpd||0)-1.2) carState.latVel*=0.4; /* impacts scrub sideways slide */
   // traffic cars: rotated rectangles (so passing in the next lane is contact-free)
   for(var ti=0;ti<trafficCars.length;ti++){
     var tc=trafficCars[ti];
@@ -4295,7 +4326,8 @@ function updateDriveCamera(dt){
   if(!camSmoothPos) camSmoothPos=camera.position.clone();
   var spAbs=Math.abs(carState.speed||0);
   var dist=driveCamMode===1?8.2+Math.min(spAbs*0.09,2.8):13, hgt=driveCamMode===1?2.7:5.5, lookAhead=driveCamMode===1?7:14;
-  var targetYaw2=carState.yaw+camOffsetYaw;
+  var _slipB=Math.max(-0.62,Math.min(0.62,(carState.slip||0)*0.55)); /* ease the chase cam toward the slide, GTA-style */
+  var targetYaw2=carState.yaw+camOffsetYaw+_slipB;
   if(camYawSm==null) camYawSm=targetYaw2;
   var dyaw2=Math.atan2(Math.sin(targetYaw2-camYawSm),Math.cos(targetYaw2-camYawSm));
   camYawSm+=dyaw2*(1-Math.exp(-dt*(Math.abs(camOffsetYaw)>0.05?7:3.2)));
@@ -4305,7 +4337,8 @@ function updateDriveCamera(dt){
   driveCamAvoidBuildings(desired);
   camSmoothPos.lerp(desired,1-Math.exp(-dt*4.5));
   camera.position.copy(camSmoothPos);
-  camera.lookAt(carState.pos.x+Math.sin(carState.yaw)*lookAhead,carState.pos.y+2.0,carState.pos.z+Math.cos(carState.yaw)*lookAhead);
+  var _lookYaw=carState.yaw+_slipB*0.6;
+  camera.lookAt(carState.pos.x+Math.sin(_lookYaw)*lookAhead,carState.pos.y+2.0,carState.pos.z+Math.cos(_lookYaw)*lookAhead);
 }
 function updateOrbitKeys(dt){
   var speed=orbit.radius*0.55*dt;
@@ -5905,7 +5938,7 @@ function engineAudioUpdate(speed,throttle,dt){
   var vol=driving?(0.020+frac*0.052+(throttle>0?0.014:0)):0;
   engineNodes.g.gain.setTargetAtTime(vol,t,0.09);
   var latA=(typeof carState!=='undefined'&&carState._latA)||0;
-  var skidding=driving&&((IN.handbrake&&sp>7)||latA>7.4);
+  var skidding=driving&&((IN.handbrake&&sp>7)||latA>7.4||Math.abs((typeof carState!=='undefined'&&carState.latVel)||0)>4.2);
   engineNodes.sg.gain.setTargetAtTime(skidding?Math.min(0.085,0.03+sp*0.0011):0,t,0.07);
 }
 function sfxBurst(dur,vol,freq){
@@ -6539,6 +6572,7 @@ function collideVehicleGeneric(e,n,yaw,halfL,halfW,selfEnt){
 function driveEntity(ent,dt){
   if(!ent._sub){ var _ds=Math.abs(ent.speed||0)*dt; var _n=dt>0.02?Math.min(3,Math.ceil(dt/0.0167)):1; if(_ds>1.1) _n=Math.max(_n,Math.min(12,Math.ceil(_ds/0.9))); if(_n>1){ ent._sub=true; for(var _si=0;_si<_n;_si++) driveEntity(ent,dt/_n); ent._sub=false; return; } }
   var prevSpeed=ent.speed;
+  if(ent.latVel==null){ ent.latVel=0; ent.slip=0; }
   var _sp=vehSpec(ent.vtype);
   if(IN.accel>0) ent.speed+=_sp.accel*dt*Math.min(1,IN.accel)*Math.max(0.15,1-Math.max(0,ent.speed)/_sp.fall);
   else if(IN.accel<0) ent.speed-=(ent.speed>0.5?_sp.brake:(_sp.revA||10))*dt*Math.min(1,-IN.accel);
@@ -6548,20 +6582,39 @@ function driveEntity(ent,dt){
   if(Math.abs(ent.speed)<0.05&&IN.accel===0) ent.speed=0;
   ent.curSpeed=ent.speed;
   if(ent._steerSm==null) ent._steerSm=0;
-  ent._steerSm+=((-IN.steer)-ent._steerSm)*Math.min(1,dt*(Math.abs(-IN.steer)<Math.abs(ent._steerSm)?13:9.5));
+  ent._steerSm+=((-IN.steer)-ent._steerSm)*Math.min(1,dt*(Math.abs(-IN.steer)<Math.abs(ent._steerSm)?13:(7+Math.min(1,Math.abs(IN.steer))*2.5)));
   var _spAbsE=Math.abs(ent.speed);
-  var _aLatE=_sp.aLat||20;
+  var _steerEffE=ent._steerSm*(0.34+0.66/(1+Math.pow(_spAbsE/38,1.6))); /* same progressive falloff as the hero car */
+  var _rdE=(typeof roadDistInfo==='function')?roadDistInfo(ent.geoE,ent.geoN):null;
+  var _surfGE=1;
+  if(_rdE&&_rdE.d>_rdE.halfW+1.4) _surfGE=0.62;
+  if(typeof aiWeather!=='undefined'&&aiWeather>0) _surfGE=Math.min(_surfGE,aiWeather===1?0.72:0.6);
+  var _aLatE=(_sp.aLat||20)*_surfGE;
   var turnRate=_aLatE/Math.max(4.0,_spAbsE);
   turnRate=Math.min(turnRate,4.0)*Math.min(1,(_spAbsE+0.8)/4.5)*(ent.speed<0?-1:1);
-  ent.yaw+=ent._steerSm*turnRate*dt*(IN.handbrake?1.35:1);
-  ent._latA=_spAbsE*Math.abs(ent._steerSm*turnRate);
-  var e=ent.geoE+Math.sin(ent.yaw)*ent.speed*dt;
-  var n=ent.geoN-Math.cos(ent.yaw)*ent.speed*dt;
+  var _handS=IN.handbrake;
+  ent.yaw+=_steerEffE*turnRate*dt*(_handS?1.35:1);
+  ent._latA=_spAbsE*Math.abs(_steerEffE*turnRate);
+  /* identical lateral model: handbrake rips the rear loose, dry road grips */
+  var _latGripE=15.5*_surfGE, _handMulE=_handS?0.30:1;
+  var _lvE=ent.latVel;
+  var _bleedE=_latGripE*_handMulE*(0.8+0.5*Math.min(1,_spAbsE/28));
+  var _lsgnE=_lvE>0?1:(_lvE<0?-1:0);
+  _lvE-=_lsgnE*Math.min(Math.abs(_lvE),_bleedE*dt);
+  var _yawRateE=_steerEffE*turnRate;
+  var _excE=_spAbsE*Math.abs(_yawRateE)-_latGripE*_handMulE;
+  if(_excE>0&&_spAbsE>6){ _lvE+=Math.sign(_yawRateE||_lsgnE||1)*Math.min(_excE*0.62,9)*dt; }
+  ent.latVel=Math.max(-24,Math.min(24,_lvE));
+  ent.slip=Math.atan2(ent.latVel,_spAbsE+2);
+  var _rE=-Math.cos(ent.yaw), _rN=-Math.sin(ent.yaw); /* right vector in (east,north) metres */
+  var e=ent.geoE+Math.sin(ent.yaw)*ent.speed*dt + _rE*ent.latVel*dt;
+  var n=ent.geoN-Math.cos(ent.yaw)*ent.speed*dt + _rN*ent.latVel*dt;
   e=Math.max(grid.eMin+20,Math.min(grid.eMax-20,e));
   n=Math.max(grid.nMin+20,Math.min(grid.nMax-20,n));
   var res=collideVehicleGeneric(e,n,ent.yaw,_sp.halfL,_sp.halfW,ent);
   ent.geoE=res.e; ent.geoN=res.n;
   var impact=prevSpeed-ent.speed;
+  if(impact>1.2) ent.latVel*=0.4; /* impacts scrub sideways slide */
   if(impact>9){
     damagePlayer(impact*1.1*(_sp.crashMul||1),'crash');
     if(res.hitOther){ sfxBurst(0.15,0.4,900); spawnSparks(ent.geoE,ent.geoN,1.2,10); }
