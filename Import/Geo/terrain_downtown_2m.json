@@ -1,0 +1,11 @@
+{
+ "nx": 1300,
+ "ny": 1100,
+ "cell_m": 2.0,
+ "zmin_m": 1571.9972515106201,
+ "e_min": -1300,
+ "e_max": 1300,
+ "n_min": -1100,
+ "n_max": 1100,
+ "note": "world Z(m)=zmin_m+raw/100; real lidar DEM CO_DRCOG_2_2020; row0=south(n_min), col0=west(e_min)"
+}

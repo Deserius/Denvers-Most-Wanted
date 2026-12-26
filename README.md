@@ -1,1 +1,110 @@
-# Denvers-Most-Wanted
+# Real Denver
+
+An open-world driving/exploration game set in **real Denver, Colorado**, built
+from actual survey data: lidar terrain (2 m DEM), 9,386 building footprints with
+heights and ground elevations, 1,891 road centerlines with widths/speeds/one-way
+flags, 21,971 inventoried trees, 24,881 signs, 313 signals and 154 landmarks.
+
+Engine: **Unreal Engine 5.9**, C++ (`Source/RealDenver`) + Editor Python import
+pipeline (`Source/RealDenverEditor/Import`). Plugins: Chaos Vehicles, Enhanced
+Input, PCG, PythonScriptPlugin, EditorScriptingUtilities.
+
+> **Hardware reality check:** this project was authored and compile-checked in a
+> headless sandbox with no GPU. The C++ compiles cleanly against UE 5.9, but
+> nothing was rendered or play-tested in-engine. On a machine without a discrete
+> GPU, UE5 will still run but photoreal targets (Lumen/Nanite/RT) are not
+> achievable — use the Low quality preset. Expect to assign real vehicle/building
+> meshes (see below); the code and data are complete, the art pass is yours.
+
+## Layout
+
+```
+Source/RealDenver/
+  Core/      GameMode, PlayerController, HUD, GameInstance, settings subsystems
+  Player/    ARDPedestrianCharacter (Enhanced Input, 1st/3rd person)
+  Vehicles/  ARDDrivableVehicle (Chaos Vehicles, data-driven FRDVehicleSpec),
+             URDVehicleLibrary (registry), vehicle manager, enter/exit component
+  AI/        ARDTrafficAIController + URDTrafficSubsystem (traffic on real roads)
+  World/     URDWorldSubsystem: roads/buildings records, geo<->UE conversion,
+             lidar terrain sampling; FRDBuildingRecord/FRDRoadRecord (RDGeoData.h)
+  Systems/   Weather + time-of-day, ambience audio, asset library (materials/meshes)
+Import/Geo/  Denver data (.json.gz canonical; .json runtime copies) - see
+             Import/Geo/LICENSE_manifest.md for sources
+Import/Vehicles/vehicle_specs.json   12 drivable vehicle specs (sedan..semi..bus)
+Content/Python/rd_setup.py           editor bootstrap: build_downtown() etc.
+```
+
+Coordinates: geo E/N in meters from lon −104.99980, lat 39.74725
+(`Import/Geo/meta.json`). UE: `X=E*100, Y=N*100, Z=elev_m*100` (cm).
+
+## Build & run (your PC)
+
+1. Install **Unreal Engine 5.9** (Epic Launcher). Clone/copy this folder,
+   right-click `RealDenver.uproject` → *Generate Visual Studio project files*
+   (or open; it will prompt), then open the project. First open compiles the
+   C++ modules — let it finish.
+2. Create/load a level. In **World Settings**, set *GameMode Override* =
+   `RDGameMode`. Save the level.
+3. Build the city from the data (editor Python console, or
+   `Window > Developer Console`):
+
+   ```python
+   from rd_setup import build_downtown, build_vehicle_library
+   build_downtown()            # terrain mesh + buildings + roads + trees + signs/signals + nav bounds
+   build_vehicle_library()     # /Game/RealDenver/Vehicles/DA_VehicleLibrary
+   ```
+
+   Commandlet alternative:
+   `UnrealEditor-Cmd RealDenver.uproject -run=pythonscript -script="Source/RealDenverEditor/Import/rd_import_geo.py"`
+
+   `build_full()` instead builds the full 4.4×3.3 km tiles. Sections can be
+   rebuilt individually: `from rd_import_geo import build_roads` etc.
+4. **Build > Build Navigation** (F6), then save the level and Play.
+
+### Imported content (v1 fidelity notes)
+
+- **Buildings** are ISM box massing per real footprint bbox/height/base
+  elevation (exact footprint extrusion is phase 2). Materials are flat colors
+  created by the importer (`/Game/RealDenver/Materials/M_RD_*`); plug facade
+  materials into `URDAssetLibrarySubsystem.BuildingMaterials` per type.
+- **Roads** are flattened ISM segments following real centerlines/widths,
+  draped on the lidar terrain.
+- **Terrain** is a real lidar DEM mesh (downtown tile by default, 8 m mesh grid).
+- **Trees/signs/signals** are ISM placeholder massing at inventoried locations.
+- **Vehicles**: specs exist for 12 classes, but `mesh` is empty until you import
+  vehicle skeletal meshes (Fab/Sketchfab/your own). Set `mesh` in
+  `Import/Vehicles/vehicle_specs.json`, adjust wheel `bone_name`s to match each
+  skeleton, re-run `build_vehicle_library()`, then assign the library to
+  `URDTrafficSubsystem.DefaultVehicleLibrary` / spawn via the vehicle manager.
+  A vehicle with no mesh still simulates but is invisible — by design, so the
+  pipeline fails loudly instead of silently shipping placeholders.
+
+### Input setup (one-time, ~5 minutes)
+
+Gameplay code binds Enhanced Input assets by soft path (slots on
+`ARDPedestrianCharacter` / `ARDPlayerController`). Create in the editor:
+
+- `IA_Move` (Axis2D: WASD), `IA_Look` (Axis2D: mouse), `IA_Jump` (bool: Space),
+  `IA_EnterVehicle` (bool: E) — vehicle driving uses the Chaos Vehicles default
+  input axes unless you bind your own actions on the vehicle pawn.
+- One `InputMappingContext` mapping the above; assign it to the character and
+  player controller slots above.
+
+### Runtime world data
+
+`URDWorldSubsystem.LoadGeoDirectory("Import/Geo")` reads the plain-JSON copies
+in `Import/Geo` (the importer regenerates them from `.json.gz`). Call it from
+your level/GameMode at runtime for traffic spawning on real roads; the editor
+importer bakes the static city into the level.
+
+## Quality presets
+
+`URDSettingsSubsystem` applies Low→Cinematic scalability presets
+(`ERDQualityPreset`); RDGameInstance restores the saved preset at boot.
+Weak/integrated GPUs: use **Low**.
+
+## Regenerating the DEM
+
+`Import/tools/gen_terrain_from_lidar_rasters.py` rebuilds `terrain_*.raw` and
+re-snaps building bases from the intermediate 1 m lidar rasters described in
+`Import/Geo/LICENSE_manifest.md` (rasters themselves are not shipped).

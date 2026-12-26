@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Real Denver — Live Browser Preview</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; overflow:hidden; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:#0d1526; }
+  #app { position:fixed; inset:0; }
+  #app canvas { display:block; }
+  .panel {
+    position:fixed; z-index:10; color:#eef2f7;
+    background:rgba(13,20,36,.72); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.14); border-radius:14px;
+    box-shadow:0 8px 32px rgba(0,0,0,.45);
+  }
+  #titlePanel { top:16px; left:16px; padding:14px 18px 12px; max-width:360px; }
+  #titlePanel h1 { font-size:21px; letter-spacing:.14em; font-weight:800; }
+  #titlePanel h1 .accent { color:#f5b942; }
+  #titlePanel p.sub { font-size:12px; color:#a9b8cc; margin-top:3px; line-height:1.45; }
+  #titlePanel .badge { display:inline-block; margin-top:8px; font-size:10.5px; font-weight:700; letter-spacing:.06em;
+    color:#ffd88a; background:rgba(245,185,66,.14); border:1px solid rgba(245,185,66,.45);
+    padding:3px 8px; border-radius:999px; }
+  #stats { margin-top:9px; font-size:11.5px; color:#cfe0f2; line-height:1.6; font-variant-numeric:tabular-nums; }
+  #stats b { color:#fff; }
+
+  #ctrlPanel { top:16px; right:16px; padding:14px 16px; width:232px; }
+  #ctrlPanel h3 { font-size:11px; letter-spacing:.16em; color:#9fb2ca; margin-bottom:9px; }
+  .btnRow { display:flex; gap:7px; margin-bottom:10px; }
+  button {
+    flex:1; appearance:none; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.07);
+    color:#e8eff7; font-size:12.5px; font-weight:600; padding:8px 6px; border-radius:9px; cursor:pointer;
+    transition:background .15s,border-color .15s;
+  }
+  button:hover { background:rgba(255,255,255,.16); }
+  button.active { background:#f5b942; border-color:#f5b942; color:#231a05; }
+  .chk { display:flex; align-items:center; gap:8px; font-size:12.5px; padding:4px 2px; cursor:pointer; user-select:none; }
+  .chk input { accent-color:#f5b942; width:15px; height:15px; cursor:pointer; }
+  .sliderRow { margin-top:10px; }
+  .sliderRow label { font-size:12px; color:#cfe0f2; display:flex; justify-content:space-between; }
+  .sliderRow label b { color:#ffd88a; }
+  input[type=range] { width:100%; margin-top:6px; accent-color:#f5b942; cursor:pointer; }
+  .tourGrid { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:6px; }
+  .tourGrid button { font-size:11.5px; padding:7px 4px; }
+  .sect { font-size:10.5px; letter-spacing:.14em; color:#8fa3bd; margin:12px 0 5px; }
+
+  #helpPanel { left:16px; bottom:16px; padding:11px 15px; font-size:12px; line-height:1.7; color:#c9d8ea; max-width:420px; }
+  #helpPanel b { color:#fff; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.16);
+    border-bottom-width:2px; border-radius:5px; padding:0 5px; font-size:11px; }
+  #notePanel { right:16px; bottom:16px; padding:10px 14px; font-size:11px; line-height:1.55; color:#9db1c9; max-width:330px; }
+  #notePanel b { color:#ffd88a; }
+
+  #compass { position:fixed; z-index:10; right:18px; bottom:150px; width:54px; height:54px; border-radius:50%;
+    background:rgba(13,20,36,.72); border:1px solid rgba(255,255,255,.18); color:#fff;
+    display:flex; align-items:center; justify-content:center; backdrop-filter:blur(8px); }
+  #compassNeedle { font-weight:800; font-size:15px; color:#f5b942; transition:none; }
+
+  #speedo { position:fixed; z-index:10; left:50%; bottom:26px; transform:translateX(-50%);
+    text-align:center; color:#fff; display:none; pointer-events:none;
+    text-shadow:0 2px 12px rgba(0,0,0,.7); }
+  #speedo .num { font-size:52px; font-weight:800; line-height:1; font-variant-numeric:tabular-nums; }
+  #speedo .unit { font-size:13px; letter-spacing:.2em; color:#ffd88a; font-weight:700; }
+
+  #loading { position:fixed; inset:0; z-index:50; background:linear-gradient(160deg,#0d1526,#16283f 60%,#1d3350);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; color:#eef2f7; text-align:center; padding:20px; transition:opacity .6s; }
+  #loading.done { opacity:0; pointer-events:none; }
+  #loading h1 { font-size:26px; letter-spacing:.16em; }
+  #loading h1 .accent { color:#f5b942; }
+  #loadStatus { margin-top:16px; font-size:14px; color:#a9b8cc; min-height:20px; }
+  #loadErr { margin-top:10px; font-size:12.5px; color:#ff9c9c; max-width:560px; line-height:1.5; }
+  .spin { margin-top:26px; width:44px; height:44px; border-radius:50%;
+    border:4px solid rgba(255,255,255,.15); border-top-color:#f5b942; animation:sp 1s linear infinite; }
+  @keyframes sp { to { transform:rotate(360deg); } }
+
+  @media (max-width:760px){
+    #titlePanel{max-width:250px;padding:11px 13px;} #titlePanel h1{font-size:16px;} #titlePanel p.sub{display:none;}
+    #ctrlPanel{width:196px;top:auto;bottom:86px;right:12px;} #notePanel{display:none;}
+    #helpPanel{font-size:11px;max-width:250px;bottom:12px;left:12px;}
+    #compass{display:none;}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<div id="titlePanel" class="panel">
+  <h1>REAL <span class="accent">DENVER</span></h1>
+  <p class="sub">Live preview built from the project's real survey data — lidar terrain, building footprints with heights, road centerlines, inventoried trees.</p>
+  <span class="badge">WEBGL PREVIEW — NOT THE UNREAL BUILD</span>
+  <div id="stats">Loading city data…</div>
+</div>
+
+<div id="ctrlPanel" class="panel">
+  <h3>CAMERA</h3>
+  <div class="btnRow">
+    <button id="btnOrbit" class="active">🗺 Orbit</button>
+    <button id="btnDrive">🚗 Drive</button>
+  </div>
+  <div class="sect">LAYERS</div>
+  <label class="chk"><input type="checkbox" id="chkBuildings" checked> Buildings (true footprints)</label>
+  <label class="chk"><input type="checkbox" id="chkRoads" checked> Roads (ribbon on terrain)</label>
+  <label class="chk"><input type="checkbox" id="chkTrees" checked> Trees (inventoried)</label>
+  <label class="chk"><input type="checkbox" id="chkLandmarks" checked> Landmark markers</label>
+  <div class="sliderRow">
+    <label><span>Time of day</span><b id="timeLabel">1:00 PM</b></label>
+    <input type="range" id="timeSlider" min="5" max="21" step="0.1" value="13">
+  </div>
+  <div class="sect">FLY TO</div>
+  <div class="tourGrid">
+    <button data-tour="downtown">Downtown</button>
+    <button data-tour="Union Station">Union Station</button>
+    <button data-tour="Capitol">State Capitol</button>
+    <button data-tour="Coors Field">Coors Field</button>
+    <button data-tour="Art Museum">Art Museum</button>
+    <button data-tour="Ball Arena">Ball Arena</button>
+  </div>
+</div>
+
+<div id="helpPanel" class="panel">
+  <div id="helpOrbit">
+    <b>Drag</b> orbit &nbsp;<b>Wheel</b> zoom &nbsp;<b>Right-drag</b> pan &nbsp;<b>W A S D</b> move view
+  </div>
+  <div id="helpDrive" style="display:none">
+    <b>W</b> accelerate &nbsp;<b>S</b> brake / reverse &nbsp;<b>A</b><b>D</b> steer &nbsp;<b>Space</b> handbrake &nbsp;<b>C</b> orbit view
+  </div>
+</div>
+
+<div id="notePanel" class="panel">
+  <b>Why isn't this Unreal Engine?</b><br>
+  The UE 5.9 game can't run in this sandbox (no GPU, ~2 GB RAM) — only its C++ was compile-checked.
+  This preview uses the <b>same Denver data files</b> the Unreal importer consumes, rendered in your browser instead.
+</div>
+
+<div id="compass"><div id="compassNeedle">N</div></div>
+
+<div id="speedo"><div class="num" id="speedNum">0</div><div class="unit">MPH</div></div>
+
+<div id="loading">
+  <h1>REAL <span class="accent">DENVER</span></h1>
+  <div id="loadStatus">Starting…</div>
+  <div class="spin"></div>
+  <div id="loadErr"></div>
+</div>
+
+<script src="three.min.js" type="92e032d01b052aaff7265b30-text/javascript"></script>
+<script type="92e032d01b052aaff7265b30-text/javascript">
+(function(){
+'use strict';
+var loadingEl = document.getElementById('loading');
+var statusEl = document.getElementById('loadStatus');
+var errEl = document.getElementById('loadErr');
+function setStatus(t){ statusEl.textContent = t; }
+window.addEventListener('error', function(e){
+  if(errEl) errEl.textContent = 'Error: ' + (e.message || 'unknown') + ' — make sure you open this via the live preview server (data loads over http).';
+});
+
+if (typeof THREE === 'undefined') {
+  setStatus('Failed to load three.min.js');
+  return;
+}
+
+/* ---------------- Renderer / scene ---------------- */
+var renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
+} catch(e) {
+  setStatus('WebGL is not available in this browser.');
+  return;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.getElementById('app').appendChild(renderer.domElement);
+renderer.domElement.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+
+var scene = new THREE.Scene();
+scene.background = new THREE.Color(0x87a8c8);
+scene.fog = new THREE.Fog(0x87a8c8, 5000, 16000);
+
+var camera = new THREE.PerspectiveCamera(55, window.innerWidth/window.innerHeight, 0.5, 40000);
+
+var hemi = new THREE.HemisphereLight(0xcfe4ff, 0x8a7f63, 0.85);
+scene.add(hemi);
+var sun = new THREE.DirectionalLight(0xffffff, 1.6);
+scene.add(sun); scene.add(sun.target);
+
+/* ---------------- Terrain grid (lidar DEM) ---------------- */
+var GEO = '../Import/Geo/';
+var grid = null;      // {nx,ny,cell,eMin,nMin,eMax,nMax,zMin,raw}
+var BASE = 1572;      // three.js Y = elevation_m - BASE  (terrain varies ~1569..1640)
+
+function fetchJson(name){
+  return fetch(GEO + name).then(function(r){
+    if(!r.ok) throw new Error('Missing ' + name + ' (HTTP ' + r.status + ')');
+    return r.json();
+  });
+}
+function fetchArrayBuffer(name){
+  return fetch(GEO + name).then(function(r){
+    if(!r.ok) throw new Error('Missing ' + name + ' (HTTP ' + r.status + ')');
+    return r.arrayBuffer();
+  });
+}
+
+function sampleElev(e, n){
+  var g = grid;
+  var fx = (e - g.eMin) / g.cell, fy = (n - g.nMin) / g.cell;
+  var x0 = Math.max(0, Math.min(g.nx - 2, Math.floor(fx)));
+  var y0 = Math.max(0, Math.min(g.ny - 2, Math.floor(fy)));
+  var tx = Math.max(0, Math.min(1, fx - x0)), ty = Math.max(0, Math.min(1, fy - y0));
+  function at(x,y){ return g.raw[y*g.nx + x]; }
+  var v = at(x0,y0)*(1-tx)*(1-ty) + at(x0+1,y0)*tx*(1-ty) + at(x0,y0+1)*(1-tx)*ty + at(x0+1,y0+1)*tx*ty;
+  return g.zMin + v/100.0;
+}
+function inTile(e,n,pad){
+  pad = pad || 0;
+  return e >= grid.eMin+pad && e <= grid.eMax-pad && n >= grid.nMin+pad && n <= grid.nMax-pad;
+}
+function y3(elevM){ return elevM - BASE; }
+
+var terrainMesh=null, buildingsMesh=null, roadsMesh=null, treesMesh=null, landmarksGroup=null;
+var buildingBoxes = [];   // for car collision {minE,maxE,minN,maxN,base,top}
+var landmarks = [];
+var counts = {buildings:0, roads:0, trees:0};
+
+function lerpColor(c1,c2,t){ return c1.clone().lerp(c2,t); }
+
+function buildTerrain(){
+  var step = 5; // 5 cells = 10 m mesh grid
+  var cols=[], rows=[], i, j;
+  for(i=0;i<grid.nx;i+=step) cols.push(i);
+  if(cols[cols.length-1] !== grid.nx-1) cols.push(grid.nx-1);
+  for(j=0;j<grid.ny;j+=step) rows.push(j);
+  if(rows[rows.length-1] !== grid.ny-1) rows.push(grid.ny-1);
+
+  var pos=[], col=[];
+  var cLow=new THREE.Color(0x7d8f57), cMid=new THREE.Color(0xa3a06f),
+      cHigh=new THREE.Color(0xb8ab8d), cRock=new THREE.Color(0x8d8d8d),
+      cUrban=new THREE.Color(0x99978c);
+  var idx={};
+  for(j=0;j<rows.length;j++){
+    for(i=0;i<cols.length;i++){
+      var e = grid.eMin + cols[i]*grid.cell;
+      var n = grid.nMin + rows[j]*grid.cell;
+      var z = sampleElev(e,n);
+      idx[i+','+j] = pos.length/3;
+      pos.push(e, y3(z), -n);
+      var t = Math.max(0, Math.min(1, (z - grid.zMin)/62));
+      var c = t<0.5 ? lerpColor(cLow,cMid,t*2) : lerpColor(cMid,cHigh,(t-0.5)*2);
+      // steep -> rock
+      var gx = sampleElev(e+grid.cell*2,n)-sampleElev(e-grid.cell*2,n);
+      var gy = sampleElev(e,n+grid.cell*2)-sampleElev(e,n-grid.cell*2);
+      var slope = Math.sqrt(gx*gx+gy*gy)/ (grid.cell*4);
+      if(slope>0.35) c = lerpColor(c,cRock,Math.min(1,(slope-0.35)*1.6));
+      // subtle urban tint near the center
+      var dc = Math.sqrt(e*e+n*n);
+      if(dc<900) c = lerpColor(c,cUrban,0.35*(1-dc/900));
+      col.push(c.r,c.g,c.b);
+    }
+  }
+  var tri=[];
+  for(j=0;j<rows.length-1;j++){
+    for(i=0;i<cols.length-1;i++){
+      var a=idx[i+','+j], b=idx[(i+1)+','+j], c=idx[i+','+(j+1)], d=idx[(i+1)+','+(j+1)];
+      tri.push(a,b,c, b,d,c);
+    }
+  }
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col,3));
+  geo.setIndex(tri);
+  geo.computeVertexNormals();
+  terrainMesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({vertexColors:true}));
+  scene.add(terrainMesh);
+}
+
+/* ---------------- Buildings (real footprints, extruded) ---------------- */
+var TYPE_COLORS = {
+  commercial: new THREE.Color(0x5d6b7d),
+  residential: new THREE.Color(0xb08a62),
+  industrial: new THREE.Color(0x77726b),
+  parking: new THREE.Color(0x9aa0a3),
+  public: new THREE.Color(0xc2b28f),
+  other: new THREE.Color(0xa39a86)
+};
+function buildingKind(t){
+  t=(t||'').toLowerCase();
+  if(t.indexOf('commercial')>=0) return 'commercial';
+  if(t.indexOf('residential')>=0) return 'residential';
+  if(t.indexOf('industrial')>=0||t.indexOf('tank')>=0) return 'industrial';
+  if(t.indexOf('parking')>=0||t.indexOf('garage')>=0||t.indexOf('shed')>=0) return 'parking';
+  if(t.indexOf('public')>=0) return 'public';
+  return 'other';
+}
+function hash01(n){ var x=Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x); }
+
+function quad(arr,carr, p1,p2,p3,p4, col){
+  // two triangles p1 p2 p3 / p1 p3 p4  (arrays of [x,y,z]); DoubleSide material makes winding non-critical
+  arr.push(p1[0],p1[1],p1[2], p2[0],p2[1],p2[2], p3[0],p3[1],p3[2]);
+  arr.push(p1[0],p1[1],p1[2], p3[0],p3[1],p3[2], p4[0],p4[1],p4[2]);
+  for(var k=0;k<6;k++) carr.push(col.r,col.g,col.b);
+}
+function buildBuildings(list){
+  var pos=[], col=[];
+  for(var bi=0; bi<list.length; bi++){
+    var b=list[bi];
+    var ring=b.ring;
+    if(!ring || ring.length<3) continue;
+    var first=ring[0], last=ring[ring.length-1];
+    if(first[0]===last[0] && first[1]===last[1]) ring=ring.slice(0,-1);
+    if(ring.length<3) continue;
+    var ce=0, cn=0, k;
+    for(k=0;k<ring.length;k++){ ce+=ring[k][0]; cn+=ring[k][1]; }
+    ce/=ring.length; cn/=ring.length;
+    if(!inTile(ce,cn)) continue;
+    var h=Math.max(2, b.height_m||3);
+    var base=(b.base_m!=null? b.base_m : sampleElev(ce,cn));
+    var top=base+h, bot=base-0.6;
+    var cBase=TYPE_COLORS[buildingKind(b.type)].clone();
+    var v=0.88+hash01(b.id||bi)*0.24;
+    cBase.r=Math.min(1,cBase.r*v); cBase.g=Math.min(1,cBase.g*v); cBase.b=Math.min(1,cBase.b*v);
+    var cTop=cBase.clone().lerp(new THREE.Color(0xffffff),0.18);
+    var cSide=cBase.clone().lerp(new THREE.Color(0x3a352c),0.12);
+
+    var minE=1e9,maxE=-1e9,minN=1e9,maxN=-1e9;
+    var pts=[];
+    for(k=0;k<ring.length;k++){
+      var e=ring[k][0], n=ring[k][1];
+      if(e<minE)minE=e; if(e>maxE)maxE=e; if(n<minN)minN=n; if(n>maxN)maxN=n;
+      pts.push([e, y3(bot), -n, y3(top)]);
+    }
+    for(k=0;k<pts.length;k++){
+      var q=pts[k], w=pts[(k+1)%pts.length];
+      quad(pos,col, [q[0],q[1],q[2]], [w[0],w[1],w[2]], [w[0],w[3],w[2]], [q[0],q[3],q[2]], cSide);
+    }
+    var cenTop=[ce,y3(top),-cn];
+    for(k=0;k<pts.length;k++){
+      var q2=pts[k], w2=pts[(k+1)%pts.length];
+      pos.push(cenTop[0],cenTop[1],cenTop[2], q2[0],q2[3],q2[2], w2[0],w2[3],w2[2]);
+      for(var m=0;m<3;m++) col.push(cTop.r,cTop.g,cTop.b);
+    }
+    buildingBoxes.push({minE:minE,maxE:maxE,minN:minN,maxN:maxN,base:bot,top:top});
+    counts.buildings++;
+  }
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col,3));
+  geo.computeVertexNormals();
+  buildingsMesh=new THREE.Mesh(geo, new THREE.MeshLambertMaterial({vertexColors:true, side:THREE.DoubleSide}));
+  buildingsMesh.geometry.computeBoundingSphere();
+  scene.add(buildingsMesh);
+}
+
+/* ---------------- Roads (ribbons draped on terrain) ---------------- */
+function buildRoads(list){
+  var pos=[], col=[];
+  var asphalt=new THREE.Color(0x2e3033);
+  var segCount=0;
+  for(var ri=0;ri<list.length;ri++){
+    var r=list[ri], pts=r.pts||[];
+    var width=Math.max(3, r.width_m||9);
+    for(var i=0;i<pts.length-1;i++){
+      var e1=pts[i][0], n1=pts[i][1], e2=pts[i+1][0], n2=pts[i+1][1];
+      var mx=(e1+e2)/2, my=(n1+n2)/2;
+      if(!inTile(mx,my,10)) continue;
+      var dx=e2-e1, dz=-(n2-n1);
+      var len=Math.sqrt(dx*dx+dz*dz);
+      if(len<0.5) continue;
+      var px=-dz/len*width/2, pz=dx/len*width/2;
+      // three-coords: x=east, z=-north. Perpendicular in xz: (-dz, dx)/len * w/2 applied to (x,z)
+      var ax=e1+px, az=-n1+pz, bx=e2+px, bz=-n2+pz, cx2=e2-px, cz2=-n2-pz, dx2=e1-px, dz2=-n1-pz;
+      var A=[ax, y3(sampleElev(ax,-az))+0.35, az];
+      var B=[bx, y3(sampleElev(bx,-bz))+0.35, bz];
+      var C=[cx2, y3(sampleElev(cx2,-cz2))+0.35, cz2];
+      var D=[dx2, y3(sampleElev(dx2,-dz2))+0.35, dz2];
+      quad(pos,col, A,B,C,D, asphalt);
+      segCount++;
+    }
+  }
+  counts.roads=segCount;
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col,3));
+  geo.computeVertexNormals();
+  roadsMesh=new THREE.Mesh(geo, new THREE.MeshLambertMaterial({vertexColors:true, side:THREE.DoubleSide}));
+  scene.add(roadsMesh);
+}
+
+/* ---------------- Trees (cones at inventoried points) ---------------- */
+function treeHeight(diam){
+  var v=parseFloat(diam);
+  if(isNaN(v)) return 7;
+  return Math.max(4, Math.min(13, 4 + v*0.45));
+}
+function buildTrees(list){
+  var pos=[], col=[];
+  var sides=6;
+  for(var i=0;i<list.length;i++){
+    var t=list[i], e=t.e, n=t.n;
+    if(!inTile(e,n)) continue;
+    var h=treeHeight(t.diam);
+    var base=(t.base_m!=null? t.base_m : sampleElev(e,n));
+    var r=0.9+h*0.16;
+    var yb=y3(base)+h*0.28, yt=y3(base)+h;
+    var shade=0.8+hash01(e*3.1+n*7.7)*0.45;
+    var c=new THREE.Color(0x3f6b2a); c.r*=shade; c.g*=shade; c.b*=shade;
+    var apex=[e,yt,-n];
+    for(var s=0;s<sides;s++){
+      var a1=s/sides*Math.PI*2, a2=(s+1)/sides*Math.PI*2;
+      var p1=[e+Math.cos(a1)*r, yb, -n+Math.sin(a1)*r];
+      var p2=[e+Math.cos(a2)*r, yb, -n+Math.sin(a2)*r];
+      pos.push(apex[0],apex[1],apex[2], p1[0],p1[1],p1[2], p2[0],p2[1],p2[2]);
+      for(var m=0;m<3;m++) col.push(c.r,c.g,c.b);
+    }
+    counts.trees++;
+  }
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col,3));
+  geo.computeVertexNormals();
+  treesMesh=new THREE.Mesh(geo, new THREE.MeshLambertMaterial({vertexColors:true, side:THREE.DoubleSide}));
+  scene.add(treesMesh);
+}
+
+/* ---------------- Landmarks ---------------- */
+function textSprite(text){
+  var cv=document.createElement('canvas'); cv.width=512; cv.height=128;
+  var ctx=cv.getContext('2d');
+  ctx.fillStyle='rgba(10,16,28,0.78)';
+  ctx.beginPath(); ctx.roundRect(6,26,500,76,18); ctx.fill();
+  ctx.strokeStyle='rgba(245,185,66,0.9)'; ctx.lineWidth=3; ctx.stroke();
+  ctx.fillStyle='#ffffff'; ctx.font='bold 34px Arial'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(text,256,66);
+  var tex=new THREE.CanvasTexture(cv);
+  var mat=new THREE.SpriteMaterial({map:tex, depthTest:false, transparent:true});
+  var sp=new THREE.Sprite(mat);
+  sp.scale.set(150,37.5,1);
+  sp.renderOrder=999;
+  return sp;
+}
+function buildLandmarks(list){
+  landmarks=list;
+  landmarksGroup=new THREE.Group();
+  var sphereGeo=new THREE.SphereGeometry(5,10,8);
+  var sphereMat=new THREE.MeshBasicMaterial({color:0xf5b942});
+  var placed=[];
+  for(var i=0;i<list.length;i++){
+    var lm=list[i];
+    if(!inTile(lm.e,lm.n)) continue;
+    var base=(lm.base_m!=null? lm.base_m : sampleElev(lm.e,lm.n));
+    var m=new THREE.Mesh(sphereGeo,sphereMat);
+    m.position.set(lm.e, y3(base)+26, -lm.n);
+    landmarksGroup.add(m);
+    placed.push(lm);
+    if(lm.curated){
+      var sp=textSprite(lm.name);
+      sp.position.set(lm.e, y3(base)+58, -lm.n);
+      landmarksGroup.add(sp);
+    }
+  }
+  scene.add(landmarksGroup);
+  return placed.length;
+}
+
+/* ---------------- Car ---------------- */
+var car=new THREE.Group();
+var carWheels=[];
+var carState={ yaw:Math.PI/2, speed:0, pos:new THREE.Vector3(-120,0,80) };
+function buildCar(){
+  var bodyMat=new THREE.MeshStandardMaterial({color:0xc23b4e, roughness:0.35, metalness:0.55});
+  var glassMat=new THREE.MeshStandardMaterial({color:0x182635, roughness:0.15, metalness:0.7});
+  var body=new THREE.Mesh(new THREE.BoxGeometry(1.9,0.55,4.5), bodyMat);
+  body.position.y=0.62; car.add(body);
+  var hood=new THREE.Mesh(new THREE.BoxGeometry(1.9,0.22,1.0), bodyMat);
+  hood.position.set(0,0.78,1.75); car.add(hood);
+  var cabin=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.52,2.1), glassMat);
+  cabin.position.set(0,1.12,-0.25); car.add(cabin);
+  var lightMat=new THREE.MeshBasicMaterial({color:0xfff2b8});
+  [-0.6,0.6].forEach(function(x){
+    var hl=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.16,0.08), lightMat);
+    hl.position.set(x,0.72,2.26); car.add(hl);
+    var tl=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.16,0.08), new THREE.MeshBasicMaterial({color:0xff3040}));
+    tl.position.set(x,0.72,-2.26); car.add(tl);
+  });
+  var wheelGeo=new THREE.CylinderGeometry(0.36,0.36,0.28,14);
+  var wheelMat=new THREE.MeshStandardMaterial({color:0x14161a, roughness:0.9});
+  var hubGeo=new THREE.CylinderGeometry(0.17,0.17,0.30,10);
+  var hubMat=new THREE.MeshStandardMaterial({color:0xb8bcc2, roughness:0.3, metalness:0.8});
+  [[-0.98,1.5],[0.98,1.5],[-0.98,-1.5],[0.98,-1.5]].forEach(function(p){
+    var g=new THREE.Group(); g.position.set(p[0],0.36,p[1]);
+    var w=new THREE.Mesh(wheelGeo,wheelMat); w.rotation.z=Math.PI/2;
+    var hb=new THREE.Mesh(hubGeo,hubMat); hb.rotation.z=Math.PI/2;
+    g.add(w); g.add(hb); car.add(g); carWheels.push(g);
+  });
+  // blob shadow
+  var shadow=new THREE.Mesh(new THREE.CircleGeometry(2.9,24),
+    new THREE.MeshBasicMaterial({color:0x000000, transparent:true, opacity:0.28, depthWrite:false}));
+  shadow.rotation.x=-Math.PI/2; shadow.position.y=0.06; shadow.scale.set(0.75,1.25,1);
+  car.add(shadow);
+  car.rotation.order='YXZ';
+  scene.add(car);
+  placeCar(0);
+}
+function carGeoPos(){ return { e:carState.pos.x, n:-carState.pos.z }; }
+function placeCar(dt){
+  var e=carState.pos.x, n=-carState.pos.z;
+  var elev=sampleElev(e,n);
+  carState.pos.y=y3(elev)+0.15;
+  car.position.copy(carState.pos);
+  var fwdX=Math.sin(carState.yaw), fwdZ=Math.cos(carState.yaw);
+  var ahead=sampleElev(e+fwdX*3.2, n-fwdZ*3.2), back=sampleElev(e-fwdX*3.2, n+fwdZ*3.2);
+  var rightX=Math.cos(carState.yaw), rightZ=-Math.sin(carState.yaw);
+  var rElev=sampleElev(e+rightX*1.6, n-rightZ*1.6), lElev=sampleElev(e-rightX*1.6, n+rightZ*1.6);
+  car.rotation.y=carState.yaw;
+  car.rotation.x=-Math.atan2(ahead-back,6.4)*0.85;
+  car.rotation.z=Math.atan2(rElev-lElev,3.2)*0.85;
+}
+
+/* ---------------- Camera controls ---------------- */
+var mode='orbit';
+var orbit={ target:new THREE.Vector3(0,30,0), radius:2300, theta:0.85, phi:1.12 };
+var camSmoothPos=null;
+var pointers=new Map();
+var lastPinch=0;
+
+function applyOrbitCamera(){
+  var sp=Math.sin(orbit.phi), cp=Math.cos(orbit.phi);
+  camera.position.set(
+    orbit.target.x + orbit.radius*sp*Math.sin(orbit.theta),
+    orbit.target.y + orbit.radius*cp,
+    orbit.target.z + orbit.radius*sp*Math.cos(orbit.theta)
+  );
+  camera.lookAt(orbit.target);
+}
+var el=renderer.domElement;
+el.addEventListener('pointerdown', function(e){
+  el.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,btn:e.button});
+});
+el.addEventListener('pointermove', function(e){
+  if(!pointers.has(e.pointerId)) return;
+  var prev=pointers.get(e.pointerId);
+  var dx=e.clientX-prev.x, dy=e.clientY-prev.y;
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,btn:prev.btn});
+  if(pointers.size===2){
+    var pts=Array.from(pointers.values());
+    var d=Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
+    if(lastPinch>0){ orbit.radius=Math.max(40,Math.min(7000, orbit.radius*lastPinch/Math.max(d,1))); }
+    lastPinch=d;
+    return;
+  }
+  if(mode!=='orbit') return; // in drive mode, hand the camera to chase logic
+  var pan = prev.btn===2 || prev.btn===1 || e.shiftKey;
+  if(pan){
+    var right=new THREE.Vector3().setFromMatrixColumn(camera.matrix,0);
+    var up=new THREE.Vector3().setFromMatrixColumn(camera.matrix,1);
+    var s=orbit.radius*0.0016;
+    orbit.target.addScaledVector(right,-dx*s).addScaledVector(up,dy*s);
+  } else {
+    orbit.theta -= dx*0.005;
+    orbit.phi = Math.max(0.08, Math.min(1.52, orbit.phi - dy*0.005));
+  }
+});
+function endPointer(e){ pointers.delete(e.pointerId); if(pointers.size<2) lastPinch=0; }
+el.addEventListener('pointerup', endPointer);
+el.addEventListener('pointercancel', endPointer);
+el.addEventListener('wheel', function(e){
+  e.preventDefault();
+  if(mode==='orbit') orbit.radius=Math.max(40,Math.min(7000, orbit.radius*Math.exp(e.deltaY*0.0011)));
+},{passive:false});
+
+/* ---------------- Input / UI ---------------- */
+var keys={};
+window.addEventListener('keydown', function(e){
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].indexOf(e.code)>=0) e.preventDefault();
+  keys[e.code]=true;
+  if(e.code==='KeyC') setMode(mode==='drive'?'orbit':'drive');
+});
+window.addEventListener('keyup', function(e){ keys[e.code]=false; });
+
+var btnOrbit=document.getElementById('btnOrbit'), btnDrive=document.getElementById('btnDrive');
+function setMode(m){
+  mode=m;
+  btnOrbit.classList.toggle('active', m==='orbit');
+  btnDrive.classList.toggle('active', m==='drive');
+  document.getElementById('helpOrbit').style.display = m==='orbit'?'block':'none';
+  document.getElementById('helpDrive').style.display = m==='drive'?'block':'none';
+  document.getElementById('speedo').style.display = m==='drive'?'block':'none';
+  if(m==='orbit'){
+    orbit.target.copy(carState.pos).add(new THREE.Vector3(0,4,0));
+    orbit.radius=Math.max(orbit.radius,60);
+    applyOrbitCamera();
+  } else {
+    camSmoothPos=camera.position.clone();
+  }
+}
+btnOrbit.addEventListener('click', function(){ setMode('orbit'); });
+btnDrive.addEventListener('click', function(){ setMode('drive'); });
+
+function bindToggle(id, obj){
+  document.getElementById(id).addEventListener('change', function(e){
+    if(obj()) obj().visible=e.target.checked;
+  });
+}
+bindToggle('chkBuildings', function(){return buildingsMesh;});
+bindToggle('chkRoads', function(){return roadsMesh;});
+bindToggle('chkTrees', function(){return treesMesh;});
+bindToggle('chkLandmarks', function(){return landmarksGroup;});
+
+function fmtHour(h){
+  var hh=Math.floor(h), mm=Math.round((h-hh)*60);
+  var ap=hh>=12?'PM':'AM'; var h12=hh%12; if(h12===0)h12=12;
+  return h12+':'+('0'+mm).slice(-2)+' '+ap;
+}
+var daySky=new THREE.Color(0x87a8c8), nightSky=new THREE.Color(0x0d1526),
+    duskSky=new THREE.Color(0xd98a5a), fogDay=new THREE.Color(0xa8bfd4),
+    fogNight=new THREE.Color(0x16202f), fogDusk=new THREE.Color(0xc99a78);
+function updateSun(hour){
+  document.getElementById('timeLabel').textContent=fmtHour(hour);
+  var dayT=(hour-6)/13; // 6:00 sunrise -> 19:00 sunset
+  var clamped=Math.max(0,Math.min(1,dayT));
+  var elev=Math.sin(clamped*Math.PI)*52*Math.PI/180;
+  if(dayT<0||dayT>1) elev=-0.18;
+  var azim=-2.1+clamped*4.2;
+  var dir=new THREE.Vector3(Math.cos(elev)*Math.sin(azim), Math.sin(elev), -Math.cos(elev)*Math.cos(azim));
+  sun.position.copy(dir.multiplyScalar(6000));
+  var dayFactor=Math.max(0,Math.sin(clamped*Math.PI));
+  var isDay=(dayT>=0&&dayT<=1);
+  sun.intensity=isDay? 0.25+dayFactor*1.45 : 0.06;
+  sun.color.setHSL(0.1, 0.35*(1-dayFactor), 0.75+dayFactor*0.25);
+  if(!isDay) sun.color.set(0x8fb0e8);
+  hemi.intensity=isDay? 0.35+dayFactor*0.55 : 0.18;
+  var sky=nightSky.clone(), fog=nightSky.clone();
+  if(isDay){
+    sky.lerpColors(duskSky, daySky, Math.min(1,dayFactor*1.6));
+    fog.lerpColors(fogDusk, fogDay, Math.min(1,dayFactor*1.6));
+  }
+  scene.background.copy(sky);
+  scene.fog.color.copy(fog);
+  scene.fog.near=4500; scene.fog.far=isDay?16000:9000;
+}
+var timeSlider=document.getElementById('timeSlider');
+timeSlider.addEventListener('input', function(){ updateSun(parseFloat(timeSlider.value)); });
+
+document.querySelectorAll('[data-tour]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var name=btn.getAttribute('data-tour');
+    if(name==='downtown' && !landmarks.length || name==='downtown'){
+      orbit.target.set(0,40,0); orbit.radius=2300; orbit.theta=0.85; orbit.phi=1.12;
+    } else {
+      for(var i=0;i<landmarks.length;i++){
+        if(landmarks[i].name && landmarks[i].name.indexOf(name)>=0){
+          var lm=landmarks[i];
+          orbit.target.set(lm.e, y3(sampleElev(lm.e,lm.n))+30, -lm.n);
+          break;
+        }
+      }
+      orbit.radius=750; orbit.phi=1.18;
+    }
+    if(mode!=='orbit') setMode('orbit'); else applyOrbitCamera();
+  });
+});
+
+window.addEventListener('resize', function(){
+  camera.aspect=window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+/* ---------------- Car physics (arcade) ---------------- */
+function updateCar(dt){
+  var accel=0;
+  if(keys['KeyW']||keys['ArrowUp']) accel=1;
+  if(keys['KeyS']||keys['ArrowDown']) accel=-1;
+  var steer=0;
+  if(keys['KeyA']||keys['ArrowLeft']) steer=1;
+  if(keys['KeyD']||keys['ArrowRight']) steer=-1;
+  var handbrake=!!keys['Space'];
+
+  var MAXF=52, MAXR=-12;
+  if(accel>0) carState.speed+=17*dt;
+  else if(accel<0){
+    if(carState.speed>0.5) carState.speed-=30*dt;   // brake
+    else carState.speed-=9*dt;                      // reverse
+  }
+  carState.speed-=carState.speed*(handbrake?1.6:0.35)*dt;
+  if(handbrake) carState.speed*=Math.max(0,1-2.2*dt);
+  carState.speed=Math.max(MAXR,Math.min(MAXF,carState.speed));
+  if(Math.abs(carState.speed)<0.05 && accel===0) carState.speed=0;
+
+  var turnRate=1.55*Math.min(1,Math.abs(carState.speed)/9)*(carState.speed<0?-1:1);
+  carState.yaw+=steer*turnRate*dt*(handbrake?1.5:1);
+
+  var fwdX=Math.sin(carState.yaw), fwdZ=Math.cos(carState.yaw);
+  carState.pos.x+=fwdX*carState.speed*dt;
+  carState.pos.z+=fwdZ*carState.speed*dt;
+
+  // keep inside the downtown tile
+  var e=carState.pos.x, n=-carState.pos.z;
+  e=Math.max(grid.eMin+25,Math.min(grid.eMax-25,e));
+  n=Math.max(grid.nMin+25,Math.min(grid.nMax-25,n));
+  carState.pos.x=e; carState.pos.z=-n;
+
+  // building collision (AABB push-out, only when vertically overlapping)
+  var elev=sampleElev(e,n);
+  for(var i=0;i<buildingBoxes.length;i++){
+    var b=buildingBoxes[i];
+    if(elev<b.base-3||elev>b.top+2) continue;
+    if(e>b.minE-1.6&&e<b.maxE+1.6&&n>b.minN-1.6&&n<b.maxN+1.6){
+      var pushL=e-(b.minE-1.6), pushR=(b.maxE+1.6)-e, pushB=n-(b.minN-1.6), pushT=(b.maxN+1.6)-n;
+      var m=Math.min(pushL,pushR,pushB,pushT);
+      if(m===pushL)e=b.minE-1.61; else if(m===pushR)e=b.maxE+1.61;
+      else if(m===pushB)n=b.minN-1.61; else n=b.maxN+1.61;
+      carState.speed*=0.25;
+    }
+  }
+  carState.pos.x=e; carState.pos.z=-n;
+
+  placeCar(dt);
+  var wheelSpin=carState.speed*dt/0.36;
+  carWheels.forEach(function(w){ w.rotation.x+=wheelSpin; });
+  document.getElementById('speedNum').textContent=Math.round(Math.abs(carState.speed)*2.237);
+}
+
+function updateDriveCamera(dt){
+  if(!camSmoothPos) camSmoothPos=camera.position.clone();
+  var fwdX=Math.sin(carState.yaw), fwdZ=Math.cos(carState.yaw);
+  var desired=new THREE.Vector3(
+    carState.pos.x-fwdX*13,
+    carState.pos.y+5.5,
+    carState.pos.z-fwdZ*13
+  );
+  // don't sink under terrain
+  var ge=desired.x, gn=-desired.z;
+  if(inTile(ge,gn)) desired.y=Math.max(desired.y, y3(sampleElev(ge,gn))+2.2);
+  var k=1-Math.exp(-dt*4.5);
+  camSmoothPos.lerp(desired,k);
+  camera.position.copy(camSmoothPos);
+  var look=new THREE.Vector3(
+    carState.pos.x+fwdX*14, carState.pos.y+2.2, carState.pos.z+fwdZ*14);
+  camera.lookAt(look);
+}
+
+function updateOrbitKeys(dt){
+  var speed=orbit.radius*0.55*dt;
+  var fwd=new THREE.Vector3(); camera.getWorldDirection(fwd);
+  fwd.y=0; fwd.normalize();
+  var right=new THREE.Vector3().crossVectors(fwd,new THREE.Vector3(0,1,0)).negate();
+  // right = fwd x up gives left in three.js RH coords; negate -> screen right when looking along -z convention used here
+  if(keys['KeyW']||keys['ArrowUp']) orbit.target.addScaledVector(fwd,speed);
+  if(keys['KeyS']||keys['ArrowDown']) orbit.target.addScaledVector(fwd,-speed);
+  if(keys['KeyA']||keys['ArrowLeft']) orbit.target.addScaledVector(right,speed);
+  if(keys['KeyD']||keys['ArrowRight']) orbit.target.addScaledVector(right,-speed);
+  orbit.target.x=Math.max(grid.eMin,Math.min(grid.eMax,orbit.target.x));
+  orbit.target.z=Math.max(-grid.nMax,Math.min(-grid.nMin,orbit.target.z));
+}
+
+/* ---------------- Stats / compass ---------------- */
+var statsEl=document.getElementById('stats');
+var needle=document.getElementById('compassNeedle');
+var statTimer=0;
+function updateReadout(dt){
+  statTimer+=dt;
+  // compass: project world -Z (north in three coords: north = -Z) heading
+  var fwd=new THREE.Vector3(); camera.getWorldDirection(fwd);
+  var ang=Math.atan2(fwd.x,-fwd.z); // 0 when looking north(-Z)
+  needle.style.transform='rotate('+(-ang*180/Math.PI)+'deg)';
+  if(statTimer<0.25) return;
+  statTimer=0;
+  var focus = mode==='drive' ? carState.pos : orbit.target;
+  var e=focus.x, n=-focus.z;
+  var elev=inTile(e,n)? sampleElev(e,n).toFixed(1):'—';
+  var ft=elev==='—'?'—':Math.round(elev/0.3048).toLocaleString();
+  statsEl.innerHTML =
+    '<b>'+counts.buildings.toLocaleString()+'</b> buildings &nbsp;•&nbsp; <b>'+counts.roads.toLocaleString()+'</b> road segs &nbsp;•&nbsp; <b>'+counts.trees.toLocaleString()+'</b> trees<br>'+
+    (mode==='drive'?'🚗 Car at':'🗺 Viewing')+' E '+Math.round(e)+' m, N '+Math.round(n)+' m • elevation '+elev+' m ('+ft+' ft)';
+}
+
+/* ---------------- Boot ---------------- */
+function initData(){
+  setStatus('Loading lidar terrain (downtown DEM)…');
+  return Promise.all([
+    fetchJson('terrain_downtown_2m.json'),
+    fetchArrayBuffer('terrain_downtown_2m.raw')
+  ]).then(function(res){
+    var m=res[0], buf=res[1];
+    grid={
+      nx:m.nx, ny:m.ny, zMin:m.zmin_m,
+      eMin:m.e_min, nMin:m.n_min,
+      eMax:(m.e_max!=null? m.e_max : m.e_min + m.nx*m.cell_m),
+      nMax:(m.n_max!=null? m.n_max : m.n_min + m.ny*m.cell_m),
+      raw:new Uint16Array(buf)
+    };
+    grid.cell=(grid.eMax-grid.eMin)/grid.nx;
+    BASE=grid.zMin;
+    buildTerrain();
+    buildCar();
+    updateSun(13);
+    applyOrbitCamera();
+    renderer.render(scene,camera);
+
+    setStatus('Loading buildings, roads, trees…');
+    return Promise.all([
+      fetchJson('buildings.json'),
+      fetchJson('roads.json'),
+      fetchJson('trees.json'),
+      fetchJson('landmarks.json')
+    ]);
+  }).then(function(res){
+    buildBuildings(res[0]);
+    buildRoads(res[1]);
+    buildTrees(res[2]);
+    var marked=buildLandmarks(res[3]);
+    var statsEl2=document.getElementById('stats');
+    statsEl2.innerHTML='<b>'+counts.buildings.toLocaleString()+'</b> buildings • <b>'+counts.roads.toLocaleString()+'</b> road segments • <b>'+counts.trees.toLocaleString()+'</b> trees • <b>'+marked+'</b> landmarks<br>Downtown tile 2.6 × 2.2 km — real lidar + Denver Open Data';
+    loadingEl.classList.add('done');
+    setTimeout(function(){ loadingEl.style.display='none'; },700);
+    animate();
+  }).catch(function(err){
+    setStatus('Could not load the Denver data.');
+    errEl.textContent=err.message+' — open this page through the live preview server so ../Import/Geo files can be fetched.';
+    console.error(err);
+  });
+}
+
+/* ---------------- Main loop ---------------- */
+var clock=new THREE.Clock();
+function animate(){
+  requestAnimationFrame(animate);
+  var dt=Math.min(clock.getDelta(),0.05);
+  if(mode==='drive'){ updateCar(dt); updateDriveCamera(dt); }
+  else { updateOrbitKeys(dt); applyOrbitCamera(); }
+  updateReadout(dt);
+  renderer.render(scene,camera);
+}
+
+initData();
+})();
+</script>
+<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="92e032d01b052aaff7265b30-|49" defer></script></body>
+</html>

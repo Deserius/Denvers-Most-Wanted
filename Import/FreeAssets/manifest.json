@@ -1,0 +1,2205 @@
+{
+  "project": "RealDenver",
+  "generated_by": "Import/tools/fetch_free_assets.py",
+  "generated_at": "2026-12-22T12:42:24.519930+00:00",
+  "license_summary": "All downloaded assets are CC0 1.0 (Poly Haven / ambientCG). Attribution not required; provenance retained per asset.",
+  "osm_note": "Road/building geo data in Import/Geo is OSM-derived (ODbL) - see Import/Geo/LICENSE_manifest.md.",
+  "fab_note": "Fab assets are NOT downloaded by this script (Epic account required). See Import/FreeAssets/README.md for the curated free-Fab workflow and license checks.",
+  "total_bytes": 192966589,
+  "assets": [
+    {
+      "id": "asphalt_01",
+      "name": "asphalt_01",
+      "category": "Textures/Asphalt",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/asphalt_01",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "Diffuse",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_01/asphalt_01_diff_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Asphalt/asphalt_01/asphalt_01_diffuse_2k.jpg",
+          "size": 3118607,
+          "md5": "1a982193e0137381402a60cbd5892474"
+        },
+        {
+          "map": "nor_gl",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_01/asphalt_01_nor_gl_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Asphalt/asphalt_01/asphalt_01_normal_2k.jpg",
+          "size": 4845665,
+          "md5": "8b513a75b434f95ca268436265742638"
+        },
+        {
+          "map": "nor_dx",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_01/asphalt_01_nor_dx_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Asphalt/asphalt_01/asphalt_01_normal_dx_2k.jpg",
+          "size": 4848672,
+          "md5": "72901adc545a1986d8aa00cbfaf97e71"
+        },
+        {
+          "map": "Rough",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_01/asphalt_01_rough_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Asphalt/asphalt_01/asphalt_01_roughness_2k.jpg",
+          "size": 1599661,
+          "md5": "ee92528bdb30f4f1656a5a665e2c6225"
+        },
+        {
+          "map": "Displacement",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_01/asphalt_01_disp_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Asphalt/asphalt_01/asphalt_01_displacement_2k.jpg",
+          "size": 1389676,
+          "md5": "7af1832cc5819aa912419de6e8c343da"
+        },
+        {
+          "map": "AO",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_01/asphalt_01_ao_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Asphalt/asphalt_01/asphalt_01_ao_2k.jpg",
+          "size": 4048107,
+          "md5": "21ee0f8dc9ecc084de45413e0a4b06ce"
+        },
+        {
+          "map": "ARM",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_01/asphalt_01_arm_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Asphalt/asphalt_01/asphalt_01_arm_2k.jpg",
+          "size": 4169097,
+          "md5": "ad49fe39a5457449eeddb77701b1f6af"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Textures/Asphalt",
+      "material_set": "M_AsphaltHero",
+      "archive_sha256": null,
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Hero road asphalt. 1k diffuse copy also wired into the browser preview roads."
+    },
+    {
+      "id": "asphalt_02",
+      "name": "asphalt_02",
+      "category": "Textures/Asphalt",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/asphalt_02",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "Diffuse",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Asphalt/asphalt_02/asphalt_02_diffuse_1k.jpg",
+          "size": 731707,
+          "md5": "fa19772d4817754c3efab708c651f5a8"
+        },
+        {
+          "map": "nor_gl",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Asphalt/asphalt_02/asphalt_02_normal_1k.jpg",
+          "size": 1240122,
+          "md5": "338da8de636ea36133170578cac82e8e"
+        },
+        {
+          "map": "nor_dx",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_dx_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Asphalt/asphalt_02/asphalt_02_normal_dx_1k.jpg",
+          "size": 1259681,
+          "md5": "5a2aace5e0fa3b515871228a1caf9d39"
+        },
+        {
+          "map": "Rough",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_rough_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Asphalt/asphalt_02/asphalt_02_roughness_1k.jpg",
+          "size": 544032,
+          "md5": "ec80a2929797c1b3ffc121c4f665585a"
+        },
+        {
+          "map": "Displacement",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_disp_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Asphalt/asphalt_02/asphalt_02_displacement_1k.jpg",
+          "size": 354943,
+          "md5": "2699b93c9eacfcf2e10582bccf849287"
+        },
+        {
+          "map": "AO",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_ao_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Asphalt/asphalt_02/asphalt_02_ao_1k.jpg",
+          "size": 533336,
+          "md5": "db52e3eb4895bbf347246fe8d2d0ebe7"
+        },
+        {
+          "map": "ARM",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_arm_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Asphalt/asphalt_02/asphalt_02_arm_1k.jpg",
+          "size": 296770,
+          "md5": "33820445f43af5e5ee484674b6939271"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Textures/Asphalt",
+      "material_set": "M_AsphaltWorn",
+      "archive_sha256": null,
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Worn/older asphalt variant for residential + alleys."
+    },
+    {
+      "id": "brushed_concrete",
+      "name": "brushed_concrete",
+      "category": "Textures/Concrete",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/brushed_concrete",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "Diffuse",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brushed_concrete/brushed_concrete_diff_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Concrete/brushed_concrete/brushed_concrete_diffuse_2k.jpg",
+          "size": 3590812,
+          "md5": "341c593c794bf18b0a49c542f6e381b7"
+        },
+        {
+          "map": "nor_gl",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brushed_concrete/brushed_concrete_nor_gl_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Concrete/brushed_concrete/brushed_concrete_normal_2k.jpg",
+          "size": 3524683,
+          "md5": "ca0204e32c2f2afad5f4bbe8c6b436ed"
+        },
+        {
+          "map": "nor_dx",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brushed_concrete/brushed_concrete_nor_dx_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Concrete/brushed_concrete/brushed_concrete_normal_dx_2k.jpg",
+          "size": 3493955,
+          "md5": "4c8d7fefb6f060e9882d40b5f006ea67"
+        },
+        {
+          "map": "Rough",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brushed_concrete/brushed_concrete_rough_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Concrete/brushed_concrete/brushed_concrete_roughness_2k.jpg",
+          "size": 3219426,
+          "md5": "7d9994bceb82c437a753cedfba55c434"
+        },
+        {
+          "map": "Displacement",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brushed_concrete/brushed_concrete_disp_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Concrete/brushed_concrete/brushed_concrete_displacement_2k.jpg",
+          "size": 1512623,
+          "md5": "4e021c0e9e42c309502ff7aa7c32bbc2"
+        },
+        {
+          "map": "AO",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brushed_concrete/brushed_concrete_ao_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Concrete/brushed_concrete/brushed_concrete_ao_2k.jpg",
+          "size": 2856456,
+          "md5": "46bb4144797a33b65f250749cdf899eb"
+        },
+        {
+          "map": "ARM",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brushed_concrete/brushed_concrete_arm_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Concrete/brushed_concrete/brushed_concrete_arm_2k.jpg",
+          "size": 3636383,
+          "md5": "5b394d736daadf4b772e8dd3b96dac2e"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Textures/Concrete",
+      "material_set": "M_Concrete",
+      "archive_sha256": null,
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Sidewalks, curbs, plazas. 1k diffuse also wired into the browser preview sidewalks."
+    },
+    {
+      "id": "brick_pavement_02",
+      "name": "brick_pavement_02",
+      "category": "Textures/Pavement",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/brick_pavement_02",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "Diffuse",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_pavement_02/brick_pavement_02_diff_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Pavement/brick_pavement_02/brick_pavement_02_diffuse_2k.jpg",
+          "size": 3883116,
+          "md5": "84c27615eb81a6b7c2c60bcdebb04ab7"
+        },
+        {
+          "map": "nor_gl",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_pavement_02/brick_pavement_02_nor_gl_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Pavement/brick_pavement_02/brick_pavement_02_normal_2k.jpg",
+          "size": 4341100,
+          "md5": "5f878cb6e9ea226500b18b979f62bc6e"
+        },
+        {
+          "map": "nor_dx",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_pavement_02/brick_pavement_02_nor_dx_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Pavement/brick_pavement_02/brick_pavement_02_normal_dx_2k.jpg",
+          "size": 4339208,
+          "md5": "db64d1c2fbe198d184165074de1161c4"
+        },
+        {
+          "map": "Rough",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_pavement_02/brick_pavement_02_rough_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Pavement/brick_pavement_02/brick_pavement_02_roughness_2k.jpg",
+          "size": 2001634,
+          "md5": "5178b11100a6989fa31195be5cfd4702"
+        },
+        {
+          "map": "Displacement",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_pavement_02/brick_pavement_02_disp_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Pavement/brick_pavement_02/brick_pavement_02_displacement_2k.jpg",
+          "size": 1449463,
+          "md5": "5c8969b218183b711709abebecb18821"
+        },
+        {
+          "map": "AO",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_pavement_02/brick_pavement_02_ao_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Pavement/brick_pavement_02/brick_pavement_02_ao_2k.jpg",
+          "size": 2863546,
+          "md5": "5018676ffaba5697f2cac16b2e8cb782"
+        },
+        {
+          "map": "ARM",
+          "resolution": "2k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_pavement_02/brick_pavement_02_arm_2k.jpg",
+          "file": "Import/FreeAssets/Textures/Pavement/brick_pavement_02/brick_pavement_02_arm_2k.jpg",
+          "size": 2955711,
+          "md5": "3bff5178188ed5b0d4293e55b73f1fd2"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Textures/Pavement",
+      "material_set": "M_BrickPavement",
+      "archive_sha256": null,
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Brick pavers for LoDo/Capitol Hill sidewalks and plazas."
+    },
+    {
+      "id": "brick_wall_001",
+      "name": "brick_wall_001",
+      "category": "Textures/Brick",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/brick_wall_001",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "Diffuse",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_001/brick_wall_001_diffuse_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Brick/brick_wall_001/brick_wall_001_diffuse_1k.jpg",
+          "size": 574381,
+          "md5": "955d2d4500eb549be0f2873305782798"
+        },
+        {
+          "map": "nor_gl",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_001/brick_wall_001_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Brick/brick_wall_001/brick_wall_001_normal_1k.jpg",
+          "size": 295279,
+          "md5": "be151875ed0897fc716aeef6daac8bd5"
+        },
+        {
+          "map": "nor_dx",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_001/brick_wall_001_nor_dx_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Brick/brick_wall_001/brick_wall_001_normal_dx_1k.jpg",
+          "size": 295464,
+          "md5": "11cef145def0b0c298dd94f33b7a2b0b"
+        },
+        {
+          "map": "Rough",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_001/brick_wall_001_rough_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Brick/brick_wall_001/brick_wall_001_roughness_1k.jpg",
+          "size": 211093,
+          "md5": "618ceca60a4321aecc6d61eebe53d551"
+        },
+        {
+          "map": "Displacement",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_001/brick_wall_001_displacement_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Brick/brick_wall_001/brick_wall_001_displacement_1k.jpg",
+          "size": 172991,
+          "md5": "b36f80cb6e16f7de8354bd1593263986"
+        },
+        {
+          "map": "AO",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_001/brick_wall_001_ao_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Brick/brick_wall_001/brick_wall_001_ao_1k.jpg",
+          "size": 269071,
+          "md5": "aa63a3345a5217f34aae37a05344ce00"
+        },
+        {
+          "map": "ARM",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_001/brick_wall_001_arm_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Brick/brick_wall_001/brick_wall_001_arm_1k.jpg",
+          "size": 123384,
+          "md5": "bb40df6639b15f56ecb484b350cbc45d"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Textures/Brick",
+      "material_set": "M_BrickWall",
+      "archive_sha256": null,
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Historic brick facades (LoDo warehouses, Capitol Hill)."
+    },
+    {
+      "id": "bicolour_gravel",
+      "name": "bicolour_gravel",
+      "category": "Textures/Ground",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/bicolour_gravel",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "Diffuse",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bicolour_gravel/bicolour_gravel_diff_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Ground/bicolour_gravel/bicolour_gravel_diffuse_1k.jpg",
+          "size": 1293818,
+          "md5": "ffd4e43e15948f6577c92d415ccfdbdf"
+        },
+        {
+          "map": "nor_gl",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bicolour_gravel/bicolour_gravel_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Ground/bicolour_gravel/bicolour_gravel_normal_1k.jpg",
+          "size": 1405998,
+          "md5": "f212970c0ce36f6b6c92cd9e1fe6ff0d"
+        },
+        {
+          "map": "nor_dx",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bicolour_gravel/bicolour_gravel_nor_dx_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Ground/bicolour_gravel/bicolour_gravel_normal_dx_1k.jpg",
+          "size": 1405208,
+          "md5": "4cd7eb3eb42ac14f46f5b5a5c77dd8ed"
+        },
+        {
+          "map": "Rough",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bicolour_gravel/bicolour_gravel_rough_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Ground/bicolour_gravel/bicolour_gravel_roughness_1k.jpg",
+          "size": 819517,
+          "md5": "cd8c504b5bd50cf55ed9c03321ce4f58"
+        },
+        {
+          "map": "Displacement",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bicolour_gravel/bicolour_gravel_disp_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Ground/bicolour_gravel/bicolour_gravel_displacement_1k.jpg",
+          "size": 629264,
+          "md5": "b73be15ac060d28c794e827652ce05e0"
+        },
+        {
+          "map": "AO",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bicolour_gravel/bicolour_gravel_ao_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Ground/bicolour_gravel/bicolour_gravel_ao_1k.jpg",
+          "size": 1138396,
+          "md5": "46fbf47c8018b92fe4b7b44aa2a1d709"
+        },
+        {
+          "map": "ARM",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bicolour_gravel/bicolour_gravel_arm_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Ground/bicolour_gravel/bicolour_gravel_arm_1k.jpg",
+          "size": 1124834,
+          "md5": "772c5fc648d4a7becea09890dc2d383c"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Textures/Ground",
+      "material_set": "M_GravelGround",
+      "archive_sha256": null,
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Dirt/gravel shoulders, lots, open ground."
+    },
+    {
+      "id": "box_profile_metal_sheet",
+      "name": "box_profile_metal_sheet",
+      "category": "Textures/Metal",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/box_profile_metal_sheet",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "Diffuse",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/box_profile_metal_sheet/box_profile_metal_sheet_diff_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Metal/box_profile_metal_sheet/box_profile_metal_sheet_diffuse_1k.jpg",
+          "size": 346711,
+          "md5": "478efb2f3594434ac12eeaad9096cf67"
+        },
+        {
+          "map": "nor_gl",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/box_profile_metal_sheet/box_profile_metal_sheet_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Metal/box_profile_metal_sheet/box_profile_metal_sheet_normal_1k.jpg",
+          "size": 550993,
+          "md5": "ac870b33c1f09ae1b95b550a07a30f10"
+        },
+        {
+          "map": "nor_dx",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/box_profile_metal_sheet/box_profile_metal_sheet_nor_dx_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Metal/box_profile_metal_sheet/box_profile_metal_sheet_normal_dx_1k.jpg",
+          "size": 553014,
+          "md5": "22f4108fe9c920f656e0defb99e4c720"
+        },
+        {
+          "map": "Rough",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/box_profile_metal_sheet/box_profile_metal_sheet_rough_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Metal/box_profile_metal_sheet/box_profile_metal_sheet_roughness_1k.jpg",
+          "size": 598232,
+          "md5": "2d7f6e3c74c72c472915b3b60cc800cd"
+        },
+        {
+          "map": "Displacement",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/box_profile_metal_sheet/box_profile_metal_sheet_disp_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Metal/box_profile_metal_sheet/box_profile_metal_sheet_displacement_1k.jpg",
+          "size": 184379,
+          "md5": "c2acc6b9eae211cccd5a1916c52efb8f"
+        },
+        {
+          "map": "AO",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/box_profile_metal_sheet/box_profile_metal_sheet_ao_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Metal/box_profile_metal_sheet/box_profile_metal_sheet_ao_1k.jpg",
+          "size": 297072,
+          "md5": "5234c3cbf7aa16cba4677690670c1cb7"
+        },
+        {
+          "map": "ARM",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/box_profile_metal_sheet/box_profile_metal_sheet_arm_1k.jpg",
+          "file": "Import/FreeAssets/Textures/Metal/box_profile_metal_sheet/box_profile_metal_sheet_arm_1k.jpg",
+          "size": 667506,
+          "md5": "3e88a79c15ebe51e24ee966bc5e1a1f3"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Textures/Metal",
+      "material_set": "M_MetalSheet",
+      "archive_sha256": null,
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Industrial roofing/cladding (RiNo warehouses)."
+    },
+    {
+      "id": "kloppenheim_06_puresky",
+      "name": "kloppenheim_06_puresky",
+      "category": "HDRI",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/kloppenheim_06_puresky",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "HDRI",
+          "resolution": "2k",
+          "format": "hdr",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloppenheim_06_puresky_2k.hdr",
+          "file": "Import/FreeAssets/HDRI/kloppenheim_06_puresky.hdr",
+          "size": 4434394,
+          "md5": "590a829b3cf71216451655e601d542c6"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/HDRI",
+      "material_set": "SkyLight_Cubemap",
+      "archive_sha256": null,
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Clear blue Colorado daytime sky for the SkyLight cubemap (assign in editor, see README)."
+    },
+    {
+      "id": "highway_bridge_sunset",
+      "name": "highway_bridge_sunset",
+      "category": "HDRI",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/highway_bridge_sunset",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "HDRI",
+          "resolution": "1k",
+          "format": "exr",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/1k/highway_bridge_sunset_1k.exr",
+          "file": "Import/FreeAssets/HDRI/highway_bridge_sunset.exr",
+          "size": 5673452,
+          "md5": "0364e0bc2816ae75a884bdb3cc32654a"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/HDRI",
+      "material_set": "SkyLight_Cubemap_Sunset",
+      "archive_sha256": null,
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Golden-hour sky reference."
+    },
+    {
+      "id": "fire_hydrant",
+      "name": "fire_hydrant",
+      "category": "Models/StreetProps",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/fire_hydrant",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "model",
+          "resolution": "1k",
+          "format": "gltf",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fire_hydrant/fire_hydrant_1k.gltf",
+          "file": "Import/FreeAssets/Models/StreetProps/fire_hydrant/fire_hydrant_1k.gltf",
+          "size": 20926,
+          "md5": "85c3205fe0cdb2b23390ee1205d035c3"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fire_hydrant/fire_hydrant_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/fire_hydrant/textures/fire_hydrant_nor_gl_1k.jpg",
+          "size": 490552,
+          "md5": "62f1bb906fddb58f26bf8b2513b972bc"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fire_hydrant/fire_hydrant_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/fire_hydrant/textures/fire_hydrant_diff_1k.jpg",
+          "size": 570746,
+          "md5": "ecd42c8726c77692c8ff2d5a236896b2"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fire_hydrant/fire_hydrant_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/fire_hydrant/textures/fire_hydrant_arm_1k.jpg",
+          "size": 671743,
+          "md5": "22a64a6b558956476a5e1140a510704f"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fire_hydrant/fire_hydrant_aged_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/fire_hydrant/textures/fire_hydrant_aged_nor_gl_1k.jpg",
+          "size": 543768,
+          "md5": "59aa175275e7e15709c586e144b4474c"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fire_hydrant/fire_hydrant_aged_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/fire_hydrant/textures/fire_hydrant_aged_diff_1k.jpg",
+          "size": 629331,
+          "md5": "7a01bfe1ec2235c3ae280544b258d16c"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fire_hydrant/fire_hydrant_aged_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/fire_hydrant/textures/fire_hydrant_aged_arm_1k.jpg",
+          "size": 665642,
+          "md5": "4d593fa44c621a98079ed7c6261af8be"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Models/StreetProps",
+      "material_set": "SM_FireHydrant",
+      "archive_sha256": "aaca81b2904e6e5f1fb10a854c7b9a921232624387d1f8757b5c6bdaedcd9eb0",
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Street prop (instanced placement at corners in importer phase 2)."
+    },
+    {
+      "id": "concrete_road_barrier",
+      "name": "concrete_road_barrier",
+      "category": "Models/StreetProps",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/concrete_road_barrier",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "model",
+          "resolution": "1k",
+          "format": "gltf",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/concrete_road_barrier/concrete_road_barrier_1k.gltf",
+          "file": "Import/FreeAssets/Models/StreetProps/concrete_road_barrier/concrete_road_barrier_1k.gltf",
+          "size": 2868,
+          "md5": "6d6feaf068f434e8dc163a1a9d983f4a"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/concrete_road_barrier/concrete_road_barrier_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/concrete_road_barrier/textures/concrete_road_barrier_nor_gl_1k.jpg",
+          "size": 961760,
+          "md5": "5cc77a0a52de7f3e6c7405b5bfedfc6f"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/concrete_road_barrier/concrete_road_barrier_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/concrete_road_barrier/textures/concrete_road_barrier_diff_1k.jpg",
+          "size": 792641,
+          "md5": "0fc11541996e1ddbdb1875dff35bc1c9"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/concrete_road_barrier/concrete_road_barrier_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/concrete_road_barrier/textures/concrete_road_barrier_arm_1k.jpg",
+          "size": 619502,
+          "md5": "a289412cc7fe2c265f0975b31d8edda1"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Models/StreetProps",
+      "material_set": "SM_ConcreteBarrier",
+      "archive_sha256": "c371e87d303fff3f0c9fbe88520f7837514364e5c66aac3244e115ffa673d061",
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Concrete road barrier."
+    },
+    {
+      "id": "painted_wooden_bench",
+      "name": "painted_wooden_bench",
+      "category": "Models/StreetProps",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/painted_wooden_bench",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "model",
+          "resolution": "1k",
+          "format": "gltf",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+          "file": "Import/FreeAssets/Models/StreetProps/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+          "size": 2835,
+          "md5": "784a49250144aa5299a93c1f3b6968d7"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/painted_wooden_bench/textures/painted_wooden_bench_nor_gl_1k.jpg",
+          "size": 830104,
+          "md5": "08b74bebcff262c14beae35a4f7b3405"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/painted_wooden_bench/textures/painted_wooden_bench_diff_1k.jpg",
+          "size": 545216,
+          "md5": "60c7d0f34f52b1003345d318e35f468d"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/painted_wooden_bench/textures/painted_wooden_bench_arm_1k.jpg",
+          "size": 586040,
+          "md5": "754ecc7f47b1e5d032e45e22334954f1"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Models/StreetProps",
+      "material_set": "SM_Bench",
+      "archive_sha256": "2289ab82f3fe3045bf18f7b9541743d2c65b9f071cb34bbe424d2bc998f3e507",
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Park bench."
+    },
+    {
+      "id": "modular_street_seating",
+      "name": "modular_street_seating",
+      "category": "Models/StreetProps",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/modular_street_seating",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "model",
+          "resolution": "1k",
+          "format": "gltf",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_street_seating/modular_street_seating_1k.gltf",
+          "file": "Import/FreeAssets/Models/StreetProps/modular_street_seating/modular_street_seating_1k.gltf",
+          "size": 29629,
+          "md5": "350ccab60ac6ed46009c6bd578cf212f"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_street_seating/modular_street_seating_armrests_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/modular_street_seating/textures/modular_street_seating_armrests_nor_gl_1k.jpg",
+          "size": 324073,
+          "md5": "3161b56f328b98f1cc3a3748bdcdd57a"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_street_seating/modular_street_seating_armrests_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/modular_street_seating/textures/modular_street_seating_armrests_diff_1k.jpg",
+          "size": 612860,
+          "md5": "a1fa7086f8fadb9fc2861962505ee05d"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_street_seating/modular_street_seating_armrests_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/modular_street_seating/textures/modular_street_seating_armrests_arm_1k.jpg",
+          "size": 622643,
+          "md5": "df3dbc4ed5ef4fb98970e331a18805b5"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_street_seating/modular_street_seating_supports_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/modular_street_seating/textures/modular_street_seating_supports_nor_gl_1k.jpg",
+          "size": 477177,
+          "md5": "eb422efce89e6d40608ce8e9a8c7d42a"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_street_seating/modular_street_seating_supports_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/modular_street_seating/textures/modular_street_seating_supports_diff_1k.jpg",
+          "size": 721380,
+          "md5": "f8f3ce0a8510267bb320523b147e8bc5"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_street_seating/modular_street_seating_supports_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/modular_street_seating/textures/modular_street_seating_supports_arm_1k.jpg",
+          "size": 734095,
+          "md5": "2464500fdfcde0319bffc0a8d46647cf"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_street_seating/modular_street_seating_timber_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/modular_street_seating/textures/modular_street_seating_timber_nor_gl_1k.jpg",
+          "size": 557669,
+          "md5": "0d0b133fb0a1b66dad5501f2a861e19d"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_street_seating/modular_street_seating_timber_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/modular_street_seating/textures/modular_street_seating_timber_diff_1k.jpg",
+          "size": 596026,
+          "md5": "ef96054b965201bcf45a5fe1a137d853"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_street_seating/modular_street_seating_timber_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/modular_street_seating/textures/modular_street_seating_timber_arm_1k.jpg",
+          "size": 762344,
+          "md5": "ed6858f805affc2d5387043c7de0b9f3"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_street_seating/modular_street_seating_connectors_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/modular_street_seating/textures/modular_street_seating_connectors_nor_gl_1k.jpg",
+          "size": 398150,
+          "md5": "4489712b8404eb94a0ef2a8536f8571f"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_street_seating/modular_street_seating_connectors_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/modular_street_seating/textures/modular_street_seating_connectors_diff_1k.jpg",
+          "size": 212785,
+          "md5": "f6718698d2c27333dd568db4a42798ff"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_street_seating/modular_street_seating_connectors_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/modular_street_seating/textures/modular_street_seating_connectors_arm_1k.jpg",
+          "size": 591917,
+          "md5": "0d5bb2990258ddcb5f12e758b242c1da"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Models/StreetProps",
+      "material_set": "SM_StreetSeating",
+      "archive_sha256": "ae0c5b89927446dd3c3dc8fc021c5a6042448b785f340affaa132307d8a7b18d",
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Modular street seating blocks."
+    },
+    {
+      "id": "modular_electricity_poles",
+      "name": "modular_electricity_poles",
+      "category": "Models/UrbanInfrastructure",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/modular_electricity_poles",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "model",
+          "resolution": "1k",
+          "format": "gltf",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_electricity_poles/modular_electricity_poles_1k.gltf",
+          "file": "Import/FreeAssets/Models/UrbanInfrastructure/modular_electricity_poles/modular_electricity_poles_1k.gltf",
+          "size": 149324,
+          "md5": "5c596896d092dfe96b490910f4422743"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_electricity_poles/modular_electricity_poles_pieces_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/UrbanInfrastructure/modular_electricity_poles/textures/modular_electricity_poles_pieces_nor_gl_1k.jpg",
+          "size": 865048,
+          "md5": "54b2b71a53740f86fce87be506c1a89f"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_electricity_poles/modular_electricity_poles_pieces_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/UrbanInfrastructure/modular_electricity_poles/textures/modular_electricity_poles_pieces_diff_1k.jpg",
+          "size": 802771,
+          "md5": "89d3636e70e2bf7fd8ca25440dbd9f8f"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_electricity_poles/modular_electricity_poles_pieces_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/UrbanInfrastructure/modular_electricity_poles/textures/modular_electricity_poles_pieces_arm_1k.jpg",
+          "size": 1052303,
+          "md5": "f1557e1cfdaa2f191697f582063ead9d"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_electricity_poles/modular_electricity_poles_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/UrbanInfrastructure/modular_electricity_poles/textures/modular_electricity_poles_nor_gl_1k.jpg",
+          "size": 931236,
+          "md5": "d2f75d2c5f3868c93f8c4c03bbd78144"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_electricity_poles/modular_electricity_poles_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/UrbanInfrastructure/modular_electricity_poles/textures/modular_electricity_poles_diff_1k.jpg",
+          "size": 658915,
+          "md5": "34df50003850fdc33507c5d0713af802"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_electricity_poles/modular_electricity_poles_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/UrbanInfrastructure/modular_electricity_poles/textures/modular_electricity_poles_arm_1k.jpg",
+          "size": 748382,
+          "md5": "8242b81c3bc7216233199e122023dfb3"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Models/UrbanInfrastructure",
+      "material_set": "SM_UtilityPoles",
+      "archive_sha256": "2032fb781809021258ceeb22f163bd9ddca2a9186173ed99ee61130dbb808c62",
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Utility poles along alleys/side streets."
+    },
+    {
+      "id": "fir_tree_01",
+      "name": "fir_tree_01",
+      "category": "Models/Vegetation",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/fir_tree_01",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "model",
+          "resolution": "1k",
+          "format": "gltf",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fir_tree_01/fir_tree_01_1k.gltf",
+          "file": "Import/FreeAssets/Models/Vegetation/fir_tree_01/fir_tree_01_1k.gltf",
+          "size": 30279,
+          "md5": "0a184431efdba9e4bf76900d8d56504d"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fir_tree_01/fir_tree_01_bark_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/fir_tree_01/textures/fir_tree_01_bark_nor_gl_1k.jpg",
+          "size": 1137533,
+          "md5": "978d32ec721696e45b38a72411c4edf4"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fir_tree_01/fir_tree_01_bark_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/fir_tree_01/textures/fir_tree_01_bark_diff_1k.jpg",
+          "size": 776567,
+          "md5": "93265c0d9fbd3cf17deabdb68aa8b5e9"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fir_tree_01/fir_tree_01_bark_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/fir_tree_01/textures/fir_tree_01_bark_arm_1k.jpg",
+          "size": 789264,
+          "md5": "4e48a7fa876a1ad47401fe86277a4373"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fir_tree_01/fir_tree_01_trunk_a_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/fir_tree_01/textures/fir_tree_01_trunk_a_nor_gl_1k.jpg",
+          "size": 997355,
+          "md5": "41b92112b3b9a48eb2e1b4b3562dd937"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fir_tree_01/fir_tree_01_trunk_a_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/fir_tree_01/textures/fir_tree_01_trunk_a_diff_1k.jpg",
+          "size": 789806,
+          "md5": "304f688bc8212f90a39a3b77f6065ee5"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fir_tree_01/fir_tree_01_trunk_a_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/fir_tree_01/textures/fir_tree_01_trunk_a_arm_1k.jpg",
+          "size": 788967,
+          "md5": "e68adf3bf077b1552b5acff7f9d7bebf"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fir_tree_01/fir_tree_01_twig_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/fir_tree_01/textures/fir_tree_01_twig_nor_gl_1k.jpg",
+          "size": 472604,
+          "md5": "1ef6c0d7c2dc74cc073a8c33f58f3795"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fir_tree_01/fir_tree_01_twig_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/fir_tree_01/textures/fir_tree_01_twig_diff_1k.jpg",
+          "size": 371741,
+          "md5": "d267b1117a5d6dbbbd620bd997fb498e"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fir_tree_01/fir_tree_01_twig_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/fir_tree_01/textures/fir_tree_01_twig_arm_1k.jpg",
+          "size": 407309,
+          "md5": "b0d09189350cb716533c1590fec8f8a4"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fir_tree_01/fir_tree_01_trunk_b_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/fir_tree_01/textures/fir_tree_01_trunk_b_nor_gl_1k.jpg",
+          "size": 915273,
+          "md5": "310666823cba305dd25d1494fbe73877"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fir_tree_01/fir_tree_01_trunk_b_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/fir_tree_01/textures/fir_tree_01_trunk_b_diff_1k.jpg",
+          "size": 687662,
+          "md5": "00ad0c0643a4e6b34914b8ac05cc28cb"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fir_tree_01/fir_tree_01_trunk_b_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/fir_tree_01/textures/fir_tree_01_trunk_b_arm_1k.jpg",
+          "size": 732269,
+          "md5": "2bd8df9326c28b68d8ace5d52adfd4f4"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Models/Vegetation",
+      "material_set": "SM_FirTree",
+      "archive_sha256": "72e49eefb4ed4db6a8ca5e17fb10980f8463dd300d94589ac774cde95ade7709",
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Conifer (blue spruce family) hero tree."
+    },
+    {
+      "id": "dead_tree_trunk",
+      "name": "dead_tree_trunk",
+      "category": "Models/Vegetation",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/dead_tree_trunk",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "model",
+          "resolution": "1k",
+          "format": "gltf",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/dead_tree_trunk/dead_tree_trunk_1k.gltf",
+          "file": "Import/FreeAssets/Models/Vegetation/dead_tree_trunk/dead_tree_trunk_1k.gltf",
+          "size": 2812,
+          "md5": "7bbf9fc9fdf61b50ed0495a29c03ecab"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dead_tree_trunk/dead_tree_trunk_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/dead_tree_trunk/textures/dead_tree_trunk_nor_gl_1k.jpg",
+          "size": 1053075,
+          "md5": "28992c1123371ae1899e49360953c846"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dead_tree_trunk/dead_tree_trunk_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/dead_tree_trunk/textures/dead_tree_trunk_diff_1k.jpg",
+          "size": 713480,
+          "md5": "fe92c64532d4684d3239f6edc7733192"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dead_tree_trunk/dead_tree_trunk_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/dead_tree_trunk/textures/dead_tree_trunk_arm_1k.jpg",
+          "size": 724384,
+          "md5": "548a72849ce709a9f38fa06776732a07"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Models/Vegetation",
+      "material_set": "SM_DeadTree",
+      "archive_sha256": "8baaf1ff66ba1f79acdceed0dc3797a882990a3abb10b18abe56762f34c26e39",
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Dead trunk/snag."
+    },
+    {
+      "id": "boulder_01",
+      "name": "boulder_01",
+      "category": "Models/Rocks",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/boulder_01",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "model",
+          "resolution": "1k",
+          "format": "gltf",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/boulder_01/boulder_01_1k.gltf",
+          "file": "Import/FreeAssets/Models/Rocks/boulder_01/boulder_01_1k.gltf",
+          "size": 2773,
+          "md5": "26e2eef4a1f68c9557c65cd375b21d6c"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/boulder_01/boulder_01_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/Rocks/boulder_01/textures/boulder_01_nor_gl_1k.jpg",
+          "size": 1183552,
+          "md5": "0c4da644d901144b53e4fe2446f3c389"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/boulder_01/boulder_01_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/Rocks/boulder_01/textures/boulder_01_diff_1k.jpg",
+          "size": 987467,
+          "md5": "25f8a843f13369d56d37f49db05ea8c3"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/boulder_01/boulder_01_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/Rocks/boulder_01/textures/boulder_01_arm_1k.jpg",
+          "size": 659386,
+          "md5": "d632159982cc3121ed3d69b89a122146"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Models/Rocks",
+      "material_set": "SM_Boulder",
+      "archive_sha256": "51487934db898b4c24072780a451e34eca5c02e3ada24a62bbc600bbc4019e92",
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Rock for parks/open ground."
+    },
+    {
+      "id": "Asphalt006",
+      "name": "Asphalt006",
+      "category": "Textures/ambientCG",
+      "source": "ambientCG",
+      "source_url": "https://ambientcg.com/view?id=Asphalt006",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "png",
+          "source_url": "https://ambientcg.com/get?file=Asphalt006_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Asphalt006/Asphalt006.png",
+          "size": 316703,
+          "md5": "77f3bba9a76c57eccfd9c439f354e536"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Asphalt006_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Asphalt006/Asphalt006_1K-JPG_AmbientOcclusion.jpg",
+          "size": 637315,
+          "md5": "c1d59115191040272fe5dcd1a04351b1"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Asphalt006_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Asphalt006/Asphalt006_1K-JPG_Color.jpg",
+          "size": 1575143,
+          "md5": "ad4c9dfdf5c3ce2b432e9413d026641d"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Asphalt006_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Asphalt006/Asphalt006_1K-JPG_Displacement.jpg",
+          "size": 528139,
+          "md5": "2500c363a8e551252806b93bb9e1487b"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Asphalt006_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Asphalt006/Asphalt006_1K-JPG_NormalDX.jpg",
+          "size": 2764306,
+          "md5": "82ac1314f48c0a4c389e86535bc0199c"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Asphalt006_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Asphalt006/Asphalt006_1K-JPG_NormalGL.jpg",
+          "size": 2767700,
+          "md5": "2899586fd34d576e3753388c5366afff"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Asphalt006_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Asphalt006/Asphalt006_1K-JPG_Roughness.jpg",
+          "size": 695335,
+          "md5": "5bb9326bb57e3f639a72f5877fb91f95"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Textures/ambientCG",
+      "material_set": "M_AmbAsphalt006",
+      "archive_sha256": null,
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "ambientCG asphalt variant."
+    },
+    {
+      "id": "Asphalt013",
+      "name": "Asphalt013",
+      "category": "Textures/ambientCG",
+      "source": "ambientCG",
+      "source_url": "https://ambientcg.com/view?id=Asphalt013",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "png",
+          "source_url": "https://ambientcg.com/get?file=Asphalt013_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Asphalt013/Asphalt013.png",
+          "size": 383673,
+          "md5": "5d4f9cfbf501089c0b3c2127fd57b674"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Asphalt013_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Asphalt013/Asphalt013_1K-JPG_Color.jpg",
+          "size": 1008744,
+          "md5": "cb2fb31513e3a6355338aea41f4b5eda"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Asphalt013_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Asphalt013/Asphalt013_1K-JPG_Displacement.jpg",
+          "size": 685498,
+          "md5": "b86f67ba67bf6a5f24c8d0c518e96f66"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Asphalt013_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Asphalt013/Asphalt013_1K-JPG_NormalDX.jpg",
+          "size": 2143303,
+          "md5": "01a1b477cf24a22a1c89dccd698aba5f"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Asphalt013_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Asphalt013/Asphalt013_1K-JPG_NormalGL.jpg",
+          "size": 2142899,
+          "md5": "df94f6fe8d56aba833cc89e37b6d7c10"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Asphalt013_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Asphalt013/Asphalt013_1K-JPG_Opacity.jpg",
+          "size": 425440,
+          "md5": "b671b59000b77efa71b0ce4f5064ca9d"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Asphalt013_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Asphalt013/Asphalt013_1K-JPG_Roughness.jpg",
+          "size": 745098,
+          "md5": "cb2f6b24b9525e3d1df003fcfb9cb5b3"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Textures/ambientCG",
+      "material_set": "M_AmbAsphalt013",
+      "archive_sha256": null,
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "ambientCG asphalt variant."
+    },
+    {
+      "id": "Concrete022",
+      "name": "Concrete022",
+      "category": "Textures/ambientCG",
+      "source": "ambientCG",
+      "source_url": "https://ambientcg.com/view?id=Concrete022",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "png",
+          "source_url": "https://ambientcg.com/get?file=Concrete022_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Concrete022/Concrete022.png",
+          "size": 354120,
+          "md5": "58eff74c61c365f3811b81b3d06b2297"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Concrete022_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Concrete022/Concrete022_1K-JPG_Color.jpg",
+          "size": 1255862,
+          "md5": "ef5f207c8d6c3ff38d831f16b0ea6e9f"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Concrete022_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Concrete022/Concrete022_1K-JPG_Displacement.jpg",
+          "size": 611377,
+          "md5": "6edc97dd96efefc0acdec3fb658efc6b"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Concrete022_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Concrete022/Concrete022_1K-JPG_NormalDX.jpg",
+          "size": 1984177,
+          "md5": "0f95369334a8ef6cdb5d7227c2243ced"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Concrete022_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Concrete022/Concrete022_1K-JPG_NormalGL.jpg",
+          "size": 1986757,
+          "md5": "c0a1915c0d74da27b35dac192a299468"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Concrete022_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Concrete022/Concrete022_1K-JPG_Roughness.jpg",
+          "size": 728818,
+          "md5": "c8b42271972854117f4df11ef96f1253"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Textures/ambientCG",
+      "material_set": "M_AmbConcrete022",
+      "archive_sha256": null,
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "ambientCG concrete variant."
+    },
+    {
+      "id": "Ground037",
+      "name": "Ground037",
+      "category": "Textures/ambientCG",
+      "source": "ambientCG",
+      "source_url": "https://ambientcg.com/view?id=Ground037",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "png",
+          "source_url": "https://ambientcg.com/get?file=Ground037_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Ground037/Ground037.png",
+          "size": 513329,
+          "md5": "e9cc90723dad7089deb77588b604205a"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Ground037_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Ground037/Ground037_1K-JPG_AmbientOcclusion.jpg",
+          "size": 612112,
+          "md5": "e3f983fea015cacca0ee1ee5e970489d"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Ground037_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Ground037/Ground037_1K-JPG_Color.jpg",
+          "size": 2187764,
+          "md5": "0db04fc65880350081733435166cb019"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Ground037_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Ground037/Ground037_1K-JPG_Displacement.jpg",
+          "size": 500481,
+          "md5": "d74addfa87f2a0adc23e78777119a219"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Ground037_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Ground037/Ground037_1K-JPG_NormalDX.jpg",
+          "size": 2474498,
+          "md5": "1eff0f2aaabc30ee5af5c32f76e604a0"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Ground037_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Ground037/Ground037_1K-JPG_NormalGL.jpg",
+          "size": 2474236,
+          "md5": "323d871656fbec5c5dc91bfe2a6b5765"
+        },
+        {
+          "map": "texture",
+          "resolution": "1K",
+          "format": "jpg",
+          "source_url": "https://ambientcg.com/get?file=Ground037_1K-JPG.zip",
+          "file": "Import/FreeAssets/Textures/ambientCG/Ground037/Ground037_1K-JPG_Roughness.jpg",
+          "size": 694944,
+          "md5": "d16b6be99558029ada7edf1f0d84521c"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Textures/ambientCG",
+      "material_set": "M_AmbGround037",
+      "archive_sha256": null,
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "ambientCG grass-dirt ground variant."
+    },
+    {
+      "id": "street_lamp_01",
+      "name": "street_lamp_01",
+      "category": "Models/StreetProps",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/street_lamp_01",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "model",
+          "resolution": "1k",
+          "format": "gltf",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/street_lamp_01/street_lamp_01_1k.gltf",
+          "file": "Import/FreeAssets/Models/StreetProps/street_lamp_01/street_lamp_01_1k.gltf",
+          "size": 6419,
+          "md5": "d29d1fc30bbdad99a58371754f144e65"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/street_lamp_01/street_lamp_01_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/street_lamp_01/textures/street_lamp_01_nor_gl_1k.jpg",
+          "size": 438623,
+          "md5": "c27d8102c7e851a8f0f654bb959b9d67"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/street_lamp_01/street_lamp_01_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/street_lamp_01/textures/street_lamp_01_diff_1k.jpg",
+          "size": 307889,
+          "md5": "82efb7531a25cda3ef8af2aff8ecccf7"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/street_lamp_01/street_lamp_01_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/street_lamp_01/textures/street_lamp_01_arm_1k.jpg",
+          "size": 664324,
+          "md5": "63d980174db10cf22a1b175743c465c9"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/street_lamp_01/street_lamp_01_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/street_lamp_01/textures/street_lamp_01_diff_1k.jpg",
+          "size": 307889,
+          "md5": "82efb7531a25cda3ef8af2aff8ecccf7"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Models/StreetProps",
+      "material_set": "SM_StreetLamp01",
+      "archive_sha256": "5d0358ede168b5e04547780b99d8e6d651cbe644e468e67cb505019047cbd5c8",
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Modern streetlight (instanced along arterials)."
+    },
+    {
+      "id": "street_lamp_02",
+      "name": "street_lamp_02",
+      "category": "Models/StreetProps",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/street_lamp_02",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "model",
+          "resolution": "1k",
+          "format": "gltf",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/street_lamp_02/street_lamp_02_1k.gltf",
+          "file": "Import/FreeAssets/Models/StreetProps/street_lamp_02/street_lamp_02_1k.gltf",
+          "size": 6429,
+          "md5": "94023fbd7e6392d9276d91ca36c00144"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/street_lamp_02/street_lamp_02_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/street_lamp_02/textures/street_lamp_02_nor_gl_1k.jpg",
+          "size": 372301,
+          "md5": "39389c9a5c2c467ea559ac3ad3a03218"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/street_lamp_02/street_lamp_02_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/street_lamp_02/textures/street_lamp_02_diff_1k.jpg",
+          "size": 303714,
+          "md5": "381097a4c700b86b1c8f7e0d115b1a0a"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/street_lamp_02/street_lamp_02_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/street_lamp_02/textures/street_lamp_02_arm_1k.jpg",
+          "size": 657710,
+          "md5": "d4d49b0153762ebe5ccde8e87af87dd5"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/street_lamp_02/street_lamp_02_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/street_lamp_02/textures/street_lamp_02_diff_1k.jpg",
+          "size": 303714,
+          "md5": "381097a4c700b86b1c8f7e0d115b1a0a"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Models/StreetProps",
+      "material_set": "SM_StreetLamp02",
+      "archive_sha256": "3a8a42486c5dc4538a8b44aeeef502c64a1c9d0d42fa5610e37886c355337ff8",
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Streetlight variant (residential streets)."
+    },
+    {
+      "id": "metal_trash_can",
+      "name": "metal_trash_can",
+      "category": "Models/StreetProps",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/metal_trash_can",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "model",
+          "resolution": "1k",
+          "format": "gltf",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_trash_can/metal_trash_can_1k.gltf",
+          "file": "Import/FreeAssets/Models/StreetProps/metal_trash_can/metal_trash_can_1k.gltf",
+          "size": 15481,
+          "md5": "c322802832a61ad7b17711dfbbc52e6b"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/metal_trash_can/textures/metal_trash_can_nor_gl_1k.jpg",
+          "size": 842945,
+          "md5": "fa6db04e021f6335ae2d9ad501120cae"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/metal_trash_can/textures/metal_trash_can_diff_1k.jpg",
+          "size": 551939,
+          "md5": "55d375d8d51b268b6ed8a4308155959c"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/metal_trash_can/textures/metal_trash_can_arm_1k.jpg",
+          "size": 731776,
+          "md5": "af676572c13fae2bb584538f03175efc"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_rust_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/metal_trash_can/textures/metal_trash_can_rust_nor_gl_1k.jpg",
+          "size": 1085844,
+          "md5": "25187818d1236815d4a34fd743cadc29"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_rust_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/metal_trash_can/textures/metal_trash_can_rust_diff_1k.jpg",
+          "size": 768161,
+          "md5": "8b90447d250cb790ca537748a2b16691"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_trash_can/metal_trash_can_rust_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/metal_trash_can/textures/metal_trash_can_rust_arm_1k.jpg",
+          "size": 620549,
+          "md5": "ed9f635917cde411f235d4585c90b310"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Models/StreetProps",
+      "material_set": "SM_TrashCan",
+      "archive_sha256": "ccdc55ecfe43db2174c9257891e92551882a874564bb9a7908cafc5268b46c0c",
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Metal trash can (sidewalk corners/parks)."
+    },
+    {
+      "id": "modular_chainlink_fence",
+      "name": "modular_chainlink_fence",
+      "category": "Models/UrbanInfrastructure",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/modular_chainlink_fence",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "model",
+          "resolution": "1k",
+          "format": "gltf",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_chainlink_fence/modular_chainlink_fence_1k.gltf",
+          "file": "Import/FreeAssets/Models/UrbanInfrastructure/modular_chainlink_fence/modular_chainlink_fence_1k.gltf",
+          "size": 41838,
+          "md5": "8c8f0c91cf48ba68fb32178bcbd6351a"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_chainlink_fence/modular_chainlink_fence_posts_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/UrbanInfrastructure/modular_chainlink_fence/textures/modular_chainlink_fence_posts_nor_gl_1k.jpg",
+          "size": 505743,
+          "md5": "e6b2e0015cef4bb58487f889efae88bf"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_chainlink_fence/modular_chainlink_fence_posts_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/UrbanInfrastructure/modular_chainlink_fence/textures/modular_chainlink_fence_posts_diff_1k.jpg",
+          "size": 707116,
+          "md5": "f36646ffbf9f952747c3d4535b30c24a"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_chainlink_fence/modular_chainlink_fence_posts_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/UrbanInfrastructure/modular_chainlink_fence/textures/modular_chainlink_fence_posts_arm_1k.jpg",
+          "size": 839858,
+          "md5": "839c6fce0c0583e8205b8f9281e853f8"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_chainlink_fence/modular_chainlink_fence_wire_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/UrbanInfrastructure/modular_chainlink_fence/textures/modular_chainlink_fence_wire_nor_gl_1k.jpg",
+          "size": 664165,
+          "md5": "bd794c542c0843354e0838ff4e05788b"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_chainlink_fence/modular_chainlink_fence_wire_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/UrbanInfrastructure/modular_chainlink_fence/textures/modular_chainlink_fence_wire_diff_1k.jpg",
+          "size": 670536,
+          "md5": "fa424a20c04764d770826c865635b84c"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_chainlink_fence/modular_chainlink_fence_wire_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/UrbanInfrastructure/modular_chainlink_fence/textures/modular_chainlink_fence_wire_arm_1k.jpg",
+          "size": 694743,
+          "md5": "0a53847d3ba9891c9a90c637151684e4"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Models/UrbanInfrastructure",
+      "material_set": "SM_ChainlinkFence",
+      "archive_sha256": "4204f151f809b4abd41ea0b18b1b6a5d9c23e6bcc0b6a81e44d03690f26604e9",
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Modular chain-link fence (lots, utilities, construction)."
+    },
+    {
+      "id": "pine_tree_01",
+      "name": "pine_tree_01",
+      "category": "Models/Vegetation",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/pine_tree_01",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "model",
+          "resolution": "1k",
+          "format": "gltf",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/pine_tree_01/pine_tree_01_1k.gltf",
+          "file": "Import/FreeAssets/Models/Vegetation/pine_tree_01/pine_tree_01_1k.gltf",
+          "size": 30596,
+          "md5": "9bc0153071011411957a74e473d24858"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_bark_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/pine_tree_01/textures/pine_tree_01_bark_nor_gl_1k.jpg",
+          "size": 1016849,
+          "md5": "bb6e3a6eea777d992cef48fabfdc538c"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_bark_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/pine_tree_01/textures/pine_tree_01_bark_diff_1k.jpg",
+          "size": 725265,
+          "md5": "7d3a558ed614c7e75594c7be3bf80311"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_bark_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/pine_tree_01/textures/pine_tree_01_bark_arm_1k.jpg",
+          "size": 801278,
+          "md5": "21d1abd15e40951825a4f3da110b20ea"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_trunk_a_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/pine_tree_01/textures/pine_tree_01_trunk_a_nor_gl_1k.jpg",
+          "size": 997355,
+          "md5": "41b92112b3b9a48eb2e1b4b3562dd937"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_trunk_a_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/pine_tree_01/textures/pine_tree_01_trunk_a_diff_1k.jpg",
+          "size": 789806,
+          "md5": "304f688bc8212f90a39a3b77f6065ee5"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_trunk_a_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/pine_tree_01/textures/pine_tree_01_trunk_a_arm_1k.jpg",
+          "size": 788967,
+          "md5": "03e83e31fb6ef8e4c759017bf059149b"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_twig_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/pine_tree_01/textures/pine_tree_01_twig_nor_gl_1k.jpg",
+          "size": 797935,
+          "md5": "972d28f52f07ea271792b5bfbb8a3286"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_twig_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/pine_tree_01/textures/pine_tree_01_twig_diff_1k.jpg",
+          "size": 510932,
+          "md5": "b6e5f4e8c228c275e5ff75cb165c2e1f"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_twig_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/pine_tree_01/textures/pine_tree_01_twig_arm_1k.jpg",
+          "size": 474787,
+          "md5": "4623cfe77824b66098cdff4f2213ef10"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_trunk_b_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/pine_tree_01/textures/pine_tree_01_trunk_b_nor_gl_1k.jpg",
+          "size": 915273,
+          "md5": "310666823cba305dd25d1494fbe73877"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_trunk_b_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/pine_tree_01/textures/pine_tree_01_trunk_b_diff_1k.jpg",
+          "size": 687662,
+          "md5": "00ad0c0643a4e6b34914b8ac05cc28cb"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pine_tree_01/pine_tree_01_trunk_b_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/pine_tree_01/textures/pine_tree_01_trunk_b_arm_1k.jpg",
+          "size": 732269,
+          "md5": "4275bc6e1f13b5195b64e9e3b63cf5a2"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Models/Vegetation",
+      "material_set": "SM_PineTree",
+      "archive_sha256": "c81e8eebbda722313f07bed37b8b9156ce520f7fa95488d83a694d02fffdb469",
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Pine tree (Denver ponderosa family) for parks/foothills edge."
+    },
+    {
+      "id": "shrub_01",
+      "name": "shrub_01",
+      "category": "Models/Vegetation",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/shrub_01",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "model",
+          "resolution": "1k",
+          "format": "gltf",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/shrub_01/shrub_01_1k.gltf",
+          "file": "Import/FreeAssets/Models/Vegetation/shrub_01/shrub_01_1k.gltf",
+          "size": 2895,
+          "md5": "4ac1312e5ea687b321b78382f5f209c8"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_01/shrub_01_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/shrub_01/textures/shrub_01_nor_gl_1k.jpg",
+          "size": 746497,
+          "md5": "985fa065ed411dc49e07d564330555ac"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_01/shrub_01_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/shrub_01/textures/shrub_01_diff_1k.jpg",
+          "size": 502162,
+          "md5": "c5ac2665a0e2b4f11fd20b3296d62fe2"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_01/shrub_01_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/shrub_01/textures/shrub_01_arm_1k.jpg",
+          "size": 386309,
+          "md5": "1682705926a9fc60ab34d079564f1a9e"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Models/Vegetation",
+      "material_set": "SM_Shrub",
+      "archive_sha256": "c3bb3340687d46c684b9dab82f5b2f92b7b0fe761842423d3c9e19f59a839393",
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Shrub for landscaping/park edges."
+    },
+    {
+      "id": "grass_medium_01",
+      "name": "grass_medium_01",
+      "category": "Models/Vegetation",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/grass_medium_01",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "model",
+          "resolution": "1k",
+          "format": "gltf",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/grass_medium_01/grass_medium_01_1k.gltf",
+          "file": "Import/FreeAssets/Models/Vegetation/grass_medium_01/grass_medium_01_1k.gltf",
+          "size": 27110,
+          "md5": "28dd8247f3faa749bf87a0b84be01e7e"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_medium_01/grass_medium_01_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/grass_medium_01/textures/grass_medium_01_nor_gl_1k.jpg",
+          "size": 956166,
+          "md5": "fcf43dd1253f56e4c361079f34155c37"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_medium_01/grass_medium_01_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/grass_medium_01/textures/grass_medium_01_diff_1k.jpg",
+          "size": 395673,
+          "md5": "6b18ed50d776fd20c1304d9994bd764e"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_medium_01/grass_medium_01_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/Vegetation/grass_medium_01/textures/grass_medium_01_arm_1k.jpg",
+          "size": 679518,
+          "md5": "37ed2730a507b681af2e9f9f7ef3ae5e"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Models/Vegetation",
+      "material_set": "SM_GrassTuft",
+      "archive_sha256": "3e5e2a314c94e16de54fd7c28e41709731fbd2b1613ab539f1544f622ddb6a85",
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Grass tuft clumps for verges/open ground (instanced, sparse)."
+    },
+    {
+      "id": "concrete_road_barrier_02",
+      "name": "concrete_road_barrier_02",
+      "category": "Models/StreetProps",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/concrete_road_barrier_02",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "model",
+          "resolution": "1k",
+          "format": "gltf",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/concrete_road_barrier_02/concrete_road_barrier_02_1k.gltf",
+          "file": "Import/FreeAssets/Models/StreetProps/concrete_road_barrier_02/concrete_road_barrier_02_1k.gltf",
+          "size": 2910,
+          "md5": "4e6ba4903224a56a2dc3ce4126529c1e"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/concrete_road_barrier_02/concrete_road_barrier_02_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/concrete_road_barrier_02/textures/concrete_road_barrier_02_nor_gl_1k.jpg",
+          "size": 923479,
+          "md5": "473dc2f984640804503c500ccf677ae4"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/concrete_road_barrier_02/concrete_road_barrier_02_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/concrete_road_barrier_02/textures/concrete_road_barrier_02_diff_1k.jpg",
+          "size": 741673,
+          "md5": "f2f6eea94258691bc344441b9e6a15fc"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/concrete_road_barrier_02/concrete_road_barrier_02_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/StreetProps/concrete_road_barrier_02/textures/concrete_road_barrier_02_arm_1k.jpg",
+          "size": 717138,
+          "md5": "1da1c5b70aacf06c2aef3f7fe72d3bda"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Models/StreetProps",
+      "material_set": "SM_ConcreteBarrier02",
+      "archive_sha256": "52d13b5105ce861db5dd1413a1a924ad5594dee5a8eb37dbe1a9df441fcd7caf",
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Concrete barrier variant (construction/roadworks)."
+    },
+    {
+      "id": "coast_rocks_02",
+      "name": "coast_rocks_02",
+      "category": "Models/Rocks",
+      "source": "PolyHaven",
+      "source_url": "https://polyhaven.com/a/coast_rocks_02",
+      "license": "CC0 1.0",
+      "attribution_required": false,
+      "commercial_use": true,
+      "files": [
+        {
+          "map": "model",
+          "resolution": "1k",
+          "format": "gltf",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/coast_rocks_02/coast_rocks_02_1k.gltf",
+          "file": "Import/FreeAssets/Models/Rocks/coast_rocks_02/coast_rocks_02_1k.gltf",
+          "size": 2810,
+          "md5": "477f8f18bfe307c2c51c21f1f3fbb655"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/coast_rocks_02/coast_rocks_02_nor_gl_1k.jpg",
+          "file": "Import/FreeAssets/Models/Rocks/coast_rocks_02/textures/coast_rocks_02_nor_gl_1k.jpg",
+          "size": 947627,
+          "md5": "e336b5fbe3e1c71fac7dca0eb994d971"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/coast_rocks_02/coast_rocks_02_diff_1k.jpg",
+          "file": "Import/FreeAssets/Models/Rocks/coast_rocks_02/textures/coast_rocks_02_diff_1k.jpg",
+          "size": 853844,
+          "md5": "433c3a76d8557e351f8f2713301c351c"
+        },
+        {
+          "map": "model_texture",
+          "resolution": "1k",
+          "format": "jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/coast_rocks_02/coast_rocks_02_arm_1k.jpg",
+          "file": "Import/FreeAssets/Models/Rocks/coast_rocks_02/textures/coast_rocks_02_arm_1k.jpg",
+          "size": 785725,
+          "md5": "a04047466b8dd33d48da6670b066d706"
+        }
+      ],
+      "ue_target_path": "/Game/RealDenver/FreeAssets/Models/Rocks",
+      "material_set": "SM_CoastRocks02",
+      "archive_sha256": "493b65e80b120deb6634dd1315add9fafb656616f1e27502494b6878613855c0",
+      "import_status": "downloaded; pending editor import (rd_import_freeassets.build_free_assets)",
+      "implementation_status": "Rock cluster (parks, drainage, foothills edge)."
+    }
+  ],
+  "failures": []
+}

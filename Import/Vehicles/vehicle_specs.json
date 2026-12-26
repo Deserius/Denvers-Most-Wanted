@@ -1,0 +1,18 @@
+{
+  "note": "Edit freely: new vehicle = new entry. 'mesh' stays empty until a curated vehicle skeletal mesh is imported (Fab / Sketchfab / Megascans vehicle packs), then set its /Game path here and re-run rd_import_vehicles.build_vehicle_library(). Wheel bone_name values MUST match the bones of that mesh (defaults below match common UE vehicle skeletons: FL/FR/RL/RR).",
+  "default_wheel_class": "/Script/ChaosVehicles.ChaosVehicleWheel",
+  "specs": [
+    {"id": "Sedan",     "display_name": "Sedan",              "class": "Sedan",      "mesh": "", "mass_kg": 1450, "engine_max_torque": 380, "engine_max_rpm": 6000, "final_drive_ratio": 3.4, "steer_angle_deg": 35, "max_speed_kmh": 190},
+    {"id": "Sports",    "display_name": "Sports Coupe",       "class": "Sports",     "mesh": "", "mass_kg": 1350, "engine_max_torque": 520, "engine_max_rpm": 8000, "final_drive_ratio": 3.1, "steer_angle_deg": 38, "max_speed_kmh": 280},
+    {"id": "Muscle",    "display_name": "Muscle Car",         "class": "Muscle",     "mesh": "", "mass_kg": 1650, "engine_max_torque": 650, "engine_max_rpm": 6500, "final_drive_ratio": 3.5, "steer_angle_deg": 34, "max_speed_kmh": 240},
+    {"id": "Luxury",    "display_name": "Luxury Sedan",       "class": "Luxury",     "mesh": "", "mass_kg": 1900, "engine_max_torque": 550, "engine_max_rpm": 6500, "final_drive_ratio": 3.0, "steer_angle_deg": 36, "max_speed_kmh": 250},
+    {"id": "SUV",       "display_name": "SUV",                "class": "SUV",        "mesh": "", "mass_kg": 2150, "engine_max_torque": 500, "engine_max_rpm": 6000, "final_drive_ratio": 3.7, "steer_angle_deg": 33, "max_speed_kmh": 210},
+    {"id": "Pickup",    "display_name": "Pickup Truck",       "class": "Pickup",     "mesh": "", "mass_kg": 2300, "engine_max_torque": 560, "engine_max_rpm": 5500, "final_drive_ratio": 3.9, "steer_angle_deg": 32, "max_speed_kmh": 200},
+    {"id": "Van",       "display_name": "Van",                "class": "Van",        "mesh": "", "mass_kg": 2400, "engine_max_torque": 420, "engine_max_rpm": 5500, "final_drive_ratio": 4.1, "steer_angle_deg": 32, "max_speed_kmh": 180},
+    {"id": "Delivery",  "display_name": "Delivery Van",       "class": "Delivery",   "mesh": "", "mass_kg": 2600, "engine_max_torque": 460, "engine_max_rpm": 5000, "final_drive_ratio": 4.3, "steer_angle_deg": 31, "max_speed_kmh": 175},
+    {"id": "Semi",      "display_name": "Semi Truck",         "class": "Semi",       "mesh": "", "mass_kg": 9000, "engine_max_torque": 1800, "engine_max_rpm": 2100, "final_drive_ratio": 5.2, "steer_angle_deg": 28, "max_speed_kmh": 170},
+    {"id": "Bus",       "display_name": "City Bus",           "class": "Bus",        "mesh": "", "mass_kg": 11000, "engine_max_torque": 1200, "engine_max_rpm": 2400, "final_drive_ratio": 5.6, "steer_angle_deg": 30, "max_speed_kmh": 120},
+    {"id": "Motorcycle", "display_name": "Motorcycle",        "class": "Motorcycle", "mesh": "", "mass_kg": 220, "engine_max_torque": 85, "engine_max_rpm": 11000, "final_drive_ratio": 2.8, "steer_angle_deg": 42, "max_speed_kmh": 240, "wheels": ["Wheel_Front", "Wheel_Rear"]},
+    {"id": "Emergency",  "display_name": "Police SUV",        "class": "Emergency",  "mesh": "", "mass_kg": 2250, "engine_max_torque": 530, "engine_max_rpm": 6000, "final_drive_ratio": 3.7, "steer_angle_deg": 33, "max_speed_kmh": 230}
+  ]
+}
