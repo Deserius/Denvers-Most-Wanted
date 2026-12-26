@@ -1,5 +1,12 @@
 # Real Denver
 
+> **Verification status as of 2026-12-26** — see `PROJECT_AUDIT.md` for the full audit:
+> - Import committed on branch `arena/e0d412f1-denvers-most-wanted` (`6ecd68a`).
+> - The browser preview (`preview/index.html`, three.js full-city) is served from the repo root and every file it fetches (data layers, terrain, splash, three.js) returns HTTP 200. The C++ inline game logic passes `node --check`. It has **not** been rendered in CI (no GPU/browser); `?geo=metro` / `?geo=wide` datasets are **not** in this repo.
+> - The Unreal C++ has **not** been compiled, cooked, or run on this machine (UE 5.9 not installed). Author docs claim UE 5.9 compile success; treat as unverified.
+> - Binaries were committed **without Git LFS** (git-lfs could not be installed in the import sandbox). Migration steps in `PROJECT_AUDIT.md` §7.6.
+> - Metro/Wide Geo datasets, `Content/Maps/*.umap`, Enhanced Input assets, and all `.uasset` content are still missing — the project opens to an empty world until Milestone M1 (see `PROJECT_AUDIT.md` §9–10).
+
 An open-world driving/exploration game set in **real Denver, Colorado**, built
 from actual survey data: lidar terrain (2 m DEM), 9,386 building footprints with
 heights and ground elevations, 1,891 road centerlines with widths/speeds/one-way
