@@ -1281,7 +1281,7 @@ function buildBuildings(list){
     fGeo.setAttribute('color',new THREE.BufferAttribute(fCol,3));
     fGeo.setIndex(new THREE.BufferAttribute(fIdxA,1));
     fGeo.computeVertexNormals();
-    var fMesh=new THREE.Mesh(fGeo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.92,metalness:0.02,side:THREE.DoubleSide}));
+    var fMesh=new THREE.Mesh(fGeo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.9,metalness:0.02,side:THREE.DoubleSide,envMap:(typeof _envTex!=='undefined'?_envTex:null),envMapIntensity:0.22}));
     fMesh.castShadow=true; fMesh.receiveShadow=true; fMesh.frustumCulled=false;
     buildingsGroup.add(fMesh);
   }
@@ -1295,7 +1295,8 @@ function buildBuildings(list){
       wg.setAttribute('uv',new THREE.BufferAttribute(bk.wallUv,2));
       wg.computeVertexNormals(); wg.computeBoundingSphere();
       var wm=new THREE.Mesh(wg,new THREE.MeshStandardMaterial({
-        map:TEX[KIND_TEX[kind]], vertexColors:true, roughness:0.88, metalness:0.04, side:THREE.DoubleSide
+        map:TEX[KIND_TEX[kind]], vertexColors:true, roughness:0.82, metalness:0.05, side:THREE.DoubleSide,
+        envMap:(typeof _envTex!=='undefined'?_envTex:null), envMapIntensity:0.32
       }));
       wm.castShadow=true; wm.receiveShadow=true;
       buildingsGroup.add(wm);
@@ -1438,13 +1439,13 @@ function buildRoads(list){
       var corner=function(ce2,cn2,side,cSm){
         var x=ce2+ux*side*halfW, z=-cn2+uz*side*halfW;
         var cs=sampleSmooth(ce2,cn2), es=sampleSmooth(x,-z);
-        var cUse=(cSm==null?cs:cSm+(es-cs)*0.35);
+        var cUse=(cSm==null?cs:cSm+(es-cs)*0.15);
         return [x, y3(cUse)+ROAD_Y, z];
       };
       var mPoint=function(ce2,cn2,o,cSm,lift){
         var x=ce2+ux*o, z=-cn2+uz*o;
         var cs=sampleSmooth(ce2,cn2), es=sampleSmooth(x,-z);
-        var cUse=(cSm==null?cs:cSm+(es-cs)*0.35);
+        var cUse=(cSm==null?cs:cSm+(es-cs)*0.15);
         return [x, y3(cUse)+ROAD_Y+(lift||0.045), z];
       };
       var bk=getChunkBucket(chunkBuckets,bkName,_a.e,_a.n,function(){return {pos:[],col:[],uv:[]};});
@@ -1608,9 +1609,9 @@ function buildRoads(list){
   })();
   roadsMesh=new THREE.Group();
   var classMats={
-    local:new THREE.MeshStandardMaterial({map:TEX.asphaltLocal,normalMap:TEX.asphaltLocalN,normalScale:new THREE.Vector2(0.9,0.9),vertexColors:true,roughness:0.82,metalness:0,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,side:THREE.DoubleSide}),
-    arterial:new THREE.MeshStandardMaterial({map:TEX.asphaltArterial,normalMap:TEX.asphaltArterialN,normalScale:new THREE.Vector2(0.9,0.9),vertexColors:true,roughness:0.82,metalness:0,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,side:THREE.DoubleSide}),
-    highway:new THREE.MeshStandardMaterial({map:TEX.asphaltHighway,normalMap:TEX.asphaltHighwayN,normalScale:new THREE.Vector2(0.9,0.9),vertexColors:true,roughness:0.82,metalness:0,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,side:THREE.DoubleSide})
+    local:new THREE.MeshStandardMaterial({map:TEX.asphaltLocal,normalMap:TEX.asphaltLocalN,normalScale:new THREE.Vector2(0.9,0.9),vertexColors:true,roughness:0.72,metalness:0,envMap:(typeof _envTex!=='undefined'?_envTex:null),envMapIntensity:0.5,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,side:THREE.DoubleSide}),
+    arterial:new THREE.MeshStandardMaterial({map:TEX.asphaltArterial,normalMap:TEX.asphaltArterialN,normalScale:new THREE.Vector2(0.9,0.9),vertexColors:true,roughness:0.72,metalness:0,envMap:(typeof _envTex!=='undefined'?_envTex:null),envMapIntensity:0.5,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,side:THREE.DoubleSide}),
+    highway:new THREE.MeshStandardMaterial({map:TEX.asphaltHighway,normalMap:TEX.asphaltHighwayN,normalScale:new THREE.Vector2(0.9,0.9),vertexColors:true,roughness:0.72,metalness:0,envMap:(typeof _envTex!=='undefined'?_envTex:null),envMapIntensity:0.5,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,side:THREE.DoubleSide})
   };
   Object.keys(chunkBuckets).forEach(function(k){
     var bk2=chunkBuckets[k];
@@ -1624,7 +1625,7 @@ function buildRoads(list){
     mm.receiveShadow=true;
     roadsMesh.add(mm);
   });
-  var markMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.88,metalness:0,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6});
+  var markMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.88,metalness:0,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6,emissive:0x1e1d15,emissiveIntensity:1});
   Object.keys(markBuckets).forEach(function(k){
     var mk2=markBuckets[k];
     if(!mk2.pos.length) return;
@@ -1686,7 +1687,7 @@ function _segSurfInfo(sg,e,n){
   if(sg.elevSm){
     var cs=sampleSmooth(px,pn);
     var cSm=sg.elevSm[0]+(sg.elevSm[1]-sg.elevSm[0])*t;
-    base=cSm+(terr-cs)*0.35;
+    base=cSm+(terr-cs)*0.15; /* damped shoulder follow: 0.35 rode rough over 2 m lidar */
   } else base=terr;
   var f=bd<=hw?1:1-(bd-hw)/2;
   return {v:base*f+terr*(1-f)+ROAD_Y*f, bd:bd};
@@ -3788,9 +3789,12 @@ function placeCar(dt){
   carState.pos.y=y3(surf!=null?surf:elev)+0.02;
   car.position.copy(carState.pos);
   var fwdX=Math.sin(carState.yaw), fwdZ=Math.cos(carState.yaw);
-  var ahead=sampleElev(e+fwdX*3.2,n-fwdZ*3.2), back=sampleElev(e-fwdX*3.2,n+fwdZ*3.2);
+  /* pitch/roll from the actual road ribbon where there is one (kills the bump-jitter
+     the raw DEM injects into the body at speed), smooth terrain otherwise */
+  function _surfQ(ee,nn){ var r=(typeof roadSurfaceElev==='function')?roadSurfaceElev(ee,nn):null; return r!=null?r:sampleSmooth(ee,nn); }
+  var ahead=_surfQ(e+fwdX*3.2,n-fwdZ*3.2), back=_surfQ(e-fwdX*3.2,n+fwdZ*3.2);
   var rightX=Math.cos(carState.yaw), rightZ=-Math.sin(carState.yaw);
-  var rElev=sampleElev(e+rightX*1.6,n-rightZ*1.6), lElev=sampleElev(e-rightX*1.6,n+rightZ*1.6);
+  var rElev=_surfQ(e+rightX*1.6,n-rightZ*1.6), lElev=_surfQ(e-rightX*1.6,n+rightZ*1.6);
   car.rotation.y=carState.yaw;
   car.rotation.x=-Math.atan2(ahead-back,6.4)*0.85+(carState._dive||0);
   car.rotation.z=Math.atan2(rElev-lElev,3.2)*0.85+(carState._lean||0);
@@ -3842,7 +3846,7 @@ function updateCar(dt){
   var accel=IN.accel;
   if(carState._steerSm==null) carState._steerSm=0;
   if(carState._accelSm==null){ carState._accelSm=0; carState._brakeSm=0; carState._lean=0; carState._dive=0; }
-  carState._steerSm+=((-IN.steer)-carState._steerSm)*Math.min(1,dt*9);
+  carState._steerSm+=((-IN.steer)-carState._steerSm)*Math.min(1,dt*(Math.abs(-IN.steer)<Math.abs(carState._steerSm)?13:8)); /* stronger self-centre than turn-in */
   var steer=carState._steerSm;
   var handbrake=IN.handbrake;
   var _aT=accel>0?accel:0, _bT=accel<0?-accel:0;
@@ -3860,7 +3864,7 @@ function updateCar(dt){
   var _spAbs=Math.abs(carState.speed);
   var _aLat=handbrake?5.2:8.4;                 /* lateral grip limit (m/s^2): real understeer at speed */
   var turnRate=_aLat/Math.max(3.2,_spAbs);
-  turnRate=Math.min(turnRate,1.9)*Math.min(1,_spAbs/3.5)*(carState.speed<0?-1:1);
+  turnRate=Math.min(turnRate,1.9)*Math.min(1,(_spAbs+0.8)/4.5)*(carState.speed<0?-1:1);
   carState.yaw+=steer*turnRate*dt*(handbrake?1.35:1);
   carState._latA=_spAbs*Math.abs(steer*turnRate);
   var fwdX=Math.sin(carState.yaw), fwdZ=Math.cos(carState.yaw);
@@ -4173,6 +4177,9 @@ window.addEventListener('keydown',function(e){
   if(tag!=='INPUT') gameKeyDown(e);
 });
 window.addEventListener('keyup',function(e){ keys[e.code]=false; });
+function clearAllKeys(){ for(var k in keys) keys[k]=false; IN.accel=0; IN.steer=0; IN.handbrake=false; IN.mx=0; IN.my=0; }
+window.addEventListener('blur',clearAllKeys);
+document.addEventListener('visibilitychange',function(){ if(document.hidden) clearAllKeys(); });
 
 var btnOrbit=document.getElementById('btnOrbit'), btnDrive=document.getElementById('btnDrive');
 var btnFoot=document.getElementById('btnFoot');
@@ -5508,8 +5515,22 @@ var mouseFire=false, mouseAim=false;
 var firePressed=false, interactPressed=false, reloadPressed=false, jumpPressed=false, buyPressed=false, pendingDigit=0, meleePressed=false, meleeT=0;
 var currentShopCounter=null;
 var padPrev=[], padConnected=false;
+var _trigBaseId=null, _trigBase={rt:0,lt:0,set:false};
+function resetTrigBase(id){ _trigBaseId=id||null; _trigBase={rt:0,lt:0,set:false}; }
 var _dz=function(v){ var a=Math.abs(v); if(a<0.14) return 0; return (v>0?1:-1)*Math.min(1,(a-0.14)/0.86); };
+function trig(v,base){
+  var t=(v-base)/Math.max(0.35,1-base);
+  t=Math.max(0,Math.min(1,t));
+  return t<0.08?0:t;
+}
 function pollInput(dt){
+  /* never let the world drive while the user types in a field */
+  var _ae=document.activeElement, _tag=_ae&&_ae.tagName;
+  if(_tag==='INPUT'||_tag==='TEXTAREA'||_tag==='SELECT'||(_ae&&_ae.isContentEditable)){
+    for(var _tk in keys) keys[_tk]=false;
+    IN.accel=0; IN.steer=0; IN.handbrake=false; IN.mx=0; IN.my=0; IN.sprint=false; IN.aim=false; IN.fire=false; IN.camX=0;
+    return;
+  }
   var thr=0,brk=0,kbSteer=0,mx=0,my=0;
   if(keys['KeyW']||keys['ArrowUp']) thr=1;
   if(keys['KeyS']||keys['ArrowDown']) brk=1;
@@ -5526,8 +5547,12 @@ function pollInput(dt){
   function pb(i){ return pad&&pad.buttons&&pad.buttons[i]?pad.buttons[i].value:0; }
   function pbD(i){ return pad&&pad.buttons&&pad.buttons[i]&&pad.buttons[i].pressed; }
   if(pad){
+    var _pid=pad.id||'pad';
+    if(_trigBaseId!==_pid) resetTrigBase(_pid);
     var ax0=_dz(pad.axes[0]||0), ax1=_dz(pad.axes[1]||0), ax2=_dz(pad.axes[2]||0), ax3=_dz(pad.axes[3]||0);
-    rt=pb(7); lt=pb(6);
+    var _rtR=pb(7), _ltR=pb(6);
+    if(!_trigBase.set){ _trigBase.rt=_rtR; _trigBase.lt=_ltR; _trigBase.set=true; }
+    rt=trig(_rtR,_trigBase.rt); lt=trig(_ltR,_trigBase.lt); /* gas = gas, brake = brake, no ghost throttle */
     if(mode==='foot'){
       mx+=ax0; my+=-ax1;
       if(pbD(10)) sprint=true;
@@ -6265,11 +6290,11 @@ function driveEntity(ent,dt){
   if(Math.abs(ent.speed)<0.05&&IN.accel===0) ent.speed=0;
   ent.curSpeed=ent.speed;
   if(ent._steerSm==null) ent._steerSm=0;
-  ent._steerSm+=((-IN.steer)-ent._steerSm)*Math.min(1,dt*9);
+  ent._steerSm+=((-IN.steer)-ent._steerSm)*Math.min(1,dt*(Math.abs(-IN.steer)<Math.abs(ent._steerSm)?13:8));
   var _spAbsE=Math.abs(ent.speed);
   var _aLatE=_sp.aLat||8.2;
   var turnRate=_aLatE/Math.max(3.2,_spAbsE);
-  turnRate=Math.min(turnRate,1.9)*Math.min(1,_spAbsE/3.5)*(ent.speed<0?-1:1);
+  turnRate=Math.min(turnRate,1.9)*Math.min(1,(_spAbsE+0.8)/4.5)*(ent.speed<0?-1:1);
   ent.yaw+=ent._steerSm*turnRate*dt*(IN.handbrake?1.35:1);
   ent._latA=_spAbsE*Math.abs(ent._steerSm*turnRate);
   var e=ent.geoE+Math.sin(ent.yaw)*ent.speed*dt;

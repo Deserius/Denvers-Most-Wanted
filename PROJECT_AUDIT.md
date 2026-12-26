@@ -464,3 +464,23 @@ Goal: cars sit on the ground/road, never inside walls; driving feels like drivin
 **Verified here:** inline game script (475,997 chars) passes `node --check`; 8080 static server serves the updated page + 2K assets (HTTP 200); triangle math re-implemented in node and checked on a synthetic grid (exact at nodes, continuous on the shared diagonal).
 **Not verified here (impossible in this sandbox):** actual frame times, visual on a display, audio quality, collision feel. Signs of strain (e.g., lean sign mirroring, aLat tuning) are marked in-code as constants to tune after a real 5-minute drive.
 **Unchanged:** input bindings, Chaos-style substepping, collision SAT vs buildings/parked/traffic, story/police/wanted/save systems (already present and untouched), UE project.
+
+---
+
+## Appendix C — 2026-12-26 streets / input / steering / graphics (this session, part 3)
+
+**Streets made smooth (physics, ride, and ribbon all consistent):**
+- `_segSurfInfo()` and both ribbon builders (`corner()`, `mPoint()`) retain **0.15** of shoulder-relative raw lidar (was 0.35). The road centerline profile was already spline-smoothed; the retained per-vertex terrain noise was the residual "rumble strip" the driver felt. Mesh and physics share the formula, so no clipping introduced.
+- `placeCar()` body pitch/roll now samples the **road ribbon** (`roadSurfaceElev`, falling back to smooth terrain off-road) instead of the raw 1 m lidar — kills high-frequency body bob at speed.
+
+**Input / pedal correctness:**
+- **Focus loss clears all keys** (`blur` + `visibilitychange`) — previously, alt-tabbing with W held left the throttle pinned forever ("gas with no pedal").
+- **Typing gate**: with focus in an input/textarea/select/contentEditable, gameplay input is ignored entirely.
+- **Trigger auto-calibration**: RT/LT rest baseline captured per pad id on first poll after connect; subsequent reads are normalized `Math.max(0,(v-base)/(1-base))` with a 0.08 floor — a pedal that rests hot can never floor the throttle, and full travel still reaches 100 %.
+- Steering: asymmetric smoothing (turn-in 8 Hz, self-centre 13 Hz) both vehicles; parking-speed authority raised (`min(1,(v+0.8)/4.5)`).
+
+**Gameplay optimization:** blur-safety, typing gate, off-road scrub (previous commit), adaptive pixel ratio step-up/step-down, snapshot-driven HUD writes — all retained.
+
+**Graphics fine-tuning:** road asphalt now PBR (roughness 0.72, env sheen 0.5 off the sky envmap + normal detail), lane markings keep a whisper of emissive for night visibility, building walls/facades take env sheen (0.32/0.22) — ground reads asphalt-wet-dry sensible, glass pops at noon and dusk. Terrain detail map (already present) confirmed wired.
+
+**Verified:** inline game script passes `node --check`; page + 2K assets serve HTTP 200. **Not verified (no browser/GPU here):** ride feel, pedal deadzones on the actual PowerA pad, frame times. If the trigger still reads non-zero at rest, the fallback is `resetTrigBase(pad.id)` from the console after connecting the pad.
