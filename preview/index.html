@@ -8549,8 +8549,25 @@ function buildCitySites(){
   var spots=[[650,520],[-850,700],[1050,-800],[-650,-950],[150,-1250],[-1250,-150]];
   for(var si=0;si<spots.length;si++){
     var ss=siteOnRoad(spots[si][0],spots[si][1],si%2?1:-1);
-    if(ss) buildChopShop(ss,si);
+    if(ss){
+      /* rotate the garage so its open bay MOUTH faces the road — you pull straight
+         in from the street instead of sidling in along the frontage */
+      var _side=si%2?1:-1;
+      ss.yaw=Math.atan2(-ss.tn*_side,-ss.tx*_side);
+      buildChopShop(ss,si);
+    }
   }
+}
+/* Chop Shop vehicle bay — back wall, two side walls and two mouth pillars
+   collide; the entire front opening is drivable so you can nose the car right in. */
+function chopShopBay(e,n,yaw){
+  var Fe=Math.sin(yaw), Fn=-Math.cos(yaw), Re=Math.cos(yaw), Rn=Math.sin(yaw);
+  function at(lx,lz){ return [e+lz*Fe+lx*Re, n+lz*Fn+lx*Rn]; }
+  var back=at(0,-5.5);    siteBox(back[0],back[1],yaw,11.4,1.0,5,'site');
+  var left=at(-5.25,-2.7); siteBox(left[0],left[1],yaw,1.0,6.2,5,'site');
+  var right=at(5.25,-2.7); siteBox(right[0],right[1],yaw,1.0,6.2,5,'site');
+  var pL=at(-5.0,5.4);     siteBox(pL[0],pL[1],yaw,0.9,0.9,5,'site');
+  var pR=at(5.0,5.4);      siteBox(pR[0],pR[1],yaw,0.9,0.9,5,'site');
 }
 function buildChopShop(ss,idx){
   var g=new THREE.Group(); g.rotation.order='YXZ';
@@ -8582,7 +8599,8 @@ function buildChopShop(ss,idx){
   citySiteGroup.add(g);
   var bc=makeBeacon(0xff8c1a,1.9,40); bc.position.set(ss.e,gy+20,-ss.n); citySiteGroup.add(bc);
   var sign=makeSignSprite('🔧 CHOP SHOP',17,'#ffa03c'); sign.position.set(ss.e,gy+8.2,-ss.n); citySiteGroup.add(sign);
-  siteBox(ss.e,ss.n,ss.yaw,11,12,5,'site');
+  chopShopBay(ss.e,ss.n,ss.yaw);
+  var sign2=makeSignSprite('PULL IN & STOP  ·  $'+CHOP_COST,10,'#ffd88a'); sign2.position.set(ss.e,gy+5.3,-ss.n); citySiteGroup.add(sign2);
   chopShops.push({e:ss.e,n:ss.n,yaw:ss.yaw,cd:0,hintCd:0});
 }
 function applyLegacyPaint(mat){
@@ -8604,8 +8622,8 @@ function serviceChopShop(sh,veh){
   player.cash-=CHOP_COST;
   var col=CHOP_COLORS[Math.floor(Math.random()*CHOP_COLORS.length)];
   resprayVehicle(veh,col);
-  if(veh.legacyCar) carState.hp=100;
-  else { veh.hp=100; veh.smoking=false; }
+  if(veh.legacyCar){ carState.hp=100; carState.carHp=100; carState.dead=false; carState._warn50=false; carState._warn25=false; carState._smokeT=0; }
+  else { veh.hp=100; veh.smoking=false; if(veh.carHp!=null) veh.carHp=100; }
   wantedStars=0; wantedHeat=0; lastCrimeT=gameTime;
   if(typeof policeCars!=='undefined') policeCars.forEach(function(pc){ if(pc.ai==='chase'){ pc.ai='off'; pc.group.visible=false; pc.speed=0; } });
   if(typeof fedCars!=='undefined') fedCars.forEach(function(fd){ if(fd.ai==='chase'){ fd.ai='off'; fd.group.visible=false; fd.speed=0; } });
@@ -8637,7 +8655,7 @@ function updateCitySites(dt){
     if(sh.hintCd>0) sh.hintCd-=dt;
     var d=Math.hypot(vE-sh.e,vN-sh.n);
     if(veh&&d<34&&sh.hintCd<=0&&sh.cd<=0){ sh.hintCd=8; toast('🔧 Chop Shop nearby — pull in and stop to respray, repair & clear wanted ($'+CHOP_COST+')'); }
-    if(veh&&d<8.5&&vSpd<3&&sh.cd<=0){ sh.cd=5; serviceChopShop(sh,veh); }
+    if(veh&&d<9.5&&vSpd<3&&sh.cd<=0){ sh.cd=5; serviceChopShop(sh,veh); }
   }
 }
 function pointInBuildingGeo(e,n){

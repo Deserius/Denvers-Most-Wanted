@@ -617,3 +617,18 @@ The 2026-12-26 directive (AAA graphics/gameplay/performance overhaul) was execut
 - TEST I consistency: handling identical at 30/60/144 FPS (physics is substepped)
 
 **Tuning knobs (if it slides too much/little):** `_latGripBase 15.5`, handbrake `0.30`, `_bleed` coefficient `0.8+0.5·min(1,v/28)`, outward build cap `min(excess*0.62, 9)`, clamp `±24`, cam slip bias `0.55` (camera), speed falloff `0.34+0.66/(1+(v/38)^1.6)` (steering).
+
+---
+
+## Appendix J — 2026-12-26 pass 10: chop shops are now drive-in accessible
+
+**The bug:** the buildChopShop "site" collision pad (`siteBox(...11×12, 5, 'site')`) sealed the whole structure — the car stopped at an invisible wall ~8.3 m from the site center, which sat just outside/at the 8.5 m auto-service radius. Players could never nose into the bay, so the chop shop read as "does nothing."
+
+**The fix:**
+- **Open vehicle bay** — the single pad is gone. Collision now comes from the actual structure only: back wall (11.4×1.0 m), two side walls (1.0×6.2 m), two mouth pillars (0.9×0.9 m). The entire front opening is drivable; you physically sit inside the garage.
+- **Mouth rotated to face the road** — the site yaw was the road tangent (building paralleled the street, forcing an awkward sideways entry and hiding the mouth). Now the bay faces the road head-on: `yaw = atan2(-tn·side, -tx·side)` from `siteOnRoad`'s tangent — pull straight off the street into the garage.
+- **Clear usage signage** — a second world-space sprite under the main sign: `PULL IN & STOP · $200`.
+- **Auto-service radius** 8.5 → **9.5 m**, still requires <3 m/s. Pristine behavior otherwise: respray, repair, wanted cleared (stars+heat, hostile units demobbed), $200 deducted, 5 s cooldown, gold hint at ≤34 m when rolling.
+- **Chop shop now fully repairs the hero car** — sets `carHp=100`, clears `dead` and the 50 %/25 % damage warnings — previously it resurrected `carState.hp` but left your pass-5 damage state (and its TOTALED lockout) untouched, i.e. "repaired" on the HUD but not in the physics. Jacked cars get `veh.carHp=100` too.
+
+**Verified:** inline script (500,460 chars) passes `node --check`; page serves HTTP 200 (925,140 B). **Not verified here (no browser/GPU):** the rotated bay's visual fit against its own pad/walls, mouth orientation on both road sides (`si%2` parity), pillar alignment with the meshes — hard-refresh and pull into any of the six sites; if the mouth faces away from the road on either side, the one-line side factor flips it.
