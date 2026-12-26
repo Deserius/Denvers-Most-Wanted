@@ -501,3 +501,18 @@ Goal: cars sit on the ground/road, never inside walls; driving feels like drivin
 **Gameplay/function optimization retained from earlier passes:** adaptive pixel-ratio step-up/step-down, blur stuck-key fix, trigger auto-calibration, typing gate, off-road scrub, speed-FOV, crash shake, engine/skid audio.
 
 **Verified:** inline game script passes `node --check`; page serves HTTP 200 (904,124 B); all new strings are UTF-8-clean. **Not verified (no browser here):** perceived briefing pacing, letterbox feel, steering balance on the actual pad. Steering constants (`_aLat`, cap `2.15`, 7 Hz) are the documented tunables.
+
+---
+
+## Appendix E — 2026-12-26 steering +50 % + damage/totaling system (this session, part 5)
+
+**Steering:** grip limit 10.4→**15.6** m/s² (hero) / 9.6→**14.4** (driven), yaw-rate cap 2.15→**3.2** rad/s, handbrake grip 6.2→7.6. Turn-in 7 Hz kept; self-centre 13 Hz.
+
+**Damage / totaling (believability pass):**
+- `carState.carHp` (hero) and `ent.carHp` (driven): every impact >4.5 m/s costs 1.4× the speed lost; impacts >9 m/s cost 4.2× that plus the camera shake/sparks/player-damage already present; **impacts >24 m/s (~54 mph) are an instant write-off**.
+- Engine sag before the end: `carEngineMul()` — full power ≥65 %, 0.70× at 35–65 %, 0.40× under 35 % — the car gets heavy and unresponsive as it dies. Warnings toast at 50 % and 25 %.
+- **Totaled (hero):** engine input dead, strong drag to a stop, steering locked to centre, `TOTALED` centre-screen message, heavy spark/smoke, **car can never be driven again** (`enterOwnCar` refuses). Story can't soft-lock: on foot for 6 s → insurance delivers a replacement sedan at your feet (−$300 deductible).
+- **Totaled (driven/jacked/police):** same write-off, player **auto-ejects** to the street, entity flagged `wrecked` — wheels/smoke trail, **not enterable ever again**.
+- HUD: `vehLabel` now shows live condition (`Sedan · 82% · OK / DAMAGED / DYING / TOTALED`).
+
+**Verified:** inline game script passes `node --check`; page serves HTTP 200 (907,989 B). **Not verified here:** how brutal 54 mph feels vs. your expectation, wreck balance, smoke rate — tune `_imp*4.2`, `>24`, `carEngineMul` if it's too forgiving/harsh. No browser/GPU in this sandbox.

@@ -2904,6 +2904,7 @@ function updateTraffic(dt){
   if(!trafficGroup.visible) return;
   for(var i=0;i<trafficCars.length;i++){
     var car=trafficCars[i], s=car.segRef;
+    if(car.wrecked){ if(Math.random()<dt*6&&typeof spawnSmokePuff==='function') spawnSmokePuff(car.geoE,car.geoN); continue; }
     if(car.ai&&car.ai!=='traffic') continue;
     if(!s){ respawnTraffic(car,Math.random); continue; }
     // speed control: cruise, but come to a stop for red lights ahead
@@ -3849,18 +3850,22 @@ function nearestEdgeInfo(e,n,pts){
 var collisionQueryId=1;
 function updateCar(dt){
   if(!updateCar._sub){ var _ds2=Math.abs(carState.speed||0)*dt; var _n2=dt>0.02?Math.min(3,Math.ceil(dt/0.0167)):1; if(_ds2>1.1) _n2=Math.max(_n2,Math.min(12,Math.ceil(_ds2/0.9))); if(_n2>1){ updateCar._sub=true; for(var _si2=0;_si2<_n2;_si2++) updateCar(dt/_n2); updateCar._sub=false; return; } }
-  var accel=IN.accel;
+  var accel=carState.dead?0:IN.accel;
+  if(carState.carHp==null) carState.carHp=100;
   if(carState._steerSm==null) carState._steerSm=0;
-  if(carState._accelSm==null){ carState._accelSm=0; carState._brakeSm=0; carState._lean=0; carState._dive=0; }
-  carState._steerSm+=((-IN.steer)-carState._steerSm)*Math.min(1,dt*(Math.abs(-IN.steer)<Math.abs(carState._steerSm)?13:7)); /* stronger self-centre than turn-in */
+  if(carState._accelSm==null){ carState._accelSm=0; carState._brakeSm=0; carState._lean=0; carState._dive=0; carState._shake=0; }
+  var _steerTgt=carState.dead?0:-IN.steer;
+  carState._steerSm+=(_steerTgt-carState._steerSm)*Math.min(1,dt*(Math.abs(_steerTgt)<Math.abs(carState._steerSm)?13:7)); /* stronger self-centre than turn-in */
   var steer=carState._steerSm;
-  var handbrake=IN.handbrake;
+  var handbrake=IN.handbrake&&!carState.dead;
+  var _engMul=carEngineMul(carState.carHp);
   var _aT=accel>0?accel:0, _bT=accel<0?-accel:0;
   carState._accelSm+=(_aT-carState._accelSm)*Math.min(1,dt*6.5);
   carState._brakeSm+=(_bT-carState._brakeSm)*Math.min(1,dt*8);
-  if(carState._accelSm>0.02) carState.speed+=17*dt*Math.min(1,carState._accelSm)*Math.max(0.15,1-Math.max(0,carState.speed)/57);
+  if(carState._accelSm>0.02) carState.speed+=17*_engMul*dt*Math.min(1,carState._accelSm)*Math.max(0.15,1-Math.max(0,carState.speed)/57);
   else if(carState._brakeSm>0.02){ carState.speed-=(carState.speed>0.5?34:10)*dt*Math.min(1,carState._brakeSm); }
   carState.speed-=carState.speed*(handbrake?1.6:0.034)*dt;
+  if(carState.dead) carState.speed-=carState.speed*1.5*dt; /* dead engine drags to a stop */
   if(handbrake) carState.speed*=Math.max(0,1-2.2*dt);
   carState.speed=Math.max(-13,Math.min(57,carState.speed));
   if(typeof aiCarFx==='function') aiCarFx(dt,steer,handbrake,accel);
@@ -3868,9 +3873,9 @@ function updateCar(dt){
   var braking=accel<0||handbrake;
   brakeMat.color.setHex(braking?0xff2038:0x8f1622);
   var _spAbs=Math.abs(carState.speed);
-  var _aLat=handbrake?6.2:10.4;                /* lateral grip limit (m/s^2): sharp lane changes without snap-oversteer */
+  var _aLat=handbrake?7.6:15.6;                /* +50% grip vs last pass: decisive steering when the wheel is turned */
   var turnRate=_aLat/Math.max(3.2,_spAbs);
-  turnRate=Math.min(turnRate,2.15)*Math.min(1,(_spAbs+0.8)/4.5)*(carState.speed<0?-1:1);
+  turnRate=Math.min(turnRate,3.2)*Math.min(1,(_spAbs+0.8)/4.5)*(carState.speed<0?-1:1);
   carState.yaw+=steer*turnRate*dt*(handbrake?1.35:1);
   carState._latA=_spAbs*Math.abs(steer*turnRate);
   var fwdX=Math.sin(carState.yaw), fwdZ=Math.cos(carState.yaw);
@@ -3958,13 +3963,30 @@ function updateCar(dt){
   carState._dive+=(_diveT-carState._dive)*Math.min(1,dt*5);
   placeCar(dt);
   if(carState._lastSpeed!=null&&carState._lastSpeed-carState.speed>9) damagePlayer((carState._lastSpeed-carState.speed)*1.1,'crash');
-  if(carState._lastSpeed!=null&&carState._lastSpeed-carState.speed>9){ carState.hp=Math.max(0,(carState.hp==null?100:carState.hp)-(carState._lastSpeed-carState.speed)*1.3); carState._shake=Math.min(1,(carState._shake||0)+(carState._lastSpeed-carState.speed)*0.06); }
+  if(carState._lastSpeed!=null){
+    var _imp=carState._lastSpeed-carState.speed;
+    if(_imp>9){
+      carState.hp=Math.max(0,(carState.hp==null?100:carState.hp)-_imp*1.3);
+      carState._shake=Math.min(1,(carState._shake||0)+_imp*0.06);
+      carState.carHp=Math.max(0,carState.carHp-(_imp>24?250:_imp*4.2)); /* >24 m/s (~54 mph) into something = instant write-off */
+    } else if(_imp>4.5){
+      carState.carHp=Math.max(0,carState.carHp-_imp*1.4);               /* parking taps still scar the paint */
+    }
+    if(carState.carHp<50&&!carState._warn50){ carState._warn50=true; toast('🚗 The car is holding together — 50% damage.'); }
+    if(carState.carHp<25&&!carState._warn25){ carState._warn25=true; toast('🚗 Engine coughing — 25% damage. One more hard hit and it is done.'); }
+    if(carState.carHp<=0&&!carState.dead) totalCar();
+  }
   carState._lastSpeed=carState.speed;
+  /* wreck smoke from the engine bay */
+  if(carState.dead||carState.carHp<30){
+    carState._smokeT=(carState._smokeT||0)-dt;
+    if(carState._smokeT<=0){ carState._smokeT=carState.dead?0.085:0.17; if(typeof spawnSmokePuff==='function') spawnSmokePuff(carState.geoE-Math.sin(carState.yaw)*2.3,carState.geoN+Math.cos(carState.yaw)*2.3); }
+  }
   var spin=carState.speed*dt/0.36;
   carWheels.forEach(function(w){ w.rotation.x+=spin; });
   if(carWheels[0]){ carWheels[0].rotation.y=carState._steerSm*0.45; if(carWheels[1]) carWheels[1].rotation.y=carState._steerSm*0.45; }
   var _snE=document.getElementById('speedNum'); var _sv3=Math.round(Math.abs(carState.speed)*2.237); if(_snE&&_snE._v!==_sv3){ _snE._v=_sv3; _snE.textContent=_sv3; }
-  var _vlH=document.getElementById('vehLabel'); if(_vlH&&_vlH._v!=='hero'){ _vlH._v='hero'; _vlH.textContent='Sedan · top '+(vehSpec('car').mph||135)+' mph'; }
+  var _vlH=document.getElementById('vehLabel'); if(_vlH){ var _chp=Math.max(0,Math.round(carState.carHp==null?100:carState.carHp)); var _cnd=carState.dead?'TOTALED':(_chp<30?'DYING':(_chp<65?'DAMAGED':'OK')); var _ltTxt='Sedan · '+_chp+'% · '+_cnd; if(_vlH._v!==_ltTxt){ _vlH._v=_ltTxt; _vlH.textContent=_ltTxt; } }
 }
 
 /* ================= Camera controls ================= */
@@ -6085,9 +6107,46 @@ function goOnFoot(){
   snapPlayerGround();
   setMode('foot');
 }
+/* ---- Vehicle damage / totaled cars ---- */
+function carEngineMul(hp){ return hp>=65?1:(hp>=35?0.7:0.4); }
+function totalCar(){
+  if(carState.dead) return;
+  carState.dead=true; carState.carHp=0;
+  if(typeof sfxBurst==='function') sfxBurst(0.7,0.6,180);
+  sfxTone(64,1.4,0.3,'sawtooth');
+  if(typeof spawnSparks==='function') spawnSparks(carState.geoE,carState.geoN,1.2,16,0xffc86e);
+  showCenterMsg('TOTALED','#ff4b33',2.6);
+  toast('💀 Your car is a write-off — it will never drive again. Press E to get out.');
+}
+function totalDrivenVehicle(ent){
+  ent.carHp=0; ent.wrecked=true; ent.speed=0; ent.curSpeed=0; ent.ai='parked';
+  var _l='car'; try{ _l=(vehSpec(ent.vtype).label||'car').toLowerCase(); }catch(e){}
+  if(typeof sfxBurst==='function') sfxBurst(0.7,0.6,180);
+  sfxTone(64,1.4,0.3,'sawtooth');
+  if(typeof spawnSparks==='function') spawnSparks(ent.geoE,ent.geoN,1.2,16,0xffc86e);
+  showCenterMsg('TOTALED','#ff4b33',2.6);
+  if(mode==='driveOther'&&currentVehicle===ent){
+    try{ placePlayerBeside(ent.geoE,ent.geoN,ent.yaw); }catch(err){}
+    currentVehicle=null; setMode('foot');
+    toast('💀 The '+_l+' is a write-off. You bail out.');
+  } else {
+    toast('💀 A '+_l+' was totaled.');
+  }
+}
+function maybeInsuranceRespawn(){
+  if(!carState.dead) return;
+  var now=performance.now();
+  if(!carState._wreckT){ carState._wreckT=now; return; }
+  if(now-carState._wreckT<6000) return;
+  carState._wreckT=null; carState.carHp=100; carState.dead=false; carState._warn50=false; carState._warn25=false; carState._smokeT=0;
+  placeCarOnRoadNear(player.e,player.n);
+  var fee=Math.min(player.cash,300); player.cash-=fee; if(typeof updateCashHUD==='function') updateCashHUD();
+  toast('🚗 Insurance delivered a replacement sedan (-$'+fee+' deductible).');
+}
 function enterOwnCar(){
   ensureAudio();
   if(mode==='drive') return;
+  if(carState.dead){ toast('⛔ Your car is a write-off — it is not going anywhere. Insurance will replace it.'); return; }
   if(mode==='driveOther'&&currentVehicle){
     currentVehicle.ai='parked'; currentVehicle.speed=0; currentVehicle.curSpeed=0;
     placeVehicleMesh(currentVehicle); currentVehicle=null;
@@ -6108,6 +6167,7 @@ function allVehicles(){
 function nearestEnterableVehicle(){
   var best=null,bestD=3.2;
   function consider(ent,e,n,yaw,kind,moving){
+    if(ent&&ent.wrecked) return; /* write-offs are not enterable */
     var hE=Math.sin(yaw),hN=-Math.cos(yaw);
     var dx=player.e-e, dy=player.n-n;
     var lx=dx*hE+dy*hN, ly=dx*(-hN)+dy*hE;
@@ -6311,9 +6371,9 @@ function driveEntity(ent,dt){
   if(ent._steerSm==null) ent._steerSm=0;
   ent._steerSm+=((-IN.steer)-ent._steerSm)*Math.min(1,dt*(Math.abs(-IN.steer)<Math.abs(ent._steerSm)?13:7));
   var _spAbsE=Math.abs(ent.speed);
-  var _aLatE=_sp.aLat||9.6;
+  var _aLatE=_sp.aLat||14.4;
   var turnRate=_aLatE/Math.max(3.2,_spAbsE);
-  turnRate=Math.min(turnRate,2.15)*Math.min(1,(_spAbsE+0.8)/4.5)*(ent.speed<0?-1:1);
+  turnRate=Math.min(turnRate,3.2)*Math.min(1,(_spAbsE+0.8)/4.5)*(ent.speed<0?-1:1);
   ent.yaw+=ent._steerSm*turnRate*dt*(IN.handbrake?1.35:1);
   ent._latA=_spAbsE*Math.abs(ent._steerSm*turnRate);
   var e=ent.geoE+Math.sin(ent.yaw)*ent.speed*dt;
@@ -6326,6 +6386,11 @@ function driveEntity(ent,dt){
   if(impact>9){
     damagePlayer(impact*1.1*(_sp.crashMul||1),'crash');
     if(res.hitOther){ sfxBurst(0.15,0.4,900); spawnSparks(ent.geoE,ent.geoN,1.2,10); }
+    ent.carHp=(ent.carHp==null?100:ent.carHp)-(impact>24?250:impact*4.2);
+    if(ent.carHp<=0) totalDrivenVehicle(ent);
+  } else if(impact>4.5){
+    ent.carHp=(ent.carHp==null?100:ent.carHp)-impact*1.4;
+    if(ent.carHp<=0) totalDrivenVehicle(ent);
   }
   if(res.hitOther&&impact>6&&(res.hitOther==='traffic'||res.hitOther==='police')){
     addCrime(1,'💥 Hit and run!');
@@ -6340,7 +6405,7 @@ function driveEntity(ent,dt){
   var sn=document.getElementById('speedNum');
   if(sn){ var _sv4=Math.round(Math.abs(ent.speed)*2.237); if(sn._v!==_sv4){ sn._v=_sv4; sn.textContent=_sv4; } }
   var _vl=document.getElementById('vehLabel');
-  if(_vl){ var _lt=_sp.label+' · top '+(_sp.mph||Math.round(_sp.top*2.237))+' mph'; if(_vl._v!==_lt){ _vl._v=_lt; _vl.textContent=_lt; } }
+  if(_vl){ var _chpE=Math.max(0,Math.round(ent.carHp==null?100:ent.carHp)); var _lt=_sp.label+' · '+_chpE+'%'+(_chpE<30?' · DYING':(_chpE<65?' · DAMAGED':'')); if(_vl._v!==_lt){ _vl._v=_lt; _vl.textContent=_lt; } }
 }
 function runOverCheck(e,n,yaw,speed){
   if(Math.abs(speed)<3.5) return;
@@ -6862,6 +6927,7 @@ function updateGame(dt){
     if(interactPressed) exitCurrentVehicle();
   } else if(mode==='foot'){
     updatePlayerFoot(dt);
+    if(typeof maybeInsuranceRespawn==='function') maybeInsuranceRespawn();
   } else if(mode==='orbit'){
     updateOrbitKeys(dt); applyOrbitCamera();
   }
