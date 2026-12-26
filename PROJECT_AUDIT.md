@@ -547,3 +547,30 @@ Goal: cars sit on the ground/road, never inside walls; driving feels like drivin
 - Objective chevron (`#navWidget`) now tracks in priority order: **★ story/mission destination → $ nearest cash or medkit pickup ≤ 500 m → ◆ nearest shop ≤ 650 m**, with the tag shown ahead of the distance readout ("★ 320m"). Gold arrow rotates off camera heading; radar story pin remains edge-clamped with an amber direction arrow when off-screen.
 
 **Verified:** inline script (492,582 chars) passes `node --check`; page serves HTTP 200 (916,869 B). **Not verified here (no browser/GPU):** radar rotation feel, cross-street accuracy at segment-grid edges (intersection snap radius 44 m, perpendicular test 0.6 rad), 44×44 nearest-intersection scan cost per 0.3 s tick (intersections ≈ a few thousand — should be trivial).
+
+---
+
+## Appendix H — 2026-12-26 pass 8: the "full optimization directive", honestly scoped
+
+The 2026-12-26 directive (AAA graphics/gameplay/performance overhaul) was executed as an incremental pass, **not** a one-shot AAA transformation — single-file Three.js (r128 via vendored `three.min.js`), no post-processing chain, no browser/GPU in this sandbox. Prior passes already had a lot of the directive's ground covered (inventoried below). What changed in this pass:
+
+1. **Cinematic vignette** (`#vignette`): zero-cost CSS radial grade — corners fall to ~50 % black at the edges, hidden in photo mode. First taste of "film look" without any GPU cost or new dependencies.
+2. **Wind-rush ambience** (`ensureWind`/`windUpdate`): looped, lowpassed noise whose gain follows vehicle speed (audible ~27 mph, full hiss by ~85 mph). Sits under the existing synthesized engine hum + slip-gated skid chain. Starts on first user gesture like all audio; silent until then.
+3. **Fourth graphics preset — Low**: 0.75× pixel ratio, shadows off, traffic + streetlights hidden, 90 NPCs. Ultra / High / Balanced / **Low** now. Auto-degrade at runtime (steps pixel ratio down, disables shadows under 42 FPS; steps back up with hysteresis ≥ 58 FPS) was already in place and is unchanged.
+
+**Directive coverage — what was ALREADY there before this pass (verified by re-reading the code):**
+- §2/§10: Ultra/High/Balanced presets that really change rendering (pixel ratio, 4096/2048/0 shadowmap, traffic visibility, NPC counts); adaptive resolution + dynamic shadow drop under low FPS; ACES Filmic tone mapping; sRGB output; PCFSoft shadows; anisotropic filtering on all textures at load; baked gradient sky, exponential-style fog + altitude haze; district-tinted PBR-ish building materials with env-map; per-building parapets, storefront bands, awnings, murals, HVAC/tanks/antennas/billboards/chimneys (batched buckets = low draw calls); canvas-generated asphalt with wear/patching, procedural brick/stone/glass/roof/parking/terrain textures; PCFSoft sun with bounded shadow extent around the player.
+- §4: substepped car physics, slip-gated skid audio, handbrake drift model, collision (SAT/obb) with impact-scaled sparks/shake/HP damage/totaling (pass 5), steering 7→9.5 Hz turn-in + 22 m/s² grip (pass 6), deck pitch/roll alignment in `placeVehicleMesh`.
+- §6: police spawn 120–215 m from the player (never on top of you), `stuckT`/`recoverT` unstick timers, wanted→heat→stars escalation with federals/helicopters, traffic lane-following with wrecked-car bypass (pass 5), NPCs capped by preset.
+- §7: circular GTA radar with follow/zoom/rotate/full-map, objective chevron with distance, exact cross-street sign (pass 7), wanted stars, stat bars, weapon/ammo/reload, toasts, prompts.
+- §9: merged bucket geometry (one mesh per kind per 600 m cell), spatial-hash collisions, throttled minimap (10 Hz) & readout (3 Hz), object pools (smoke/sparks/casings/skids), guarded async loaders with per-step failure isolation.
+
+**Explicitly NOT done / unverified (honesty over hype):**
+- No SSAO/bloom/DoF/motion-blur: would require an EffectComposer post chain; the vendored three.js has no examples/js here, and a blind composer port is a stability risk — the vignette is the safe 80%. If we ever vendor three's post-processing files, bloom+AO is the next pass.
+- No measurable FPS/frame-time numbers: no GPU in this sandbox; all perf claims are static (draw calls, pooled effects, bucket merging). User must judge on hardware; "auto quality" steps itself live.
+- Building photogrammetry / real Denver facade scans: impossible from OSM footprints + heights alone; current materials are procedural-but-honest, not replicas (and Denver architecture was never claimed to be 1:1).
+- Pedestrian walk cycles/obstacle avoidance: NPCs are instanced crowd meshes, not articulated rigs — upgrading that is a new system, not a patch.
+- Audio: synthesized only; no voice/ambient asset pipeline (radio exists, wind exists, skid exists — but no sampled ambience).
+- Remaining known weak spots: `placeVehicleMesh` deck pitch/roll heuristic on steep grades; `roadHash` single-cell neighborhood; `frustumCulled=false` on city-spanning merged meshes (required — bounding sphere covers whole city; culling them gains nothing); LFS migration unconfirmed.
+
+**Verification (this pass):** inline script (494,094 chars) passes `node --check`; page serves HTTP 200 (918,769 B). No browser/GPU here — vignette/wind/Low preset unverified visually and audibly.

@@ -175,9 +175,12 @@
   /* ---- street sign (top-left) + 6th wanted star ---- */
   #streetName { position:fixed; top:14px; left:16px; z-index:11; color:#fff; background:rgba(10,16,30,.78); border:1px solid rgba(255,255,255,.22); border-left:4px solid #ffb03a; border-radius:10px; padding:7px 14px 8px; font-size:16px; font-weight:800; letter-spacing:.02em; line-height:1.25; pointer-events:none; text-shadow:0 1px 4px #000; max-width:78vw; box-shadow:0 8px 24px rgba(0,0,0,.45); }
   #streetName .streetCap { display:block; font-size:9px; letter-spacing:.26em; color:#ffd88a; font-weight:800; margin-bottom:1px; }
+  /* Pass 8: zero-cost cinematic grade (radial falloff, no GPU cost) */
+  #vignette { position:fixed; inset:0; z-index:5; pointer-events:none; background:radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 44%, rgba(8,11,18,.16) 68%, rgba(2,4,9,.5) 100%); }
   #stars span:nth-child(6).on { color:#ff5347; text-shadow:0 0 9px rgba(255,70,60,.9),0 2px 4px #000; }
   @media (max-width:640px){ #streetName{ font-size:12px; top:8px; left:10px; padding:5px 9px; } }
   body.photo #streetName { display:none !important; }
+  body.photo #vignette { display:none !important; }
   /* ---- Patch Z: stat bars, settings gear, panel close buttons ---- */
   #statBars{ right:16px; bottom:16px; left:auto; top:auto; width:248px; padding:10px 12px; z-index:11; }
   .sbRow{ display:flex; align-items:center; gap:8px; margin:5px 0; }
@@ -338,8 +341,9 @@
     <button data-quality="Ultra" class="active">Ultra</button>
     <button data-quality="High">High</button>
     <button data-quality="Balanced">Balanced</button>
+    <button data-quality="Low">Low</button>
   </div>
-  <div class="fine" id="qualityNote">Ultra: full shadows, 2× pixel ratio, traffic + streetlights. If it is choppy on your machine, switch to High or Balanced — or wait, quality auto-adjusts.</div>
+  <div class="fine" id="qualityNote">Ultra: full shadows, 2× pixel ratio, traffic + streetlights. If it is choppy on your machine, switch to High, Balanced or Low — or wait, quality auto-adjusts.</div>
   <div class="fine" id="padStatus">🎮 No controller yet — press any button on your PowerA Xbox controller and it will connect. Keyboard + mouse work alongside it.</div>
   <div class="sliderRow">
     <label><span>Time of day</span><b id="timeLabel">1:00 PM</b></label>
@@ -452,6 +456,7 @@
 <div id="lockMarker"></div>
 <div id="toast"></div>
 <div id="stuntBox" role="status" aria-live="polite"></div>
+<div id="vignette"></div>
 <div id="centerMsg"></div>
 <div id="cleanHint">REAL&nbsp;DENVER&nbsp;·&nbsp;E&nbsp;/&nbsp;Y&nbsp;enter&nbsp;car&nbsp;·&nbsp;H&nbsp;menus&nbsp;/&nbsp;map</div>
 <div id="modeChip">🚗 Drive</div>
@@ -4386,7 +4391,8 @@ function setQuality(q){
   var shadowSize=0;
   if(q==='Ultra'){ renderer.setPixelRatio(Math.min(dpr,2)); shadowSize=4096; qualityAllowedTraffic=true; }
   else if(q==='High'){ renderer.setPixelRatio(Math.min(dpr,1.75)); shadowSize=2048; qualityAllowedTraffic=true; }
-  else { renderer.setPixelRatio(1); shadowSize=0; qualityAllowedTraffic=false; }
+  else if(q==='Balanced'){ renderer.setPixelRatio(1); shadowSize=0; qualityAllowedTraffic=false; }
+  else { renderer.setPixelRatio(Math.min(dpr,0.75)); shadowSize=0; qualityAllowedTraffic=false; }
   renderer.setSize(window.innerWidth,window.innerHeight);
   if(shadowSize>0){
     sun.castShadow=true;
@@ -4396,18 +4402,19 @@ function setQuality(q){
     }
   } else sun.castShadow=false;
   trafficGroup.visible=qualityAllowedTraffic&&document.getElementById('chkTraffic').checked;
-  npcActive=(q==='Ultra'?700:(q==='High'?450:220));
+  npcActive=(q==='Ultra'?700:(q==='High'?450:(q==='Balanced'?220:90)));
   counts.npcs=npcActive;
   if(npcMeshes&&npcMeshes.torso){
     for(var mk in npcMeshes){ if(npcMeshes.hasOwnProperty(mk)) npcMeshes[mk].count=npcActive; }
   }
-  lampsGroup.visible=document.getElementById('chkLamps').checked&&(q!=='Balanced');
+  lampsGroup.visible=document.getElementById('chkLamps').checked&&(q!=='Balanced'&&q!=='Low');
   lastShadowExtent=-1;
   saveSettings();
   var note=document.getElementById('qualityNote');
   note.textContent=q==='Ultra'?'Ultra: full real-time 4K shadows, up to 2× pixel ratio, 2K ground detail, moving traffic + streetlights.':
     q==='High'?'High: 2048px shadows, 1.75× pixel ratio, traffic + streetlights.':
-    'Balanced: shadows off, 1× pixel ratio, traffic hidden. Best on weak/integrated GPUs.';
+    (q==='Balanced'?'Balanced: shadows off, 1× pixel ratio, traffic hidden. Best on weak/integrated GPUs.':
+    'Low: 0.75× pixel ratio, shadows off, no traffic/streetlights — for the weakest machines.');
 }
 document.querySelectorAll('[data-quality]').forEach(function(b){
   b.addEventListener('click',function(){ setQuality(b.getAttribute('data-quality')); });
@@ -5856,6 +5863,30 @@ function engineAudioStart(){
     ns.connect(bp); bp.connect(sg); sg.connect(audioCtx.destination); ns.start();
     engineNodes={o1:o1,o2:o2,f:f,g:g,sg:sg};
   }catch(e){ engineNodes=null; }
+  ensureWind();
+}
+/* Wind rush — looped filtered noise, gain follows vehicle speed (pass 8) */
+var windNodes=null;
+function ensureWind(){
+  if(!audioCtx||windNodes) return;
+  try{
+    var len=2*audioCtx.sampleRate, buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate), ch=buf.getChannelData(0);
+    for(var i=0;i<len;i++){ ch[i]=(Math.random()*2-1)*(0.55+0.45*Math.sin(i*0.0007+1.3)); }
+    var src=audioCtx.createBufferSource(); src.buffer=buf; src.loop=true;
+    var f=audioCtx.createBiquadFilter(); f.type='lowpass'; f.frequency.value=360; f.Q.value=0.7;
+    var g=audioCtx.createGain(); g.gain.value=0;
+    src.connect(f); f.connect(g); g.connect(audioCtx.destination); src.start();
+    windNodes={g:g,f:f};
+  }catch(e){ windNodes=null; }
+}
+function windUpdate(){
+  if(!windNodes||!audioCtx) return;
+  var sp=0;
+  if(mode==='drive') sp=Math.abs(carState.speed||0);
+  else if(mode==='driveOther'&&currentVehicle) sp=Math.abs(currentVehicle.speed||0);
+  var target=Math.max(0,Math.min(1,(sp-12)/58)); /* ~27mph before wind is audible */
+  windNodes.g.gain.setTargetAtTime(target*0.055, audioCtx.currentTime, 0.3);
+  windNodes.f.frequency.setTargetAtTime(280+target*950, audioCtx.currentTime, 0.35);
 }
 function engineAudioUpdate(speed,throttle,dt){
   if(!engineNodes) return;
@@ -7056,6 +7087,7 @@ function storyOnWanted(){
   else if(story.idx===1) showStoryCard('BURN THE EVIDENCE','Five stars! Shake the pursuit, then deliver the package.',4500);
 }
 function updateGame(dt){
+  if(typeof windUpdate==='function') windUpdate();
   pollInput(dt);
   updateTraffic(dt);
   updateSignalLamps(performance.now()/1000);
