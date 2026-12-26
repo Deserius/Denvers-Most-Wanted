@@ -117,7 +117,12 @@
   body:not(.clean) #storyChip { display:none !important; }
   #storyCard { position:fixed; z-index:11; left:50%; bottom:104px; transform:translateX(-50%); width:min(640px,88vw); background:linear-gradient(160deg,rgba(24,8,36,.92),rgba(46,10,28,.9)); border:1px solid rgba(255,150,60,.55); border-left:6px solid #ff7b1c; border-radius:10px; padding:14px 20px 16px; color:#fff3e0; pointer-events:none; box-shadow:0 14px 44px rgba(0,0,0,.55); }
   #storyCard h3 { margin:0 0 6px; color:#ffb03a; font-size:15px; letter-spacing:.14em; }
-  #storyCard p { margin:0; font-size:15px; line-height:1.45; }
+  #storyCard p { margin:0; font-size:15px; line-height:1.45; white-space:pre-line; }
+  #cineBars { position:fixed; inset:0; z-index:9; pointer-events:none; }
+  #cineBars .bar { position:absolute; left:0; right:0; height:9vh; background:#000; transform:scaleY(0); transition:transform .55s cubic-bezier(.2,.8,.25,1); }
+  #cineBars .bar.top { top:0; transform-origin:top; }
+  #cineBars .bar.bot { bottom:0; transform-origin:bottom; }
+  #cineBars.show .bar { transform:scaleY(1); }
   /* ---- AI poster splash (Patch T) ---- */
   #splashBg { position:absolute; inset:-26px; background-color:#160826; transform:translate(calc(var(--px,0)*14px),calc(var(--py,0)*9px)) scale(1.05); will-change:transform; }
   #splashShade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(8,1,18,.30) 0%, rgba(8,1,18,0) 22%, rgba(8,1,18,0) 56%, rgba(6,1,14,.64) 100%); }
@@ -446,6 +451,7 @@
 <div id="modeChip">🚗 Drive</div>
 <div id="storyChip" style="display:none"></div>
 <div id="storyCard" style="display:none"><h3 id="storyCardTitle"></h3><p id="storyCardText"></p></div>
+<div id="cineBars"><div class="bar top"></div><div class="bar bot"></div></div>
 
 
 <div id="loading">
@@ -3846,7 +3852,7 @@ function updateCar(dt){
   var accel=IN.accel;
   if(carState._steerSm==null) carState._steerSm=0;
   if(carState._accelSm==null){ carState._accelSm=0; carState._brakeSm=0; carState._lean=0; carState._dive=0; }
-  carState._steerSm+=((-IN.steer)-carState._steerSm)*Math.min(1,dt*(Math.abs(-IN.steer)<Math.abs(carState._steerSm)?13:8)); /* stronger self-centre than turn-in */
+  carState._steerSm+=((-IN.steer)-carState._steerSm)*Math.min(1,dt*(Math.abs(-IN.steer)<Math.abs(carState._steerSm)?13:7)); /* stronger self-centre than turn-in */
   var steer=carState._steerSm;
   var handbrake=IN.handbrake;
   var _aT=accel>0?accel:0, _bT=accel<0?-accel:0;
@@ -3862,9 +3868,9 @@ function updateCar(dt){
   var braking=accel<0||handbrake;
   brakeMat.color.setHex(braking?0xff2038:0x8f1622);
   var _spAbs=Math.abs(carState.speed);
-  var _aLat=handbrake?5.2:8.4;                 /* lateral grip limit (m/s^2): real understeer at speed */
+  var _aLat=handbrake?6.2:10.4;                /* lateral grip limit (m/s^2): sharp lane changes without snap-oversteer */
   var turnRate=_aLat/Math.max(3.2,_spAbs);
-  turnRate=Math.min(turnRate,1.9)*Math.min(1,(_spAbs+0.8)/4.5)*(carState.speed<0?-1:1);
+  turnRate=Math.min(turnRate,2.15)*Math.min(1,(_spAbs+0.8)/4.5)*(carState.speed<0?-1:1);
   carState.yaw+=steer*turnRate*dt*(handbrake?1.35:1);
   carState._latA=_spAbs*Math.abs(steer*turnRate);
   var fwdX=Math.sin(carState.yaw), fwdZ=Math.cos(carState.yaw);
@@ -5720,6 +5726,19 @@ function sfxTone(freq,dur,vol,type){
   var g=audioCtx.createGain(); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(0.001,t+dur);
   o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+dur+0.02);
 }
+function sfxRing(){
+  if(!audioCtx||muted) return; var t=audioCtx.currentTime;
+  [0,0.34].forEach(function(off){ [445,480].forEach(function(fr){ var o=audioCtx.createOscillator(); o.type='sine'; o.frequency.value=fr; var g=audioCtx.createGain(); g.gain.setValueAtTime(0.0001,t+off); g.gain.exponentialRampToValueAtTime(0.085,t+off+0.02); g.gain.setValueAtTime(0.085,t+off+0.17); g.gain.exponentialRampToValueAtTime(0.0001,t+off+0.24); o.connect(g); g.connect(audioCtx.destination); o.start(t+off); o.stop(t+off+0.26); }); });
+}
+function sfxSquelch(){
+  if(!audioCtx||muted) return; var t=audioCtx.currentTime;
+  var len=Math.floor(audioCtx.sampleRate*0.09), buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate), d=buf.getChannelData(0);
+  for(var i=0;i<len;i++){ d[i]=(Math.random()*2-1)*(1-Math.abs(i/len-0.5)*2)*0.7; }
+  var src=audioCtx.createBufferSource(); src.buffer=buf;
+  var f=audioCtx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1500; f.Q.value=0.7;
+  var g=audioCtx.createGain(); g.gain.setValueAtTime(0.2,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.1);
+  src.connect(f); f.connect(g); g.connect(audioCtx.destination); src.start(t);
+}
 function sfxShot(big){ sfxBurst(big?0.22:0.11, big?0.5:0.32, big?1800:3200); sfxTone(big?90:140,0.09,0.25,'triangle'); }
 function sfxCash(){ sfxTone(880,0.07,0.12,'square'); setTimeout(function(){ sfxTone(1320,0.09,0.12,'square'); },60); }
 function sfxHorn(){
@@ -6290,11 +6309,11 @@ function driveEntity(ent,dt){
   if(Math.abs(ent.speed)<0.05&&IN.accel===0) ent.speed=0;
   ent.curSpeed=ent.speed;
   if(ent._steerSm==null) ent._steerSm=0;
-  ent._steerSm+=((-IN.steer)-ent._steerSm)*Math.min(1,dt*(Math.abs(-IN.steer)<Math.abs(ent._steerSm)?13:8));
+  ent._steerSm+=((-IN.steer)-ent._steerSm)*Math.min(1,dt*(Math.abs(-IN.steer)<Math.abs(ent._steerSm)?13:7));
   var _spAbsE=Math.abs(ent.speed);
-  var _aLatE=_sp.aLat||8.2;
+  var _aLatE=_sp.aLat||9.6;
   var turnRate=_aLatE/Math.max(3.2,_spAbsE);
-  turnRate=Math.min(turnRate,1.9)*Math.min(1,(_spAbsE+0.8)/4.5)*(ent.speed<0?-1:1);
+  turnRate=Math.min(turnRate,2.15)*Math.min(1,(_spAbsE+0.8)/4.5)*(ent.speed<0?-1:1);
   ent.yaw+=ent._steerSm*turnRate*dt*(IN.handbrake?1.35:1);
   ent._latA=_spAbsE*Math.abs(ent._steerSm*turnRate);
   var e=ent.geoE+Math.sin(ent.yaw)*ent.speed*dt;
@@ -6737,12 +6756,25 @@ function setStoryChip(t){ var c=document.getElementById('storyChip'); if(c&&t){ 
 function startStory(){
   if(story.on) return;
   story.on=true; story.idx=0; story.t=0; story.sub=null; story.pickupGot=0; story.marker=null;
-  var ch=STORY[0];
-  showStoryCard(ch.title,ch.text,6500);
   var s=missionNearestShop(99999);
   if(s) story.marker={t:'shop',s:s};
   else { var pk=missionNearestPickup(99999); if(pk) story.marker={t:'pickup',p:pk}; }
+  playMissionIntro();
   setStoryChip(storyObjectiveText());
+}
+/* Mission-start: the phone rings, the world narrows to a call, Maria lays out the job.
+   The map marker is already live during the briefing. */
+function playMissionIntro(){
+  try{ sfxRing(); }catch(e){}
+  var bars=document.getElementById('cineBars'); if(bars) bars.classList.add('show');
+  setTimeout(function(){ try{ sfxSquelch(); }catch(e){} },1500);
+  setTimeout(function(){ if(!story.on) return;
+    showStoryCard('📞 INCOMING CALL — MARIA','Maria: “Hey. Denny. You up? … Good. Quick job, pays five hundred, cash. A package needs picking up from a place downtown — no questions, no detours.”',4600); },1100);
+  setTimeout(function(){ if(!story.on) return; try{ sfxSquelch(); }catch(e){}
+    showStoryCard('DENVER, COLORADO — 6:47 PM','You: “Five hundred? What’s the catch?”\nMaria: “No catch, cousin. Except the last courier who asked questions retired very suddenly to Pueblo.”',5000); },5900);
+  setTimeout(function(){ if(!story.on) return; try{ sfxSquelch(); }catch(e){}
+    showStoryCard('CHAPTER 1 — THE PICKUP','Maria: “Marker’s on your map. Walk in, grab the glowing package, walk out. Don’t get made, don’t touch anything else. You were never here.”',5600); },11100);
+  setTimeout(function(){ if(bars) bars.classList.remove('show'); },15000);
 }
 function storyObjectiveText(){
   if(!story.on) return '';
@@ -6758,7 +6790,7 @@ function storyObjectiveText(){
 }
 function completeChapter2(){
   story.idx=2; story.sub=null; story.pickupGot=0; story.marker=null;
-  showStoryCard('CHAPTER 3 \u2014 THE STREETS REMEMBER','Denver is yours now. Free roam: grab glowing cash pickups around downtown, buy weapons and gear, explore every street. There is no wrong way to play \u2014 just don\'t get caught.',7000);
+  showStoryCard('CHAPTER 3 \u2014 THE STREETS REMEMBER','Maria: “You did right by me, cousin. The crew pays on time, the city never forgets, and every door in this town opens for cash.\nFree roam from here — pickups, jobs, heat if you want it. There is no wrong way to play. Just don\'t get caught.”',7000);
   setStoryChip(storyObjectiveText());
 }
 function storyTick(dt){
@@ -6796,7 +6828,7 @@ function storyOnPickup(pk){
   if(!story.on||!pk||pk.type!=='cash') return;
   if(story.idx===0){
     story.idx=1; story.sub=null;
-    showStoryCard('PACKAGE SECURED','Package secured. Deliver it to the marked drop point on the east side \u2014 then stash the car at the garage. Keep it clean.',5600);
+    showStoryCard('MARIA (IN THE CAR)','Maria: “Package? Beautiful. Now the fun part — the east side is crawling tonight. Drop it at the marker, then park the car in the east garage.\nAnd Denny? If a badge shows up, you and that car were never introduced.”',6200);
     story.marker={t:'pos',e:520,n:60,r:55};
     setStoryChip(storyObjectiveText());
   } else if(story.idx===2){

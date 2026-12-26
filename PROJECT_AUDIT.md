@@ -484,3 +484,20 @@ Goal: cars sit on the ground/road, never inside walls; driving feels like drivin
 **Graphics fine-tuning:** road asphalt now PBR (roughness 0.72, env sheen 0.5 off the sky envmap + normal detail), lane markings keep a whisper of emissive for night visibility, building walls/facades take env sheen (0.32/0.22) — ground reads asphalt-wet-dry sensible, glass pops at noon and dusk. Terrain detail map (already present) confirmed wired.
 
 **Verified:** inline game script passes `node --check`; page + 2K assets serve HTTP 200. **Not verified (no browser/GPU here):** ride feel, pedal deadzones on the actual PowerA pad, frame times. If the trigger still reads non-zero at rest, the fallback is `resetTrigBase(pad.id)` from the console after connecting the pad.
+
+---
+
+## Appendix D — 2026-12-26 steering sensitivity + mission-start sequence (this session, part 4)
+
+**Steering (hero + driven vehicles):**
+- Lateral grip limit raised (8.4→**10.4** m/s² hero, 8.2→**9.6** driven), yaw-rate cap raised 1.9→**2.15** rad/s, handbrake grip 5.2→6.2 — sharper lane changes, real direction change at speed, no snap-oversteer cliff.
+- Turn-in smoothing 8→7 Hz (self-centre unchanged at 13 Hz so wheels return to centre harder than they turn in).
+
+**Mission start (story "feels like starting a mission"):**
+- On entering the game: synthesized **phone ring** (440/480 Hz dual-tone, two bursts), **cinematic letterbox bars** slide in (9 vh, 0.55 s), world narrows to the call.
+- Three-beat voiced-style briefing (text cards + radio squelch between beats): (1) "📞 INCOMING CALL — MARIA" — the job; (2) "DENVER — 6:47 PM" — your price/the catch (Pueblo joke); (3) "CHAPTER 1 — THE PICKUP" — the marker and the rules ("You were never here."). Bars slide out ~15 s in.
+- Story voice punched up: Chapter 2 handoff card rewritten as Maria speaking from the car; Chapter 3 card is her send-off. Map marker is live during the whole briefing.
+
+**Gameplay/function optimization retained from earlier passes:** adaptive pixel-ratio step-up/step-down, blur stuck-key fix, trigger auto-calibration, typing gate, off-road scrub, speed-FOV, crash shake, engine/skid audio.
+
+**Verified:** inline game script passes `node --check`; page serves HTTP 200 (904,124 B); all new strings are UTF-8-clean. **Not verified (no browser here):** perceived briefing pacing, letterbox feel, steering balance on the actual pad. Steering constants (`_aLat`, cap `2.15`, 7 Hz) are the documented tunables.
